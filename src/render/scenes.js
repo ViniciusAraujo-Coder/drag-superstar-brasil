@@ -29,7 +29,7 @@ es.forEach(e=>{if((e.alpha==null?1:e.alpha)<.3)return;const [sx,sy]=SP(e.x,e.y-(
 if(W.cfg.ui)W.cfg.ui(X,W,SP,u);
 es.forEach(e=>{const b=BUB[e.id];if(!b||now<b.s||now>b.u)return;const [bx,by]=SP(e.x,e.y-(e.jy||0)-(e.emo&&e.emo()?78:70)-(e==W.me?6:0));bubC(X,b.t,bx,by,cv.width/G.dpr)});
 // HTML: dica e controles
-if(hint){const s=GMODE=='dock'&&!wblk()?hintTxt(W):'';if(hint._s!==s){hint._s=s;hint.textContent=s}// a dica fica embaixo da cena, logo acima do painel (e dos controles de toque): no alto ela cobria os letreiros
+if(hint){/* 8.0: só o nome da ação perto da queen e os avisos; a dica genérica de controles continua fora (4.7) */const s=GMODE=='dock'&&!wblk()&&(W.near||W.msg||(TOAST&&performance.now()<TOAST.u))?hintTxt(W):'';if(hint._s!==s){hint._s=s;hint.textContent=s}// a dica fica embaixo da cena, logo acima do painel (e dos controles de toque): no alto ela cobria os letreiros
 const tcs=TOUCH&&GMODE=='dock'&&!wblk()&&(W.cfg.pad||W.cfg.btn),hb=dockPx+bh+8+(tcs&&tc?(tc.offsetHeight||120)+10:0);if(hint._b!==hb){hint._b=hb;hint.style.top='auto';hint.style.bottom=hb+'px'}}
 if(tc){const show=TOUCH&&GMODE=='dock'&&!wblk()&&(W.cfg.pad||W.cfg.btn);tc.hidden=!show;if(show){tc.style.bottom=(dockPx+bh+10)+'px';const tp=tc.querySelector('.tpad');if(tp)tp.hidden=!W.cfg.pad}}}
 function txtC(X,s,x,y,c,sz){X.font=(sz||15)+'px VT323, monospace';X.textAlign='center';X.textBaseline='alphabetic';X.lineWidth=4;X.strokeStyle='#12031c';X.lineJoin='round';X.strokeText(s,x,y);X.fillStyle=c||'#ffffff';X.fillText(s,x,y)}

@@ -330,3 +330,6 @@
   .h7-main .h7-rack { order: -1; }
   .h7-sl { grid-template-columns: 1fr; gap: 1px; }
 }
+/* 8.0 · a faixa volta para dizer o que cada objeto da Werk Room faz (a 4.7 tinha escondido a faixa inteira) */
+#whint { display: block !important; }
+#whint:empty { display: none !important; }

@@ -4,6 +4,15 @@ Formato: o mais recente primeiro. Cada versão diz **o que mudou, por quê e com
 
 ---
 
+## 8.0.1 · O nome das ações da Werk Room voltou (2026-12-20)
+
+Pedido do usuário: ao chegar perto de um objeto da Werk Room, não aparecia mais o que ele faz (treinar, investigar etc.).
+
+- Causa: na 4.7, para tirar a dica de controles que aparecia sozinha, a faixa `#whint` foi escondida inteira (`tv8.css`). Junto sumiram o nome das ações e os avisos de eventos.
+- Agora a faixa aparece só quando há algo útil: a ação do objeto mais perto ("E · 🔍 Mesa de costura · investigar sabotagem") ou um aviso/evento. A dica genérica de controles continua fora.
+
+**Verificação:** a queen levada até cada um dos 12 objetos da Werk Room em 1280×720 e 390×844: a faixa mostra a ação de cada um, embaixo da cena, sem erros.
+
 ## 8.0.0 · Jogabilidade, desafios, bugs e equilíbrio competitivo (2026-12-20)
 
 Pedido do usuário: corrigir o desafio de roteiro/improviso, a ficha que não rolava, a make, a pergunta final, a drag "voando" na Grande Final, o "você" quebrado, dar peso real à trajetória, auditar contraste e numeração das temporadas, e testar tudo.
