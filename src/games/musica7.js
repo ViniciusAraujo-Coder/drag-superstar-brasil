@@ -1552,7 +1552,7 @@ GAMES.memo = function (o, cb) {
     g.pt = g.mir ? 1.1 : 0.6;
     g.spd = Math.max(0.32, 0.62 - g.r * 0.06 - (S.ep || 0) * 0.015) * (1 + skf("dan") * 0.2);
     if (g.mir) gFB(g, "🪞 ESPELHO!", "#cfd8e8", 0.9);
-    say("host", g.mir ? "Agora o MEU lado!" : P(["Presta atenção!", "Olha o meu pé!", "Cinco, seis, sete, oito!"]), 1);
+    say("host", g.mir ? "Espelho! Estou de frente pra você: o meu ◀ é o seu ▶." : P(["Presta atenção!", "Olha o meu pé!", "Cinco, seis, sete, oito!"]), 1);
     me.pose = 0;
   };
   const press = (l) => {
@@ -1657,6 +1657,20 @@ GAMES.memo = function (o, cb) {
         const he = W.ents.find((e) => e.id == "host"),
           [x, y] = SP(he.x, he.y - 74);
         txtC(X, AR[g.seq[g.i]], x, y, g.mir ? "#cfd8e8" : "#ffd24a", 40);
+        // 8.0: no espelho, cada passo dela já mostra a tecla que vale para você
+        if (g.mir) txtC(X, "você: " + AR[FL(g.seq[g.i])], x, y + 26, "#3ddc97", 20);
+      }
+      // 8.0: a regra do espelho fica na tela enquanto a rodada de espelho dura
+      if (g.mir && (g.ph == "show" || g.ph == "you")) {
+        const bw = Math.min(560, v.cw - 24),
+          bx = v.cw / 2 - bw / 2,
+          by = v.b - 66;
+        X.fillStyle = "#0b0214e6";
+        X.fillRect(bx, by, bw, 50);
+        X.fillStyle = "#cfd8e8";
+        X.fillRect(bx, by, bw, 3);
+        txtC(X, "🪞 RODADA ESPELHO · ela está de frente para você", v.cw / 2, by + 21, "#cfd8e8", 17);
+        txtC(X, `${AR[0]} vira ${AR[3]}  ·  ${AR[3]} vira ${AR[0]}  ·  ${AR[1]} e ${AR[2]} não mudam`, v.cw / 2, by + 42, "#ffffff", 17);
       }
       if (g.ph == "you") {
         const [x, y] = SP(me.x, me.y - 70);
@@ -1788,8 +1802,8 @@ Object.assign(MG4S.papa, {
 });
 Object.assign(MG4S.memo, {
   vk: "memo:43",
-  obj: "Repita os passos da coreógrafa. Na moldura de espelho, troque ◀ e ▶.",
-  r: ["Ela mostra os passos, um de cada vez.", "Com a moldura de espelho, ela usa o lado DELA: ◀ vira ▶.", "Cada rodada fica mais longa."],
+  obj: "Repita os passos da coreógrafa, na mesma ordem.",
+  r: ["Ela mostra os passos, um de cada vez; depois é a sua vez de repetir tudo.", "Rodada com moldura prateada = ESPELHO: ela está de frente para você, então o ◀ dela é o seu ▶ (e o ▶ dela é o seu ◀). ▲ e ▼ não mudam.", "Na rodada espelho, embaixo de cada passo dela aparece a tecla que vale para você."],
 });
 Object.assign(MG4S.salto, {
   vk: "salto:43",

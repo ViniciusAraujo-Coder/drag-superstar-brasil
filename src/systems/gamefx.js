@@ -321,7 +321,8 @@ gOver = function (X, g) {
       if (e.type == "keydown" && (e.key || "").toLowerCase() == "escape") return; // 4.0: a pausa continua funcionando no cartão
       if (e.type == "pointerdown") return; // 4.0: o cartão é DOM; o toque no palco não começa sozinho
       if (e.type == "keydown" && !["e", " ", "enter"].includes((e.key || "").toLowerCase())) return e.preventDefault(), e.stopImmediatePropagation();
-      if (g._tw > 0.35) gfxTutGo(g);
+      // 8.0: só um toque NOVO, depois de 1 s, fecha o cartão (quem vinha apertando Enter nos diálogos pulava o tutorial)
+      if (g._tw > 1 && !e.repeat) gfxTutGo(g);
       e.preventDefault();
       e.stopImmediatePropagation();
       return;

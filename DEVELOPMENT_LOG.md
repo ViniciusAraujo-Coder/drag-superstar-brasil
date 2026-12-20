@@ -4,6 +4,16 @@ Formato: o mais recente primeiro. Cada versão diz **o que mudou, por quê e com
 
 ---
 
+## 8.0.2 · "Como jogar" sempre visível e espelho explicado (2026-12-20)
+
+Pedido do usuário: os tutoriais antes dos desafios não apareciam, a costura não avisava que dá para usar as setas, e a Coreografia Espelho confundia.
+
+- **Por que o tutorial sumia:** o cartão "Como jogar" fechava com E, espaço ou Enter 0,35 s depois de abrir. Quem vinha apertando Enter para passar os diálogos fechava o cartão sem ver. Agora ele só fecha com um toque novo, depois de 1 s; Enter segurado não fecha.
+- **Regras e teclas sempre:** o cartão completo (regras, demonstração e teclas) aparece em todo desafio, não só na primeira vez. Antes, da 2ª vez em diante as regras ficavam atrás de "Ver regras". Vale também para a Sala de Jogos e a Transformação em Dupla.
+- **Coreografia Espelho:** nas rodadas com moldura prateada, uma faixa explica a regra enquanto a rodada dura (◀ vira ▶, ▶ vira ◀, ▲ e ▼ não mudam). Cada passo da coreógrafa mostra embaixo a tecla que vale para você, e ela diz "Estou de frente pra você: o meu ◀ é o seu ▶". As regras do cartão foram reescritas no mesmo sentido.
+
+**Verificação:** os 32 desafios abrem com o cartão completo; na costura e no espelho, Enter rápido e Enter segurado não fecham o cartão, e um toque novo depois de 1 s fecha; a rodada espelho conferida em captura; robô de QA por 200 s (48 telas, nenhum erro de JavaScript); coroação completa; 4 temporadas simuladas sem travar.
+
 ## 8.0.1 · O nome das ações da Werk Room voltou (2026-12-20)
 
 Pedido do usuário: ao chegar perto de um objeto da Werk Room, não aparecia mais o que ele faz (treinar, investigar etc.).

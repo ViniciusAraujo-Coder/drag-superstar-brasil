@@ -469,7 +469,7 @@ addEventListener(
   (e) => {
     const k = (e.key || "").toLowerCase();
     // o cartão de intro deste jogo (DOM): E/espaço/Enter começa
-    if (typeof MG4 != "undefined" && MG4.on && MG4.on.op && MG4.on.op._tf7 && ["e", " ", "enter"].includes(k)) {
+    if (typeof MG4 != "undefined" && MG4.on && MG4.on.op && MG4.on.op._tf7 && ["e", " ", "enter"].includes(k) && !e.repeat) {
       e.preventDefault();
       e.stopPropagation();
       return mg4Go();

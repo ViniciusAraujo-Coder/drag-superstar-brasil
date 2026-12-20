@@ -209,7 +209,7 @@ function mg4Hide() {
 function mg4Go() {
   const o = MG4.on;
   if (!o || o.ok) return;
-  if (performance.now() - o.t0 < 350) return; // evita pular o cartão com a mesma tecla que abriu o jogo
+  if (performance.now() - o.t0 < 1000) return; // 8.0: 1 s para ler; antes 0,35 s e o cartão sumia com o Enter dos diálogos
   o.ok = 1;
   const el = MG4.el;
   if (el) el.classList.add("out");
@@ -227,7 +227,7 @@ window.addEventListener(
     if (!MG4.on || !MG4.on.op.arcade) return;
     const k = (e.key || "").toLowerCase();
     if (k == "escape") return;
-    if (["e", " ", "enter"].includes(k)) mg4Go();
+    if (["e", " ", "enter"].includes(k) && !e.repeat) mg4Go();
     e.preventDefault();
     e.stopImmediatePropagation();
   },
@@ -748,8 +748,8 @@ gfxTutStart = function (g) {
   g._go = sp.go;
   g._sp = sp;
   g._rk = sp.vkey + (o.lip ? ":lip" : "");
-  const seen = mg4Seen(),
-    full = !seen[sp.vkey];
+  // 8.0: o cartão completo (regras, demonstração e teclas) aparece sempre, não só na 1ª vez
+  const full = true;
   g._tut = sp;
   g._ok = 0;
   g._tw = 0;
@@ -863,7 +863,7 @@ function mg4Strip(root) {
     MG4.ctx = "";
     const k = "arc:" + g;
     mg4Show(sp, {
-      full: !seen[k],
+      full: true,
       arcade: 1,
       ctx,
       onGo: () => {
