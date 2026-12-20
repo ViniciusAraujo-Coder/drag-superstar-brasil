@@ -1,0 +1,25 @@
+/* 4.0 */
+
+/* ===== 4.2 · placar fixo das notas dos jurados (cabeçalho do painel do julgamento) =====
+   As notas saíram de cima da cabeça das juradas: ficam aqui, sempre no mesmo lugar, sem cobrir o palco. */
+.j5-hd { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 12px; }
+.j5-hd .j5-ph { margin: 0; }
+.j5-sc { display: flex; align-items: stretch; gap: 4px; flex-wrap: nowrap; margin: 2px 0 4px; padding: 3px 6px;
+  border: 1px solid #a8801a; border-radius: 4px; background: linear-gradient(#1c0b2e, #0d0517); box-shadow: inset 0 1px 0 #ffd24a33; line-height: 1; }
+.j5-sc-t { align-self: center; color: #ffd24a; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+.j5-sc-q { align-self: center; min-width: 4.6em; max-width: 7em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #fff; font-size: 15px; }
+.j5-sc-c { display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 46px; padding: 2px 4px; border-radius: 3px; background: #12031c; }
+.j5-sc-c i { font-style: normal; font-size: 11px; color: #a99ad0; white-space: nowrap; }
+.j5-sc-c b { font-size: 17px; color: #5a4c78; }
+.j5-sc-c.hi b { color: #3ddc97; }
+.j5-sc-c.md b { color: #ffd24a; }
+.j5-sc-c.lo b { color: #ff9f43; }
+.j5-sc.pop .j5-sc-c b { animation: j5scp 0.4s ease-out; }
+@keyframes j5scp { 0% { transform: scale(1.6); } 100% { transform: none; } }
+@media (max-width: 520px) {
+  .j5-hd { gap: 2px; }
+  .j5-sc { width: 100%; justify-content: space-between; gap: 3px; padding: 2px 4px; }
+  .j5-sc-t { display: none; }
+  .j5-sc-c { min-width: 0; flex: 1; }
+  .j5-sc-q { min-width: 0; max-width: 5.5em; font-size: 14px; }
+}

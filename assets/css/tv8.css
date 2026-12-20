@@ -1,0 +1,138 @@
+/* ================= DRAG SUPERSTAR BRASIL 4.7 · INTERFACE ORGÂNICA, CARA DE TV =================
+   Camada final (carregada por último). Cantos arredondados, luz suave, vidro escuro e um ponto
+   vermelho de "ao vivo". A arte do jogo continua em pixel; a moldura da interface fica mais macia. */
+:root {
+  --r1: 10px;
+  --r2: 14px;
+  --r3: 20px;
+  --live: #e8203a;
+  --soft: 0 10px 30px #000a;
+}
+
+/* a dica de controles não aparece mais sozinha (está em "Como jogar") */
+#whint { display: none !important; }
+
+/* ---------- botões ---------- */
+.btn {
+  border-radius: var(--r1);
+  border: 2px solid #0009;
+  background: linear-gradient(180deg, #ff74e6 0%, #ff2bd6 48%, #c8109f 100%);
+  box-shadow: 0 4px 0 #5a0848, 0 8px 0 #ff2bd633, inset 0 2px 0 #ffffff70, inset 0 -3px 0 #0003;
+  text-shadow: 1px 1px 0 #0007;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.btn:hover:not(:disabled) {
+  background: linear-gradient(180deg, #ff8aec 0%, #ff40dc 48%, #d418aa 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #5a0848, 0 12px 0 #ff2bd655, inset 0 2px 0 #ffffff80, inset 0 -3px 0 #0003;
+}
+.btn:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 #5a0848, 0 4px 0 #ff2bd633, inset 0 2px 0 #ffffff50;
+}
+.btn.ghost {
+  background: linear-gradient(180deg, #5f31b4 0%, #45208e 55%, #361876 100%);
+  box-shadow: 0 4px 0 #1c0a3e, 0 8px 0 #0006, inset 0 2px 0 #ffffff30, inset 0 0 0 1px #a27ae8;
+  color: #f1e8ff;
+}
+.btn.ghost:hover:not(:disabled) {
+  background: linear-gradient(180deg, #7444cc 0%, #5428a6 55%, #421c8a 100%);
+  box-shadow: 0 6px 0 #1c0a3e, 0 12px 0 #7b4cd055, inset 0 2px 0 #ffffff40, inset 0 0 0 1px #c9a8ff;
+}
+.btn.big {
+  border-radius: var(--r2);
+  box-shadow: 0 5px 0 #7a5208, 0 12px 0 #ffd24a55, inset 0 -4px 0 #a8801a, inset 0 3px 0 #fff;
+}
+.btn.big:hover:not(:disabled) { box-shadow: 0 7px 0 #7a5208, 0 16px 0 #ffd24a77, inset 0 -4px 0 #a8801a, inset 0 3px 0 #fff; }
+.hbtn .btn { border-radius: 50%; min-width: 40px; width: 40px; height: 40px; padding: 0; }
+
+/* ---------- topo: rótulo do episódio com o ponto de "ao vivo" ---------- */
+.hep {
+  position: relative;
+  border-radius: 99px;
+  padding-left: 26px;
+  background: linear-gradient(180deg, #2a0a46ee, #160326ee);
+  box-shadow: inset 0 0 0 1px #ffd24a88, 0 6px 0 #0008;
+}
+.hep::before {
+  content: "";
+  position: absolute;
+  left: 11px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--live);
+  box-shadow: none;
+  animation: tv8-live 1.4s steps(2) infinite;
+}
+@keyframes tv8-live { 50% { opacity: 0.25; } }
+
+/* ---------- barra inferior ---------- */
+#bar {
+  border-top: 0;
+  background: linear-gradient(180deg, #2a0a46f4, #12021ef8);
+  box-shadow: inset 0 1px 0 #ffd24a88, inset 0 2px 0 #ff2bd633, 0 -14px 0 #000a;
+  
+}
+.bme .px { border-radius: var(--r1); overflow: hidden; box-shadow: 0 0 0 2px #ffd24a, 0 6px 0 #0009; }
+.mot u { border: 0; border-radius: 99px; height: 9px; background: #0b0214; box-shadow: inset 0 0 0 1px #ffffff1c, inset 0 2px 0 #000c; overflow: hidden; }
+.mot u em { border-radius: 99px; box-shadow: inset 0 2px 0 #ffffff55; }
+.btab {
+  border: 0;
+  border-radius: var(--r2);
+  background: linear-gradient(180deg, #3e1468 0%, #2a0a4c 100%);
+  box-shadow: inset 0 0 0 1px #8a52c4aa, inset 0 2px 0 #ffffff1c, 0 6px 0 #0008;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+.btab:hover { transform: translateY(-3px); background: linear-gradient(180deg, #51198a, #34105e); box-shadow: inset 0 0 0 1px #c690ff, 0 10px 0 #ff2bd633; }
+.btab.on { background: linear-gradient(180deg, #ff74e6, #c8109f); box-shadow: inset 0 0 0 1px #ffd24a, inset 0 2px 0 #ffffff55; }
+
+/* ---------- painéis (Amizades, Desempenho, Trajetórias, Acordos, Diário) ---------- */
+#panel {
+  border: 1px solid #ffffff1c;
+  border-radius: var(--r3);
+  overflow: hidden;
+  background-image: var(--sparkle), linear-gradient(180deg, #25083ff6, #12031cf8);
+  box-shadow: 0 0 0 1px #000, 0 24px 0 #000c;
+}
+#panel:not([hidden]) { animation: tv8-up 0.26s cubic-bezier(0.2, 1.2, 0.4, 1); }
+@keyframes tv8-up { from { transform: translateY(18px); opacity: 0; } }
+.ph {
+  position: relative;
+  padding: 10px 12px 10px 22px;
+  border-bottom: 1px solid #ffffff14;
+  background: linear-gradient(90deg, #ff2bd640 0%, #3a0f5a 28%, #25083f 100%);
+  box-shadow: none;
+}
+.ph::before { content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 6px; border-radius: 0 6px 6px 0; background: linear-gradient(#ffd24a, #ff2bd6); box-shadow: none; }
+.ph .btn { border-radius: 50%; width: 38px; height: 38px; min-width: 38px; padding: 0; }
+.pan, .jc, .pcard, .rdet, .pie, .know, .feed {
+  border: 1px solid #ffffff16 !important;
+  border-radius: var(--r2);
+  background: linear-gradient(180deg, #2e0c4ee6, #1c0632e6);
+  box-shadow: 0 8px 0 #0007, inset 0 1px 0 #ffffff14;
+}
+.rtile {
+  border-radius: var(--r2);
+  border: 1px solid #ffffff14;
+  background: linear-gradient(180deg, #34105a, #220840);
+  box-shadow: 0 6px 0 #0007, inset 0 1px 0 #ffffff14;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.rtile:hover { transform: translateY(-3px); box-shadow: 0 10px 0 #000a, inset 0 0 0 1px #c690ff; }
+.rtile.on { box-shadow: 0 0 0 2px #ffd24a, inset 0 1px 0 #ffffff22; }
+.rtile .px, .rdet .px, .pan .px { border-radius: var(--r1); overflow: hidden; }
+.chip, .pill { border-radius: 99px; }
+.trk, .skl u, .rb u { border-radius: 99px; overflow: hidden; }
+
+/* ---------- telas cheias e painel do palco ---------- */
+#game[data-mode="full"] #app,
+#game[data-mode="dock"] #app,
+#m > .pan {
+  border-radius: var(--r3);
+  border: 1px solid #ffffff1c;
+  box-shadow: 0 0 0 1px #000, 0 24px 0 #000c;
+}
+
