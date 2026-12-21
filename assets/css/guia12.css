@@ -1,0 +1,156 @@
+/* 9.0 · O JOGO ENSINA A JOGAR: modos, pauta da produção, recado da Tina, mapa da Werk Room,
+   cartão 1-2-3-4 das provas e comando da passarela. Mesma moldura de pixel e fita do canal (pixel11.css). */
+
+/* ---------- moldura comum ---------- */
+#g9pill .g9p-card, #g9pill .g9p-min, #g9lt .g9lt-card, #g9map .g9m-card, .g9modo-o {
+  clip-path: var(--notch);
+  background: var(--fita) 8px 8px / calc(100% - 16px) 4px no-repeat, var(--trama), #190629;
+  box-shadow: inset 0 0 0 4px var(--ink), inset 8px 8px 0 0 #c690ff, inset -8px -8px 0 0 #4a1a86;
+  color: #f4eaff;
+  font-family: VT323, monospace;
+}
+#g9pill kbd, #g9cue kbd, #g9map kbd {
+  font-family: "Press Start 2P", VT323, monospace;
+  font-size: 10px;
+  padding: 3px 6px 4px;
+  background: #ffd24a;
+  color: #2a1400;
+  box-shadow: inset 0 -3px 0 #c8801a;
+}
+
+/* ---------- pauta da produção: canto de cima, à esquerda do palco ---------- */
+#g9pill { position: absolute; z-index: 40; left: 12px; top: calc(var(--hudh, 44px) + 8px); max-width: min(360px, calc(100% - 24px)); pointer-events: auto; }
+#g9pill[hidden] { display: none; }
+#g9pill .g9p-min { display: grid; gap: 2px; text-align: left; padding: 14px 16px 12px; border: 0; cursor: pointer; width: 100%; font-size: 19px; line-height: 1.1; }
+#g9pill .g9p-min:hover, #g9pill .g9p-min:focus-visible { filter: brightness(1.15); outline: none; }
+#g9pill .g9p-min b { font-size: 21px; color: #fff; font-weight: 400; }
+#g9pill .g9p-min small { font-size: 17px; color: #ffe680; }
+.g9p-tag { font-family: "Press Start 2P", VT323, monospace; font-size: 9px; letter-spacing: 1px; color: #7dff9a; }
+#g9pill .g9p-card { padding: 16px 18px 16px; font-size: 19px; line-height: 1.15; max-height: calc(100vh - var(--hudh, 44px) - var(--barh, 80px) - 40px); overflow-y: auto; }
+.g9p-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px; }
+.g9p-et { margin: 0; color: #c9b0ff; font-size: 17px; }
+.g9p-t { display: block; font-size: 24px; color: #fff; font-weight: 400; margin: 2px 0 4px; }
+.g9p-d { margin: 0 0 8px; color: #e6dcff; }
+.g9p-nx { margin: 0 0 10px; padding: 8px 10px; background: #2a0f45; box-shadow: inset 3px 0 0 #ffd24a; color: #ffe680; }
+.g9p-nx span { display: block; font-family: "Press Start 2P", VT323, monospace; font-size: 8px; color: #ffd24a; margin-bottom: 4px; letter-spacing: 1px; }
+.g9p-bar { height: 8px; background: #0b0214; box-shadow: inset 0 0 0 2px #4a1a86; }
+.g9p-bar i { display: block; height: 100%; background: repeating-linear-gradient(90deg, #7dff9a 0 6px, #3ddc97 6px 8px); }
+.g9p-n { display: block; color: #b8a6d8; font-size: 15px; margin-top: 4px; }
+.g9p-x { margin-top: 10px; }
+.g9p-x summary { cursor: pointer; color: #ffb0e0; }
+.g9p-x ul { margin: 6px 0 0; padding-left: 18px; color: #d8ccf0; font-size: 17px; }
+.g9p-x li b { color: #fff; font-weight: 400; }
+.g9p-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+/* realce: o botão da barra que a missão pede */
+#bar .btab.g9-glow, #g9guia.g9-glow { animation: g9glow 1s steps(2) infinite; position: relative; }
+@keyframes g9glow { 50% { box-shadow: 0 0 0 3px #ffd24a, 0 0 0 6px #0b0214; } }
+
+/* ---------- recado da Tina: tarja de TV no alto do palco ---------- */
+#g9lt { position: absolute; z-index: 45; left: 50%; top: calc(var(--hudh, 44px) + 8px); width: min(640px, calc(100% - 24px)); transform: translate(-50%, -12px); opacity: 0; transition: transform 0.25s steps(4), opacity 0.25s steps(4); pointer-events: none; }
+#g9lt.on { transform: translate(-50%, 0); opacity: 1; pointer-events: auto; }
+#g9lt[hidden] { display: none; }
+#g9lt .g9lt-card { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; padding: 16px 16px 14px; font-size: 20px; line-height: 1.15; }
+.g9lt-pic { width: 48px; height: 48px; background: #2a0f45; box-shadow: inset 0 0 0 2px #c690ff; overflow: hidden; }
+.g9lt-who { font-family: "Press Start 2P", VT323, monospace; font-size: 9px; color: #ff7ad0; letter-spacing: 1px; }
+.g9lt-tx p { margin: 4px 0 0; }
+.g9lt-nx { color: #ffe680; }
+
+/* quando o recado fecha, a pauta pisca uma vez para ser notada */
+#g9pill.hi .g9p-min { animation: g9hi 0.4s steps(2) 3; }
+@keyframes g9hi { 50% { box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 8px #ffd24a; } }
+
+/* ---------- mapa "O que fazer aqui" ---------- */
+#g9map { position: absolute; inset: var(--hudh, 44px) 0 var(--barh, 80px); z-index: 60; display: grid; place-items: center; background: #07010dcc; padding: 12px; }
+#g9map[hidden] { display: none; }
+#g9map .g9m-card { width: min(1080px, 100%); max-height: 100%; overflow-y: auto; padding: 18px 20px 20px; font-size: 19px; }
+.g9m-hd { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; margin-bottom: 12px; }
+.g9m-hd > b { font-family: "Press Start 2P", VT323, monospace; font-size: 13px; color: #ffd24a; font-weight: 400; }
+.g9m-hd span { color: #d8ccf0; }
+.g9m-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.g9m-c { background: #12041f; box-shadow: inset 0 4px 0 var(--c), inset 0 0 0 2px #3a1a5e; padding: 12px; min-width: 0; }
+.g9m-c h3 { margin: 0 0 4px; font-family: "Press Start 2P", VT323, monospace; font-size: 11px; color: var(--c); font-weight: 400; }
+.g9m-next { margin: 0 0 8px; color: #b8a6d8; font-size: 17px; }
+.g9m-c ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.g9m-c li { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
+.g9m-ic { font-size: 22px; width: 28px; text-align: center; }
+.g9m-tx { display: grid; line-height: 1.05; min-width: 0; }
+.g9m-tx b { color: #fff; font-weight: 400; }
+.g9m-tx small { color: #b8a6d8; font-size: 16px; }
+.g9m-av { width: 32px; height: 32px; overflow: hidden; }
+.g9m-qs { max-height: 330px; overflow-y: auto; }
+@media (max-width: 860px) {
+  .g9m-cols { grid-template-columns: 1fr; }
+  .g9m-hd { grid-template-columns: 1fr auto; }
+  .g9m-hd span { grid-column: 1 / -1; grid-row: 2; }
+  .g9m-qs { max-height: none; }
+}
+
+/* ---------- aviso de missão cumprida: chamada ao vivo, embaixo à direita ---------- */
+#g9toast { position: absolute; z-index: 80; right: 14px; bottom: calc(var(--barh, 80px) + 14px); display: grid; gap: 2px; min-width: 260px; max-width: min(420px, calc(100% - 28px)); padding: 14px 18px 14px; color: #fff; font-family: VT323, monospace; font-size: 20px; line-height: 1.1;
+  clip-path: var(--notch); background: var(--fita) 8px 8px / calc(100% - 16px) 4px no-repeat, linear-gradient(90deg, #3a0a5e, #190629); box-shadow: inset 0 0 0 4px var(--ink), inset 8px 8px 0 0 #7dff9a, inset -8px -8px 0 0 #1a6a3a;
+  transform: translateX(calc(100% + 30px)); transition: transform 0.3s steps(5); pointer-events: none; }
+#g9toast.on { transform: none; }
+.g9t-rec { font-family: "Press Start 2P", VT323, monospace; font-size: 8px; color: #ff3048; letter-spacing: 1px; }
+.g9t-k { font-family: "Press Start 2P", VT323, monospace; font-size: 12px; color: #7dff9a; font-weight: 400; margin-top: 2px; }
+.g9t-t { font-size: 23px; }
+#g9toast small { color: #ffe680; font-size: 17px; }
+
+/* ---------- comando da passarela ---------- */
+#g9cue { position: absolute; z-index: 35; left: 16px; top: calc(var(--hudh, 44px) + 12px); max-width: 300px; display: grid; grid-template-columns: auto auto; gap: 2px 12px; align-items: center; padding: 12px 18px 12px; pointer-events: none;
+  clip-path: var(--notch); background: #190629ee; box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 7px #ffd24a; color: #fff; font-family: VT323, monospace; }
+#g9cue[hidden] { display: none; }
+#g9cue kbd { grid-row: span 2; font-size: 16px; padding: 8px 12px 10px; }
+#g9cue b { font-size: 24px; font-weight: 400; line-height: 1; }
+#g9cue small { color: #c9b0ff; font-size: 17px; }
+#g9cue.now { background: #3a2a00ee; box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 7px #7dff9a; }
+#g9cue.now b { color: #7dff9a; }
+#g9cue.now kbd { animation: g9tap 0.3s steps(2) infinite; }
+@keyframes g9tap { 50% { transform: translateY(2px); box-shadow: inset 0 -1px 0 #c8801a; } }
+
+/* ---------- cartão das provas: 1 · 2 · 3 · 4 ---------- */
+.mg4i .g9s { margin: 4px 0 6px; font-family: VT323, monospace; font-size: 18px; line-height: 1.12; }
+.mg4i .g9s > b, .mg4i .g9s-l { display: block; font-family: "Press Start 2P", VT323, monospace; font-size: 8px; letter-spacing: 1px; color: var(--cc, #ffd24a); font-weight: 400; margin: 6px 0 3px; }
+.mg4i .g9s p { margin: 0; color: #e6dcff; }
+.mg4i .g9s4 { padding-top: 6px; box-shadow: inset 0 2px 0 #3a1a5e; }
+.mg4i .g9s-av { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; margin-top: 5px !important; }
+.mg4i .g9s-av span { font-family: "Press Start 2P", VT323, monospace; font-size: 7px; color: #b8a6d8; margin-right: 2px; }
+.mg4i .g9s-av i { font-style: normal; padding: 0 6px 1px; background: #2a0f45; box-shadow: inset 0 0 0 1px #6a3aa6; color: #fff; }
+.mg4i .g9s-bem { color: #ffe680 !important; margin-top: 4px !important; }
+.mg4i .mg4i-card { max-height: 100%; overflow-y: auto; }
+.mg4i .mg4i-card.g9w { width: min(980px, 100%); }
+.g9cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 6px 18px; align-items: start; }
+.g9c-a .mg4i-obj { margin: 0 0 6px; padding: 0; }
+.g9c-a .mg4i-rules { padding: 0; margin: 4px 0 0; }
+.g9c-b .mg4i-demo { width: 100%; max-width: 300px; height: auto; aspect-ratio: 168 / 96; }
+.g9c-b .mg4i-big { text-align: center; font-size: 64px; }
+.g9c-b .mg4i-keys { padding: 8px 0 0; justify-content: flex-start; }
+.mg4i .g9s4 { margin-top: 8px; }
+/* o botão Começar nunca some: o rodapé fica preso embaixo enquanto o resto rola */
+.mg4i .mg4i-foot { position: sticky; bottom: -18px; z-index: 2; background: var(--trama), #190629; padding-bottom: 8px; box-shadow: 0 -2px 0 #3a1a5e; }
+@media (max-width: 760px) {
+  .g9cols { grid-template-columns: 1fr; }
+  .g9c-b .mg4i-demo { max-width: 260px; margin: 0 auto; }
+  .mg4i .mg4i-foot { bottom: -14px; }
+}
+
+/* ---------- escolha do modo ---------- */
+.g9modo { max-width: 1000px; margin: 0 auto; padding: 18px 16px 24px; }
+.g9modo header { text-align: center; margin-bottom: 18px; }
+.g9modo h2 { margin: 4px 0 8px; }
+.g9m-kick { font-family: "Press Start 2P", VT323, monospace; font-size: 10px; color: #ff3048; margin: 0; }
+.g9modo-c { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
+.g9modo-o { display: grid; align-content: start; gap: 8px; text-align: left; padding: 22px 22px 22px; border: 0; cursor: pointer; font-size: 20px; line-height: 1.15; }
+.g9modo-o > b { font-family: "Press Start 2P", VT323, monospace; font-size: 16px; font-weight: 400; color: #fff; }
+.g9modo-o ul { margin: 4px 0 0; padding-left: 20px; color: #ffe680; }
+.g9modo-b { font-family: "Press Start 2P", VT323, monospace; font-size: 8px; letter-spacing: 1px; color: #7dff9a; }
+.g9modo-o:hover, .g9modo-o:focus-visible { outline: none; filter: brightness(1.12); }
+.g9modo-o.on, .g9modo-o:focus-visible { box-shadow: inset 0 0 0 4px var(--ink), inset 0 0 0 8px #ffd24a, inset 12px 12px 0 0 #c690ff, inset -12px -12px 0 0 #4a1a86; }
+@media (max-width: 760px) {
+  .g9modo-c { grid-template-columns: 1fr; }
+  #g9pill { max-width: calc(100% - 24px); }
+  #g9pill .g9p-min small { display: none; }
+  #g9lt .g9lt-card { grid-template-columns: 1fr auto; font-size: 18px; }
+  .g9lt-pic { display: none; }
+  #g9cue { left: 50%; transform: translateX(-50%); max-width: calc(100% - 24px); }
+}

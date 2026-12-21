@@ -181,6 +181,29 @@ Zero arquivos, zero direitos autorais, carregamento instantâneo e trilha que mu
 - **Efeitos:** `fx({ d, skip, at, draw })` desenha em `#vtfx`. Pular executa o que faltava em `at`, então a ação nunca se perde.
 - **Tema e elenco:** `VT.theme` vale até `start()`, que grava `S.thm`. `VT.casts[i]` é o elenco da capa, entregue a `pick()`.
 
+## O jogo ensina a jogar (9.0, `src/systems/guia12.js`)
+
+Camada carregada por último. Não há sistema paralelo: ela embrulha funções existentes por reatribuição e guarda o que precisa em `S`.
+
+- `S.modo`: `"hist"` ou `"livre"`. É definido no `start()` a partir de `G9.modo`, escolhido na tela `g9Modo()`, que entra no lugar de `shw()` na primeira chamada de cada temporada nova. Saves antigos e All Stars contam como Livre.
+- `S.g9`: `{ i, d, x, m, et }`. `d` guarda as missões feitas, `x` os extras, `m` os contadores por missão e `et` as etapas premiadas.
+- As missões ficam em `G9M` (principais, só no História) e `G9X` (extras). Cada uma tem `ok(ev, S, m)`, testado em `g9Ev(ev)`.
+- Eventos que alimentam as missões:
+  - `werk`, `walk`, `menu`, `act`.
+  - `slf:<k>`, `tab:<k>`.
+  - `arcade`, `mini`, `minidone`.
+  - `run` (a passarela começou, então a prova principal acabou), `pose`, `ficha`, `guia`.
+- Dosagem do modo História:
+  - `humanEv` não roda no ep. 1.
+  - `qlEvPick` não roda no ep. 1.
+  - `askShow` não roda no ep. 1.
+  - `prodEv` não roda antes do ep. 3.
+  - `event()` zera `S.dr` e `S.pp` antes do ep. 3.
+- Fila de atenção: com o recado (`G9.lt`) ou o mapa (`G9.map`) abertos, `qlEvPick` e `askShow` esperam. O recado espera `#m`, `#tcard.show` e `wblk()`.
+- Cartão 1-2-3-4: `mg4Show` é embrulhado. Os textos de cada prova estão em `G9T[key] = [contexto, critérios, dica]`. O "depois" sai de `G9DEP(ctx)`, pela linha de contexto `MG4.ctx`.
+- Passarela: `s4Runway` mostra antes o cartão `G9RUN` (demo `M4DEMO.g9run`). O comando `#g9cue` lê `S4.rw` (fase e posição da queen) e não muda a pontuação.
+- Em simulação (sem `HTMLElement`), a escolha de modo e o cartão da passarela não aparecem: o fluxo segue igual ao de antes.
+
 ## Competição, desafios e numeração (8.0)
 
 - **Trajetória:** `trkB(i)` é a média por semana disputada (`TRP`: WIN 3, HIGH 1,5, SAFE 0, LOW −1, BOTTOM −2; +0,5 por lip sync sobrevivido) dividida por (semanas + 2). `trkG(i)` dá de 0 a 1 quando as 2 últimas semanas estão acima das anteriores (a partir da 4ª). `trkV = trkB + trkG`. Em `core.js` o ajuste semanal é `ad_ = [trkB·3,2·R(.75,1,25), trkG·2,8, forma, R(−5,5)]`; o lip sync (core e season) soma `trkV·R(.6,1,4)·4`; o 4º lugar compara `trkV`. `tr(i)` antigo fica só nos textos da crítica. Não existe mais o "elástico" contra quem vence.

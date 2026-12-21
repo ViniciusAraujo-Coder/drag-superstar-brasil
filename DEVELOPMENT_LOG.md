@@ -4,6 +4,60 @@ Formato: o mais recente primeiro. Cada versão diz **o que mudou, por quê e com
 
 ---
 
+## 9.0.0 · O jogo ensina a jogar: modos, pauta, Werk Room com norte e cartões 1-2-3-4 (2026-12-20)
+
+Pedido do usuário: uma pessoa que nunca jogou se perdeu. Eram muitas informações ao mesmo tempo, tutoriais que descreviam sem ensinar e uma Werk Room sem objetivo claro. Nenhuma mecânica saiu; mudou o jeito de apresentar. Tudo novo está em `src/systems/guia12.js` e `assets/css/guia12.css`, carregados por último e embrulhando funções que já existiam.
+
+**Diagnóstico (jogando como novata):** ao abrir a temporada, a Werk Room começava com um pedido de ajuda (pop-up) por cima de tudo, sem dizer o que fazer nem para onde ir. A passarela não deixava claro que era preciso apertar E. Os cartões das provas diziam o objetivo e as teclas, mas não o contexto nem o que vinha depois.
+
+**Dois modos** (`S.modo`)
+- Antes de escolher a queen: **Modo História** (recomendado; vem marcado para quem ainda não tem save nem Hall da Fama) ou **Modo Livre**. A escolha fica lembrada (`dsb_modo`).
+- Os dois usam a mesma competição, as mesmas queens e as mesmas provas. All Stars e saves antigos contam como Livre.
+- No História, os imprevistos entram aos poucos. No episódio 1 não há pedidos de ajuda, eventos entre queens, perguntas nem eventos da produção. No episódio 2 entram conversas e pedidos. Barracos, pactos e eventos da produção chegam do 3º em diante.
+
+**Pauta da produção (missões)** (`S.g9`)
+- São 18 tarefas curtas em 5 etapas, que avançam com o que a pessoa faz de verdade:
+  1. Conhecer o programa: andar, falar com uma queen, puxar papo, ver os talentos, achar a porta.
+  2. Primeiros desafios: Mini, prova principal, pose na passarela, jurados.
+  3. Concorrentes: amizades, laço, rival.
+  4. Estratégia: ensaio ou glam, energia.
+  5. Competição avançada: track record, ficha da nota, acordos, Guia.
+- Cada etapa completa rende +5 de moral.
+- O painel é discreto, no canto da Werk Room: uma linha com a tarefa e a próxima ação. Um toque abre os detalhes (por que importa, progresso, recompensa).
+- Quando a tarefa pede um botão da barra de baixo, esse botão pisca. Quando pede um lugar, uma seta em pixel aparece sobre ele (queen mais perto, porta, tablado, sofá).
+- Tarefa cumprida mostra uma chamada "● AO VIVO · ✔ PAUTA CUMPRIDA" no canto, uma de cada vez.
+- Seis extras opcionais, nos dois modos: aliança, fliperama, investigar sabotagem, arara, estudar rival, Diário.
+
+**Werk Room com norte**
+- Ao entrar em cada episódio, a Tina Claquete dá o recado do dia: onde você está, o que vem (Mini e prova principal), quantas ações ★ restam e uma dica do momento (energia baixa, rival, ensaio).
+- O recado espera a cartela do episódio e qualquer pop-up aberto. Some ao andar, em "Entendi" ou sozinho.
+- **O que fazer aqui** (tecla M ou botão na pauta) separa as atividades em Competição (porta, tablado, penteadeira, sofá, fliperama), Social (cada queen com o clima da relação e "Ir falar") e Informações (painéis e Guia).
+- "Ir até lá" leva a queen até o móvel sem gastar ação.
+- Enquanto o recado ou o mapa estão abertos, nenhum evento nem pergunta aparece por cima. Eles esperam.
+
+**Cartão de cada prova no padrão 1-2-3-4** (todas as provas, lip syncs, Sala de Jogos e duelos)
+1. O que está acontecendo: texto próprio de cada prova.
+2. O que você precisa fazer: o objetivo e as regras.
+3. Como fazer: a demonstração e as teclas.
+4. O que acontece depois, conforme de onde o jogo veio: Mini, prova principal, lip sync, final, treino ou duelo. Junto vêm "o que conta na nota" e uma dica de como ir bem, próprias de cada prova (comédia, roast, atuação, terror, costura, make, makeover, canto, coreografia…).
+
+No desktop, o cartão tem duas colunas e o botão Começar fica sempre visível. Em tela baixa, o resto rola por trás dele.
+
+**Passarela**
+- Antes do desfile entra um cartão: tema, objetivo, o que conta e a pontuação (no ✖ +8; perto +5/+2; longe −3), com demonstração.
+- Na sua vez, um comando grande fica no canto: "[E] POSE QUANDO OS PÉS COBRIREM O ✖". Ele fica verde, com "AGORA!", no ponto certo.
+
+**Guia oficial** (`src/screens/canal10.js`)
+- O guia passou de 9 para 15 capítulos, na ordem de uma temporada. São novos: Primeiros passos, Provas de palco, Provas de criação, Passarela, Sua queen (ações, energia, moral, fama, ensaio e glam) e Track record.
+- Abre pelo 📖 no alto da tela durante a temporada, e "voltar" leva de volta à Werk Room.
+
+**Verificação**
+- Novata no navegador, em 1280×720 e 390×844: a pauta avançou de "andar" até "porta" só com as ações pedidas. O recado não cobre a cartela. A seta aparece sobre a porta. Mapa, Guia, cartão e comando da passarela foram conferidos em captura.
+- Cartões em 1280×600, 1366×768 e 390×844: o Começar fica sempre à vista. Em 1366×768 o cartão cabe inteiro.
+- 6 temporadas rápidas e 4 com cinemáticas: stuck 0, erros {}, 10 coroas.
+- Invariante em todos os episódios. Flowtest de eliminação e de coroa completos.
+- Robô de QA sem erros de JS.
+
 ## 8.0.2 · "Como jogar" sempre visível e espelho explicado (2026-12-20)
 
 Pedido do usuário: os tutoriais antes dos desafios não apareciam, a costura não avisava que dá para usar as setas, e a Coreografia Espelho confundia.

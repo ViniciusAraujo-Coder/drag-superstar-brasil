@@ -37,6 +37,10 @@ O formato se inspira nos reality shows de competição drag, mas o universo é *
 - **Trajetória que pesa** (8.0): vitórias e tops ajudam em toda semana, lows e bottoms atrapalham, e a virada no fim da temporada é premiada; a final segue imprevisível
 - **Make no próprio retrato** (8.0): a maquiagem é feita sobre o mesmo rosto das fotos de perfil
 - **Comédia como roteiro** (8.0): premissa, voz, desenvolvimento, clímax e desfecho, com quadro de produção; na final, as respostas valem pelo quanto combinam com a sua queen
+- **Modo História e Modo Livre** (9.0): a primeira temporada guiada, com imprevistos que entram aos poucos, ou tudo liberado desde o começo
+- **Pauta da produção** (9.0): missões curtas que ensinam fazendo, com seta no cenário, extras opcionais e o mapa "O que fazer aqui" (tecla M)
+- **Cartão 1-2-3-4 em toda prova** (9.0): o que está acontecendo, o que fazer, como fazer e o que acontece depois, com o que conta na nota
+- **Guia oficial** com 15 capítulos, aberto pelo 📖 a qualquer momento da temporada
 - Interface adaptada para teclado e toque
 - Efeitos sonoros e trilha sintetizados pelo navegador, com música própria para cada cena
 
