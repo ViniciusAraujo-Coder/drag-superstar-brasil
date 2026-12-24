@@ -614,10 +614,13 @@ function wdDay() {
   });
   if (typeof wmsg == "function") wmsg("🪞 Look do dia trocado!");
   wdClose(1);
+  typeof ofPosa == "function" && ofPosa(31, 1.4);
 }
 function wdProt() {
-  if (typeof wst == "function") wst("prot");
   wdClose(1);
+  if (S.guard && typeof wmsg == "function") return wmsg("🔒 Seu look já está protegido neste episódio");
+  if (typeof ofUsa == "function") ofUsa("prot"); // 23.0: fecha a capa e o cadeado de perto (oficina30.js)
+  else if (typeof wst == "function") wst("prot");
 }
 function wdOk() {
   const c = WDE;

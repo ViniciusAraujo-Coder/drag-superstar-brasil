@@ -124,3 +124,4 @@
 .g9m-c li.a16-rv { align-items: start; }
 #game .a16 .t15q-op { display: grid; gap: 8px; margin-top: 10px; }
 #game .a16 .t15q-op .btn { width: 100%; font: 24px/1.1 VT323, monospace; text-align: left; padding: 10px 14px; white-space: normal; }
+.t15q-c .a16-esc li { color: #2a1008; }

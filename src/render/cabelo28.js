@@ -62,7 +62,7 @@ function pinta28(F, W, H, map, inv, un, put, get) {
         let nx, ny, dd, r, t = 0, k = 3;
         if (pts) {
           // distância até o eixo da mecha, medida em relação à largura naquele ponto
-          let m = 99, qx = 0, qy = 0;
+          let m = 9801, qx = 0, qy = 0;
           for (let i = 0; i < pts.length - 1; i++) {
             const [ax, ay, aw] = pts[i],
               [bx, by, bw] = pts[i + 1],
@@ -72,10 +72,11 @@ function pinta28(F, W, H, map, inv, un, put, get) {
               px = ax + ex * s,
               py = ay + ey * s,
               w = Math.max(0.3, aw + (bw - aw) * s),
-              q = Math.hypot(u - px, v - py) / w;
+              q = ((u - px) * (u - px) + (v - py) * (v - py)) / (w * w); // 23.0: compara ao quadrado; a raiz só no fim
             if (q < m) (m = q), (qx = px), (qy = py), (r = w), (t = (i + s) / (pts.length - 1));
           }
           if (m > 1) continue;
+          m = Math.sqrt(m);
           if (f.reto && v > pts[pts.length - 1][1] + 0.2) continue;
           dd = m;
           nx = (u - qx) / r;
@@ -83,7 +84,7 @@ function pinta28(F, W, H, map, inv, un, put, get) {
         } else if (f.t == "bola") {
           nx = (u - f.x) / f.rx;
           ny = (v - f.y) / f.ry;
-          dd = Math.hypot(nx, ny);
+          dd = Math.sqrt(nx * nx + ny * ny);
           if (dd > 1) continue;
           r = Math.min(f.rx, f.ry);
         } else {

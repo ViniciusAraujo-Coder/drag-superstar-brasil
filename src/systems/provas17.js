@@ -50,20 +50,31 @@ const p17Pag = {
     `<h4>O que os jurados vão olhar</h4><div class=p17-w>${Object.entries(e.w).sort((a, b) => b[1] - a[1]).map(([k, w], n) => `<div style="--k:${n}"><b>${L[k]}</b><i><u style="--w:${Math.round(w * 100)}%"></u></i><span>${P17V[k]} · ${P17N(Q[S.me].s[k])}</span></div>`).join("")}</div><div class=p17-e>${p17Eq().map(([i, t, s]) => `<div><b aria-hidden=true>${i}</b><span><strong>${t}</strong>${s}</span></div>`).join("")}</div>`,
 };
 // ---------- 1 · o briefing ----------
+// 23.0: o treino que combina com a prova (ou null)
+function p17Treino(k) {
+  if (typeof T23TR == "undefined" || !g9Hist()) return null;
+  if (k == "costura7") return "costura";
+  if (/^(comedia7|terror7|impro)$/.test(k)) return "improviso";
+  return typeof eq16Tem == "function" && eq16Tem() && S.tm[S.me] != null && eq16De(S.tm[S.me]).length > 1 ? "equipe" : null;
+}
 function p17Briefing(cb) {
   const e = ce(),
     d = p17De(),
     [gk, go] = xkOf(e),
     sp = mg4Spec(gk, go) || {},
     visto = t15Seen("p17:" + e.t),
-    pgs = visto ? [["resumo", () => p17Pag.ideia(d, e) + `<ol class="p17-p um">${d.p.map(([i, t], k) => `<li style="--k:${k}"><b aria-hidden=true>${i}</b><span>${t}</span></li>`).join("")}</ol>`]] : [["ideia", p17Pag.ideia], ["passos", p17Pag.faz], ["nota", p17Pag.nota]],
+    res = ["resumo", () => p17Pag.ideia(d, e) + `<ol class="p17-p um">${d.p.map(([i, t], k) => `<li style="--k:${k}"><b aria-hidden=true>${i}</b><span>${t}</span></li>`).join("")}</ol>`],
+    pgs = visto ? [res] : [res, ["nota", p17Pag.nota]], // 23.0: duas páginas; como se joga fica para o passo a passo do jogo
+    tr = visto ? null : p17Treino(gk),
     el = t15Ov("p17", ""),
     s = { p: 0, t: 0 };
   el.style.setProperty("--c", d.c);
   const draw = () => {
     s.t = 0;
-    el.innerHTML = `<div class=p17-c role=dialog aria-label="apresentação da prova"><header><span class=p17-ic aria-hidden=true>${sp.ic || "🎬"}</span><div><small>${e.f ? "Grande Final" : "Maxi Challenge · episódio " + (S.ep + 1)}</small><b>${e.tag}</b></div>${pgs.length > 1 ? `<span class=p17-n>${pgs.map((_, k) => `<i class="${k <= s.p ? "on" : ""}"></i>`).join("")}</span>` : ""}</header><div class=p17-m>${pgs[s.p][1](d, e)}</div><footer>${s.p == pgs.length - 1 && d.x ? `<p class=p17-x><b>Não caia nessa:</b> ${d.x}</p>` : "<span></span>"}<button type=button class="btn p17-go">${s.p < pgs.length - 1 ? "Continuar ▸" : "Estou pronta ▸"}</button></footer></div>`;
+    el.innerHTML = `<div class=p17-c role=dialog aria-label="apresentação da prova"><header><span class=p17-ic aria-hidden=true>${sp.ic || "🎬"}</span><div><small>${e.f ? "Grande Final" : "Maxi Challenge · episódio " + (S.ep + 1)}</small><b>${e.tag}</b></div>${pgs.length > 1 ? `<span class=p17-n>${pgs.map((_, k) => `<i class="${k <= s.p ? "on" : ""}"></i>`).join("")}</span>` : ""}</header><div class=p17-m>${pgs[s.p][1](d, e)}</div><footer>${s.p == pgs.length - 1 && d.x ? `<p class=p17-x><b>Não caia nessa:</b> ${d.x}</p>` : "<span></span>"}${tr && s.p == pgs.length - 1 ? `<button type=button class="btn ghost p17-tr">🎓 Treinar antes</button>` : ""}<button type=button class="btn p17-go">${s.p < pgs.length - 1 ? "Continuar ▸" : "Estou pronta ▸"}</button></footer></div>`;
     el.querySelector(".p17-go").onclick = segue;
+    const bt = el.querySelector(".p17-tr");
+    if (bt) bt.onclick = () => t15OvFim(el, () => t23Treina(tr).then(() => p17Briefing(cb)));
   };
   const segue = () => {
     if (s.t < 0.35) return;
@@ -304,11 +315,10 @@ function p17Bancada(b, c) {
         } catch (e) {}
         mr0.apply(this, a);
       },
-      aula = () => (typeof a17Prova == "function" ? a17Prova(joga) : joga()),
       eq = typeof eq16Tem == "function" && eq16Tem() && S.tm[S.me] != null && eq16De(S.tm[S.me]).length > 1;
     gm("dock");
     A.innerHTML = "";
-    p17Briefing(() => (eq ? (typeof a17Equipe == "function" ? a17Equipe(() => p17Divide(aula)) : p17Divide(aula)) : aula()));
+    p17Briefing(() => (eq ? p17Divide(joga) : joga()));
   };
   setInterval(() => {
     try {

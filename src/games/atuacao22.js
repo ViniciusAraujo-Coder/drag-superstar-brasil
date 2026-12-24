@@ -518,22 +518,4 @@ ${gap ? `<div class="h7-hk a22-op">${g.opts.map((w, i) => `<button type=button c
       return tt > 4 ? 1 : -1;
     };
 }
-// aula da Tina antes da primeira Novela (no lugar da aula de improviso)
-{
-  const A22AU = () => [
-    `<h3>Como se grava uma novela</h3><div class=a16-li><div><b>🎭</b><span>A personagem decide como os imprevistos caem: o que é a cara dela funciona melhor.</span></div><div><b>📖</b><span>Na leitura de mesa, as palavras douradas são as que vão sumir.</span></div><div><b>⏱️</b><span>Terminou de decorar? “Já decorei” começa antes e dá confiança.</span></div><div><b>🎬</b><span>Esqueceu? A colega segura a cena, mas a fala perde força.</span></div></div>`,
-  ];
-  const a22Aula = async () => {
-    await t15Falas(["Novela! Aqui não tem improviso solto: tem texto. Primeiro você lê, depois grava sem colinha."], 1);
-    await a16Quadro("como funciona a novela", A22AU());
-    await t15Falas(["E se algo der errado no meio da cena, não para! Escolha uma saída e siga."], 1);
-  };
-  if (typeof A16L != "undefined") A16L.novela = ["📖", "Novela", A22AU];
-  if (typeof a17Prova == "function") {
-    const ap0 = a17Prova;
-    a17Prova = window.a17Prova = function (go) {
-      if (xkOf(ce())[0] == "cena7" && typeof a16Aula == "function") return a16Aula("novela22", a22Aula, go);
-      return ap0.apply(this, arguments);
-    };
-  }
-}
+// 23.0: a aula avulsa saiu; quem ensina a Novela é o passo a passo da Tina (TUT25.cena7)

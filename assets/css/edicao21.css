@@ -118,18 +118,23 @@
 .ed-ajuda { padding: 3px 10px; border: 2px solid var(--ac); border-radius: 6px; background: #0008; color: var(--ac); font: 18px VT323, monospace; cursor: pointer; text-shadow: none; }
 .ed-ajuda:hover { background: var(--ac); color: #000; }
 .tut17 { position: absolute; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; background: #000b; animation: tut-in 0.2s ease-out; }
-.tut-c { width: min(660px, 92%); max-height: 94%; overflow: auto; display: grid; gap: 12px; padding: 18px 22px; border-radius: 16px; background: linear-gradient(180deg, #2a1242, #12061e); box-shadow: 0 0 0 3px #ffd24a, 0 16px 40px #000c; color: #fff; font: 21px/1.25 VT323, monospace; }
+.tut-c { width: min(700px, 94%); max-height: 94%; overflow: auto; display: grid; gap: 14px; padding: 18px 20px 14px; background: linear-gradient(#ffd24a, #ffd24a) 0 0 / 100% 4px no-repeat, #1b0830; box-shadow: 0 0 0 4px #0b0214, inset 0 0 0 2px #6a3aa6; font-size: 23px; line-height: 1.2; color: #fff; }
+.tut-pic { flex: none; width: 84px; height: 84px; overflow: hidden; background: #ff4fa8; box-shadow: 0 0 0 4px #0b0214, 0 0 0 7px #ffd24a; margin: 7px 8px 7px 7px; }
+.tut-pic img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.tut-tt { flex: 1; display: grid; gap: 6px; }
+.tut-tt small { font-size: 18px; color: #c9b0ff; }
+.tut-tt h3 { display: flex; align-items: center; gap: 10px; }
 .tut-c header { display: flex; align-items: center; gap: 12px; }
 .tut-c h3 { flex: 1; margin: 0; font: 15px/1.3 "Press Start 2P", VT323, monospace; color: #ffd24a; }
-.tut-ic { font-size: 34px; font-weight: 400; }
+.tut-ic { font-size: 28px; font-weight: 400; }
 .tut-n { color: #cdb8ec; }
-.tut-v { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding: 10px; border-radius: 12px; background: #0006; }
+.tut-v { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding: 12px; background: #0b021480; }
 .tut-v text { text-anchor: middle; }
 .tut-d { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
 .tut-d b { color: #ffd24a; font-weight: 400; }
 .tut-c footer { display: flex; align-items: center; gap: 10px; }
 .tut-dots { flex: 1; display: flex; justify-content: center; gap: 6px; }
-.tut-dots i { width: 10px; height: 10px; border-radius: 50%; background: #ffffff30; }
+.tut-dots i { width: 9px; height: 9px; background: #3a1a5e; }
 .tut-dots i.on { background: #ffd24a; }
 .tut-par { display: grid; justify-items: center; gap: 2px; }
 .tut-par small { color: #e6dcff; font-size: 18px; }
@@ -139,7 +144,7 @@
 .tut-um ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 .tut-m { display: inline-block; min-width: 76px; color: #ffd24a; }
 .tut-fila { display: flex; align-items: center; gap: 10px; }
-.tut-fila span { display: grid; justify-items: center; gap: 4px; padding: 8px 10px; border-radius: 10px; background: #ffffff0c; text-align: center; }
+.tut-fila span { display: grid; justify-items: center; gap: 4px; padding: 8px 10px; background: #ffffff0c; text-align: center; }
 .tut-fila span.ok { background: #3ddc9722; box-shadow: 0 0 0 2px #3ddc97; }
 .tut-fila i { font-style: normal; font-size: 28px; letter-spacing: 2px; }
 .tut-fila small { font-size: 17px; color: #e6dcff; line-height: 1.1; }

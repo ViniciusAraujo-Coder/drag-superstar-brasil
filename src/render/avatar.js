@@ -175,7 +175,7 @@ for(let p=0;p<N*N;p++){const r=REG[p];if(!r)continue;const x=p%N,y=(p/N)|0;let e
 // 20.3: enfeites da peruca (flores, anéis, elásticos) depois do contorno, para não escurecerem; só sobre cabelo
 if(DECO&&!C28)DECO.forEach(([x,y,c])=>{if(x<0||y<0||x>=N||y>=N)return;const p=y*N+x;if(REG[p]==1||REG[p]==6)fin[p]=c});
 const out=new Uint8ClampedArray(N*N*4);
-for(let p=0;p<N*N;p++){const x=p%N,y=(p/N)|0,c=fin[p]||bgc(x,y),v=hx(c);out[p*4]=v[0];out[p*4+1]=v[1];out[p*4+2]=v[2];out[p*4+3]=255}
+for(let p=0;p<N*N;p++){const x=p%N,y=(p/N)|0,c=fin[p]||(o._sf?null:bgc(x,y));if(!c)continue;/* 22.0: _sf = sem fundo */const v=hx(c);out[p*4]=v[0];out[p*4+1]=v[1];out[p*4+2]=v[2];out[p*4+3]=255}
 return out}
 
 // ---- elenco variado: cada queen com peruca, cor e pele diferentes ----
@@ -461,20 +461,22 @@ const hk=(a,b)=>{let h=(Math.imul(a+5,73856093)^Math.imul(b+3,19349663))>>>0;h=M
 const AT=divaAtt(ok,civ);
 // ================= cabeça (cache por vista) =================
 const hkey=ok+'|'+view;let HD=SPHC3[hkey];
-if(!HD){const HM=hairModel(o,ok+'|m7|0'),K=17/24,map=(x,y)=>[28+(x+.5-CX)/K,13+(y+.5-8.5)/K];
+if(!HD){const N28=drag&&typeof cabelo28=='function'/* 23.0: com o cabelo novo, o antigo não é nem calculado (era metade do tempo de criar uma boneca) */,HM=N28?{LOCKS:[],ws:0}:hairModel(o,ok+'|m7|0'),K=17/24,map=(x,y)=>[28+(x+.5-CX)/K,13+(y+.5-8.5)/K];
  const PL={10:11,11:10,12:9,13:9,14:9,15:8,16:8,17:8,18:8,19:8,20:7,21:7,22:8,23:8,24:8,25:9,26:10,27:11},PF=(x,y)=>PL[y]!=null&&x>=PL[y]&&x<=(y>=26?15:16);
  const RF=(x,y)=>((x+.5-16)/8.4)**2+((y+.5-18.6)/(y<18?9.4:8.6))**2<=1;
  const back1=[],front=[],B1=(x,y,c,s)=>{if(side&&x<12&&y>18)return;back1.push([x,y,c,s])},F1=(x,y,c,r,s)=>front.push([x,y,c,r,s]);
  const STR=new Map(),SIDEC=new Map(),F28=[];
  if(side){// perfil dedicado: rosto delicado + cabelo com o volume/comprimento do modelo frontal
   // 3.6: o mapa do cabelo frontal é lido numa grade 10 px mais larga, para saber o volume que passava da borda do sprite
+  const SPL={9:13,10:11,11:10,12:10,13:9,14:9,15:9,16:9,17:9,18:9,19:9,20:9,21:8,22:8,23:9,24:9,25:10,26:11},SBK=y=>y<=22?19:{23:19,24:18,25:17,26:15}[y];
+  const faceV=(x,y)=>SPL[y]!=null&&x>=SPL[y]&&x<=SBK(y)&&(y>=19||RF(x,y));
+  if(N28){for(let y=0;y<48;y++)for(let x=0;x<W;x++)if(faceV(x,y))F28.push([x,y,(!faceV(x,y+1)&&x>=11)||x>=18||(x==17&&y>=20&&y<=22)?S[2]:x==SPL[y]&&y>=13&&y<=16?S[4]:S[3],4])}else{
   const WW=W+10,hm=new Uint8Array(WW*48),l6=new Uint8Array(W*48);for(let y=0;y<48;y++)for(let x=0;x<WW;x++){const[u,v]=map(x,y);let h=HM.UNDER&&y<30&&HM.UNDER(u,v)?1:0;for(const L of HM.LOCKS)if(HM.segInfo(L,u,v)){h=1;if(L.layer==6&&x<W)l6[y*W+x]=1}hm[y*WW+x]=h}
   const H0=(x,y)=>x>=0&&x<WW&&y>=0&&y<48&&hm[y*WW+x];
   let bg=0;for(let y=14;y<=16;y++)for(let x=11;x<=16;x++)if(l6[y*W+x]&&RF(x,y))bg++;const bang=bg>=4||HM.ws==9||HM.ws==16;
   // mesma cabeça redonda da frente; metade da frente é rosto, a de trás é cabelo (silhueta frontal deslocada para trás)
   // 3.4: perfil desenhado (antes era o círculo da frente cortado, com o nariz como 1 pixel solto): testa reta, nariz de botão, lábios e queixo
-  const SPL={9:13,10:11,11:10,12:10,13:9,14:9,15:9,16:9,17:9,18:9,19:9,20:9,21:8,22:8,23:9,24:9,25:10,26:11},SBK=y=>y<=22?19:{23:19,24:18,25:17,26:15}[y];
-  const faceV=(x,y)=>SPL[y]!=null&&x>=SPL[y]&&x<=SBK(y)&&(y>=19||RF(x,y));let tyH=99;for(let p=0;p<WW*48;p++)if(hm[p]){tyH=(p/WW)|0;break}let mxR=0;for(let p=0;p<WW*48;p++)if(hm[p])mxR=Math.max(mxR,p%WW);const shR=Math.max(0,Math.min(2,31-mxR));
+  let tyH=99;for(let p=0;p<WW*48;p++)if(hm[p]){tyH=(p/WW)|0;break}let mxR=0;for(let p=0;p<WW*48;p++)if(hm[p])mxR=Math.max(mxR,p%WW);const shR=Math.max(0,Math.min(2,31-mxR));
   // 3.6: em vez de cortar reto na coluna 31, o volume de trás (x>XC) é comprimido para caber até x30, com a curva preservada
   const XC=21,mxE=mxR+shR,kC=mxE>30?(30-XC)/(mxE-XC):1,Hc=(x,y)=>{if(x<=XC)return H0(x,y);const a=XC+(x-XC)/kC,b=XC+(x+1-XC)/kC;for(let q=Math.floor(a);q<Math.max(Math.floor(a)+1,Math.ceil(b));q++)if(H0(q,y))return 1;return 0};let hlC=12;for(let y=6;y<22;y++)if(RF(15,y)&&!H0(15,y)){hlC=Math.max(10,y);break}const dome=(x,y)=>((x+.5-17)/10.2)**2+((y+.5-18.5)/(18.5-tyH))**2<=1;
   const HB=new Uint8Array(W*48);
@@ -532,9 +534,9 @@ if(!HD){const HM=hairModel(o,ok+'|m7|0'),K=17/24,map=(x,y)=>[28+(x+.5-CX)/K,13+(
      else if(up&&r>=R0*.6&&r<R0*.6+1.2&&py<Oy-2&&px<Ox+5&&f>=.2)k=5;/* um arco de brilho, dividido por mecha */}
     if(STR.get(p)===0)k=Math.max(k,4);/* borda iluminada da mecha lateral */
     SIDEC.set(p,H[Math.max(1,Math.min(5,k))])}}
-  for(let y=0;y<48;y++)for(let x=0;x<W;x++){const h=HB[y*W+x];if(faceV(x,y))F28.push([x,y,(!faceV(x,y+1)&&x>=11)||x>=18||(x==17&&y>=20&&y<=22)?S[2]:x==SPL[y]&&y>=13&&y<=16?S[4]:S[3],4]);
+  for(let y=0;y<48;y++)for(let x=0;x<W;x++){const h=HB[y*W+x];
    if(h==2)F1(x,y,H[3],6,-1);else if(y<=29&&h&&!(y>=24&&x<=18))F1(x,y,H[3],6,-1);else if(h)back1.push([x,y,H[3],-1]);
-   else if(faceV(x,y)){const lw=!faceV(x,y+1);F1(x,y,lw&&x>=11?S[2]:x>=18?S[2]:(x==SBK(y)&&y>=24)?S[2]:(x==17&&y>=20&&y<=22)?S[2]:(x==SPL[y]&&y>=13&&y<=16)?S[4]:S[3],4)}}}
+   else if(faceV(x,y)){const lw=!faceV(x,y+1);F1(x,y,lw&&x>=11?S[2]:x>=18?S[2]:(x==SBK(y)&&y>=24)?S[2]:(x==17&&y>=20&&y<=22)?S[2]:(x==SPL[y]&&y>=13&&y<=16)?S[4]:S[3],4)}}}}
  else{
  for(let y=0;y<30;y++)for(let x=0;x<W;x++){const[u,v]=map(x,y);if(HM.UNDER&&HM.UNDER(u,v))B1(x,y,H[2],-1)}
  for(const L of HM.LOCKS){if(L.layer!=1)continue;for(let y=0;y<40;y++)for(let x=0;x<W;x++){const[u,v]=map(x,y),g=HM.segInfo(L,u,v);if(g)B1(x,y,H[3],L.id)}}
@@ -543,7 +545,7 @@ if(!HD){const HM=hairModel(o,ok+'|m7|0'),K=17/24,map=(x,y)=>[28+(x+.5-CX)/K,13+(
  else for(let y=6;y<30;y++)for(let x=0;x<W;x++){if(!faceAt(x,y))continue;if(back){F1(x,y,H[3],1,-2);continue}let k=3;if(x>=21)k=2;F1(x,y,S[k],4)}
  for(const L of HM.LOCKS){if(L.layer!=6)continue;for(let y=0;y<40;y++)for(let x=0;x<W;x++){if(side&&((PF(x,y)&&y>15)||(x<12&&y>18)))continue;const[u,v]=map(x,y),g=HM.segInfo(L,u,v);if(g)F1(x,y,H[3],6,L.id)}}}
  // pintura do cabelo: massa com luz, brilho, sombra e mechas
- {const HG=new Int16Array(N).fill(-9),FG=new Uint8Array(N),curly=[2,3,10,15].includes(HM.ws)||I('wt')==1;
+ if(!N28){const HG=new Int16Array(N).fill(-9),FG=new Uint8Array(N),curly=[2,3,10,15].includes(HM.ws)||I('wt')==1;
   back1.forEach(e=>{HG[e[1]*W+e[0]]=-1});front.forEach(e=>{const p=e[1]*W+e[0];if(e[3]==4){FG[p]=1;HG[p]=-9}else{HG[p]=e[4]>=0?e[4]:-1;FG[p]=0}});
   const topY=[];for(let x=0;x<W;x++){topY[x]=99;for(let y=0;y<Hh;y++)if(HG[y*W+x]>-9){topY[x]=y;break}}
   const tone=(x,y,frontL)=>{const p=y*W+x;let t=3;const ty=topY[x];if((side?(x>=9&&x<=17):x<15)&&y<ty+(side?6:8))t=4;if(y==ty+2&&x>=6&&x<=20&&x%2==0)t=5;else if(y==ty+3&&x>=7&&x<=19&&x%2)t=4;if(x>=22)t=Math.min(t,2);if(y>=29)t=Math.min(t,2);if(y>=37)t=1;
@@ -555,7 +557,7 @@ if(!HD){const HM=hairModel(o,ok+'|m7|0'),K=17/24,map=(x,y)=>[28+(x+.5-CX)/K,13+(
   if(side){const rc=e=>{const c=SIDEC.get(e[1]*W+e[0]);if(c)e[2]=c};back1.forEach(rc);front.forEach(e=>{if(e[3]!=4)rc(e)})}}
  // sombra do queixo e lateral do rosto
  if(!back&&!side){const fm=new Set(front.filter(e=>e[3]==4).map(e=>e[1]*W+e[0]));front.forEach(e=>{if(e[3]!=4)return;const p=e[1]*W+e[0];if(!fm.has(p+W))e[2]=S[2];else if(!fm.has(p+2*W)&&e[0]>=11&&e[0]<=20)e[2]=S[2]})}
- if(drag&&typeof cabelo28=='function'){// 21.0: rosto de sempre + cabelo e acessórios de cabelo28.js
+ if(N28){// 21.0: rosto de sempre + cabelo e acessórios de cabelo28.js
   const c=cabelo28(o,view,W,Hh,SPR28.map,SPR28.inv,1);HD=SPHC3[hkey]={back1:c.tr,front:(side?F28:front.filter(e=>e[3]==4)).concat(c.fr),top:c.topo,acess:c.acess}}
  else HD=SPHC3[hkey]={back1,front,top:Math.max(0,Math.round(9+(HM.TOP-13)*K))}}
 // ================= corpo =================

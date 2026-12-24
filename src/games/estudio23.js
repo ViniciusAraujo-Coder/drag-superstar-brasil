@@ -1676,23 +1676,7 @@ GAMES.filme23 = (o, cb) => gFilme23(o, cb);
       EPOOL.push(e);
     });
   }
-  // aula da Tina antes da primeira produção
-  const A23AU = () => [
-    `<h3>Como se grava uma produção</h3><div class=a16-li><div><b>🎭</b><span>O papel pede talentos. Escolher um que combina com você já é meio caminho.</span></div><div><b>📣</b><span>Leia a direção da cena: ela diz o clima, não a resposta.</span></div><div><b>🎥</b><span>No close, comédia e sátira aguentam cara grande. Em policial e ficção, menos é mais.</span></div><div><b>😂</b><span>Piada boa espera a colega terminar: responda no respiro ✦.</span></div><div><b>🔦</b><span>Monólogo tem arco: começa calmo, vira e explode no fim.</span></div></div>`,
-  ];
-  const a23Aula = async () => {
-    await t15Falas(["Estúdio de cinema! Hoje vocês gravam uma produção inteira: figurino, cenário, roteiro e câmera."], 1);
-    await a16Quadro("como funciona o estúdio", A23AU());
-    await t15Falas(["Cada cena pede uma coisa diferente. Escute a direção e vista a personagem!"], 1);
-  };
-  if (typeof A16L != "undefined") A16L.estudio = ["🎬", "Estúdio de Cinema", A23AU];
-  if (typeof a17Prova == "function") {
-    const ap0 = a17Prova;
-    a17Prova = window.a17Prova = function (go) {
-      if (xkOf(ce())[0] == "filme23" && typeof a16Aula == "function") return a16Aula("estudio23", a23Aula, go);
-      return ap0.apply(this, arguments);
-    };
-  }
+  // 23.0: a aula avulsa saiu; quem ensina o Estúdio é o passo a passo da Tina (TUT25.filme23)
   // demonstração do cartão: claquete batendo e a câmera entrando em close
   if (typeof M4DEMO != "undefined" && typeof M4F == "function")
     M4DEMO.filme23 = (X, t, c) => {

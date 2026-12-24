@@ -57,10 +57,15 @@ function fxVoid(X, cv, W) {
     const g = X.createRadialGradient(w / 2, h * 0.42, 0, w / 2, h * 0.42, Math.hypot(w, h) * 0.62);
     g.addColorStop(0, p[0]);
     g.addColorStop(1, p[1]);
-    FX.vd = { key, g };
+    const c = document.createElement("canvas");
+    c.width = w;
+    c.height = h;
+    const y = c.getContext("2d", { alpha: false });
+    y.fillStyle = g;
+    y.fillRect(0, 0, w, h);
+    FX.vd = { key, c };
   }
-  X.fillStyle = FX.vd.g;
-  X.fillRect(0, 0, w, h);
+  X.drawImage(FX.vd.c, 0, 0); // 22.0: fundo guardado
   if (!FX.bok)
     FX.bok = Array.from({ length: 24 }, () => ({ x: Math.random(), y: Math.random(), r: 0.012 + Math.random() * 0.03, s: 0.2 + Math.random() * 0.8, c: Math.random() }));
   const t = performance.now() / 1000,

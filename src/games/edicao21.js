@@ -125,7 +125,7 @@ function ed21Coach(k, P, fim, forca, onde) {
   };
   const pinta = () => {
     const p = P[i];
-    ov.innerHTML = `<div class=tut-c role=dialog aria-label="${ed21Esc(p.t)}"><header><b class=tut-ic>${p.ic}</b><h3>${ed21Esc(p.t)}</h3><span class=tut-n>${i + 1}/${P.length}</span></header>${p.v ? `<div class=tut-v>${p.v}</div>` : ""}<ul class=tut-d>${p.d.map((t) => `<li>${t}</li>`).join("")}</ul><footer>${i ? `<button type=button class="btn ghost" data-t=-1>◀ Voltar</button>` : `<button type=button class="btn ghost" data-t=pula>Pular</button>`}<span class=tut-dots>${P.map((_, j) => `<i class="${j == i ? "on" : ""}"></i>`).join("")}</span><button type=button class=btn data-t=1>${i == P.length - 1 ? "Entendi! ▶" : "Próximo ▶"}</button></footer></div>`;
+    ov.innerHTML = `<div class=tut-c role=dialog aria-label="${ed21Esc(p.t)}"><header>${typeof PRODQ != "undefined" && typeof av == "function" ? `<span class=tut-pic>${av(PRODQ, 96)}</span>` : ""}<div class=tut-tt><small>Tina Claquete explica</small><h3><b class=tut-ic aria-hidden=true>${p.ic}</b>${ed21Esc(p.t)}</h3></div><span class=tut-n>${i + 1}/${P.length}</span></header>${p.v ? `<div class=tut-v>${p.v}</div>` : ""}<ul class=tut-d>${p.d.map((t) => `<li>${t}</li>`).join("")}</ul><footer>${i ? `<button type=button class="btn ghost" data-t=-1>◀ Voltar</button>` : `<button type=button class="btn ghost" data-t=pula>Pular</button>`}<span class=tut-dots>${P.map((_, j) => `<i class="${j == i ? "on" : ""}"></i>`).join("")}</span><button type=button class=btn data-t=1>${i == P.length - 1 ? "Entendi! ▶" : "Próximo ▶"}</button></footer></div>`;
     const b = ov.querySelector("[data-t='1']");
     b && b.focus({ preventScroll: true });
   };

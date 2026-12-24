@@ -1,8 +1,8 @@
 // tut25.js (17.5) — tutorial em partes para TODOS os desafios
-// Na 1ª vez de cada desafio, depois do cartão de introdução ("Começar"), abre o passo a passo com desenho
-// (mesmo visual do tutorial da Ilha de Edição: ed21Coach). O jogo só começa quando o tutorial fecha.
+// 23.0: na 1ª vez de cada desafio aparece SÓ o passo a passo da Tina (ed21Coach); o jogo começa quando ele fecha.
+// Nas outras vezes aparece SÓ o cartão curto, com objetivo e teclas. Antes vinham os dois, um atrás do outro.
 // Os desafios de humor e o terror já têm tutorial dentro do jogo (H7TUT / jgMesa) e ficam de fora.
-// Para ver de novo: botão "📖 Tutorial" no cartão de introdução.
+// Para ver de novo: botão "📖 Como se joga" no cartão, ou 📖 Guia da Tina › As provas (T25NM).
 
 // fila de quadrinhos: [emoji, legenda, ok?] e "→" entre eles
 const t25F = (...L) =>
@@ -163,10 +163,15 @@ if (typeof gfxTutGo == "function") {
 if (typeof mg4Show == "function") {
   const sh0 = mg4Show;
   mg4Show = function (sp, op) {
-    // cartões fora do palco (ex.: Transformação em Dupla) não passam pelo gfxTutGo: o tutorial entra antes do onGo
-    if (op && !op.arcade && !op.watch && op.onGo && !op._t25 && sp && t25Passos(sp.key, sp.vkey)) {
-      const on = op.onGo;
-      op = Object.assign({}, op, { _t25: 1, onGo: () => t25Abre(sp.key, sp.vkey, on) });
+    const bot = typeof navigator != "undefined" && navigator.webdriver && !window.__coachTest;
+    if (sp && op && !op.arcade && !bot) {
+      // primeira vez: o passo a passo entra no lugar do cartão
+      if (op.onGo && t25Passos(sp.key, sp.vkey) && !ed21Visto("g:" + sp.key)) {
+        mg4Hide();
+        return t25Abre(sp.key, sp.vkey, op.onGo);
+      }
+      // humor e terror: quem explica é o tutorial de dentro do jogo; o cartão fica curto
+      if (T25SKIP.has(sp.key)) op = Object.assign({}, op, { full: 0 });
     }
     const r = sh0.call(this, sp, op);
     try {
@@ -177,7 +182,9 @@ if (typeof mg4Show == "function") {
         const b = document.createElement("button");
         b.type = "button";
         b.className = "btn sm ghost mg4i-tut";
-        b.textContent = "📖 Tutorial";
+        b.textContent = "📖 Como se joga";
+        const vr = ft.querySelector(".mg4i-more");
+        vr && vr.remove(); // "Ver regras" diria a mesma coisa
         b.onclick = (e) => {
           e.stopPropagation();
           t25Abre(k || sp.key, sp.vkey, null, 1);
@@ -187,4 +194,29 @@ if (typeof mg4Show == "function") {
     } catch (e) {}
     return r;
   };
+}
+
+// ---------- 📖 Guia da Tina: a primeira página do guia (canal10.js) ----------
+// Um lugar só para rever: a visita, a semana, os treinos e como se joga cada prova.
+const T25NM = {
+  Minis: { danca: ["💃", "Dança"], memo: ["🪞", "Memória"], papa: ["📷", "Paparazzi"], pose: ["📸", "Foto"], salto: ["👠", "Corrida de salto"], luz: ["🔦", "Holofote"], fio: ["🧵", "Fio dourado"], canto: ["🎤", "Canto"], make: ["🖌️", "Make rápida"], look: ["👗", "Araras"], atelie: ["✂️", "Ateliê"], novela: ["📺", "Reação"], cena: ["✚", "Marca de cena"], piada: ["🎙️", "Piada"], talk: ["🛋️", "Talk show"], impro: ["⚡", "Improviso"], stand: ["😂", "Stand-up"], tips: ["🎉", "Animar a plateia"] },
+  Principais: { costura7: ["🪡", "Costura"], make7: ["💄", "Maquiagem"], transf7: ["👯", "Transformação"], cena7: ["📖", "Novela"], filme23: ["🎬", "Estúdio de Cinema"], canto7: ["🎼", "Canto ao vivo"], coreo7: ["🕺", "Coreografia"] },
+};
+// passos que não falam com a prova inteira: a peça de humor usa os quadros do próprio jogo
+const T25HU = () => (typeof H7TUT == "undefined" ? [] : [].concat(H7TUT.palco || [], H7TUT.anel || [], H7TUT.inter || []));
+function t25Ver(k) {
+  if (document.querySelector(".tut17")) return;
+  ed21Coach("ver:" + k, k == "humor" ? T25HU() : TUT25[k], null, 1);
+}
+function t25GuiaHtml() {
+  const on = g9In(),
+    b = (js, ic, t) => `<button type=button class="btn sm ghost" onclick="${js}">${ic} ${t}</button>`,
+    sec = (t, d, h) => `<section class=gt-s><h3>${t}</h3><p>${d}</p><div class=gt-b>${h}</div></section>`;
+  return `<div class=gt>${
+    on
+      ? sec("A Werk Room", "A Tina anda com você pela sala, parada por parada.", b("werk();g9Refazer()", "🚶‍♀️", "Refazer a visita")) +
+        sec("A semana", "Os quadros que aparecem no caminho.", b("t15Quadro()", "🗓️", "A semana e a nota") + Object.entries(A16L).map(([k, x]) => b(`a16Rever('${k}')`, x[0], x[1])).join("")) +
+        sec("Treinar", "Pratique sem valer nota e sem gastar ação.", Object.entries(T23TR).map(([k, x]) => b(`t23Treina('${k}')`, x[0], x[1])).join(""))
+      : `<p class=gt-n>Dentro de uma temporada, aqui também dá para refazer a visita, rever a semana e treinar.</p>`
+  }${sec("Como se joga: provas principais", "O passo a passo de cada uma.", Object.entries(T25NM.Principais).map(([k, x]) => b(`t25Ver('${k}')`, ...x)).join("") + b("t25Ver('humor')", "🤣", "Humor no palco"))}${sec("Como se joga: minis", "Rápidas, mas valem vantagem.", Object.entries(T25NM.Minis).map(([k, x]) => b(`t25Ver('${k}')`, ...x)).join(""))}</div>`;
 }

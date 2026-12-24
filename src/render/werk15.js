@@ -25,25 +25,21 @@ const WKSEAT = [
 const WKC = { make: "#ff5fb8", elenco: "#ffb060", palco: "#ffd24a", mural: "#ffd24a", fig: "#4ab8ff", sew: "#3ddc97", inv: "#b8f050", ens: "#b07aff", som: "#b07aff", lounge: "#ff9a4a", lanche: "#ff9a4a", foto: "#ffc2e8", arc: "#2fd4c4" };
 // k (chave), área de alcance (x, y, w, h, rr), pad = [x, y] da luz no chão, rótulo e ação
 const WKST = () => {
-  const sit = (k, s) => () => {
-    const a = S.ap;
-    wst(k);
-    if (a) meSit(s);
-  };
+  const of = (k) => () => ofUsa(k); // 22.0: senta, faz de perto e só então ganha (oficina29.js)
   return [
-    { k: "make", x: 16, y: 56, w: 144, h: 26, rr: 13, pad: [112, 93], label: "💄 Penteadeira · fazer Glam (+10)", use: sit("gl", "mk") },
-    { k: "elenco", x: 170, y: 44, w: 36, h: 36, rr: 14, pad: [188, 90], label: "📋 Quadro do elenco · ver amizades", use: () => tabO("ami") },
-    { k: "palco", x: 214, y: 50, w: 52, h: 30, rr: 14, pad: [240, 91], label: "🚪 Porta do palco · ir para a Mini Challenge", use: () => mini() },
-    { k: "mural", mural: 1, x: 278, y: 44, w: 24, h: 36, rr: 14, pad: [290, 90], label: "🏆 Mural da Fama · campeãs anteriores", use: () => typeof muralPlay == "function" && muralPlay() },
-    { k: "fig", x: 316, y: 48, w: 148, h: 32, rr: 14, pad: [368, 91], label: "👗 Arara · proteger o look", use: () => wst("prot") },
-    { k: "inv", x: 32, y: 130, w: 48, h: 30, rr: 12, pad: [56, 169], label: "🔍 Mesa de corte · investigar sabotagem", use: () => wst("inv") },
-    { k: "sew", x: 112, y: 130, w: 48, h: 30, rr: 14, pad: [136, 169], label: "🧵 Máquina de costura · Glam (+10)", use: sit("gl", "sew") },
-    { k: "ens", x: 324, y: 122, w: 120, h: 46, rr: 3, pad: [388, 146], label: "🎤 Tablado · ensaiar (+10)", use: () => wst("ens") },
-    { k: "som", x: 464, y: 160, w: 16, h: 16, rr: 12, pad: [455, 188], label: "📻 Caixa de som · animar a Werk Room", use: () => (QL.party > 0 ? wmsg("A festa já está rolando! 🎶") : qlParty(WD)) },
-    { k: "lounge", x: 32, y: 196, w: 64, h: 28, rr: 14, pad: [64, 236], label: "🛋️ Sofá · descansar (+30 energia)", use: sit("rest", "sofa") },
-    { k: "lanche", x: 112, y: 208, w: 16, h: 14, rr: 11, pad: [120, 234], label: "🥂 Mesinha de petiscos · beliscar e ouvir fofoca", use: () => qlSnack() },
-    { k: "foto", x: 310, y: 206, w: 52, h: 22, rr: 8, pad: [336, 224], label: "📸 Cantinho da foto · treinar a pose (de graça)", use: () => typeof t15Foto == "function" && t15Foto() },
-    { k: "arc", x: 400, y: 200, w: 64, h: 24, rr: 13, pad: [416, 236], label: "🕹️ Fliperama · sala de jogos", use: () => (S.ap ? arcade() : wmsg("Sem ações restantes")) },
+    { k: "make", x: 16, y: 56, w: 144, h: 26, rr: 13, pad: [112, 93], label: "💄 Penteadeira · fazer Glam (até +13)", use: of("mk") },
+    { k: "elenco", x: 170, y: 44, w: 36, h: 36, rr: 14, pad: [188, 90], label: "📋 Quadro do elenco · ver amizades", use: () => ofGesto("elenco", () => tabO("ami")) },
+    { k: "palco", x: 214, y: 50, w: 52, h: 30, rr: 14, pad: [240, 91], label: "🚪 Porta do palco · ir para a Mini Challenge", use: () => ofGesto("palco", () => mini()) },
+    { k: "mural", mural: 1, x: 278, y: 44, w: 24, h: 36, rr: 14, pad: [290, 90], label: "🏆 Mural da Fama · campeãs anteriores", use: () => ofGesto("mural", () => typeof muralPlay == "function" && muralPlay()) },
+    { k: "fig", x: 316, y: 48, w: 148, h: 32, rr: 14, pad: [368, 91], label: "👗 Arara · proteger o look", use: () => ofUsa("prot") },
+    { k: "inv", x: 32, y: 130, w: 48, h: 30, rr: 12, pad: [56, 169], label: "🔍 Mesa de corte · investigar sabotagem", use: of("inv") },
+    { k: "sew", x: 112, y: 130, w: 48, h: 30, rr: 14, pad: [136, 169], label: "🧵 Máquina de costura · Glam (até +13)", use: of("sew") },
+    { k: "ens", x: 324, y: 122, w: 120, h: 46, rr: 3, pad: [388, 146], label: "🎤 Tablado · ensaiar (até +13)", use: of("ens") },
+    { k: "som", x: 464, y: 160, w: 16, h: 16, rr: 12, pad: [455, 188], label: "📻 Caixa de som · animar a Werk Room", use: () => ofSom() },
+    { k: "lounge", x: 32, y: 196, w: 64, h: 28, rr: 14, pad: [64, 236], label: "🛋️ Sofá · descansar (até +39 energia)", use: of("sofa") },
+    { k: "lanche", x: 112, y: 208, w: 16, h: 14, rr: 11, pad: [120, 234], label: "🥂 Mesinha de petiscos · beliscar e ouvir fofoca", use: () => ofPetisco() },
+    { k: "foto", x: 310, y: 206, w: 52, h: 22, rr: 8, pad: [336, 224], label: "📸 Cantinho da foto · treinar a pose (de graça)", use: () => ofFoto() },
+    { k: "arc", x: 400, y: 200, w: 64, h: 24, rr: 13, pad: [416, 236], label: "🕹️ Fliperama · sala de jogos", use: () => ofFicha() },
   ];
 };
 const wkSt = (k) => (typeof WD != "undefined" && WD && WD.props ? WD.props.find((p) => p.k == k) : null);

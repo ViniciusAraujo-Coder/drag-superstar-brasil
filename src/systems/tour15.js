@@ -11,7 +11,8 @@
 //   await usa("make", texto)     espera ela apertar E ali (a ação de verdade fica por conta da casa)
 //   await espera(fn, texto)      espera qualquer condição
 // Estado salvo: S.g9 = { s: parada atual, off: terminou/pulou, re: refazendo }. Modo Livre começa com off.
-// Também moram aqui os treinos (foto, dublagem, quadro) e os avisos de primeira vez (t15First).
+// Também moram aqui o quadro do elenco e os avisos de primeira vez (t15First). 23.0: o mapa de todas as
+// explicações do jogo está em TECHNICAL_DOCUMENTATION.md: uma voz (a Tina), uma explicação por momento, um lugar para rever (📖 Guia).
 // =====================================================================
 const T15 = { on: 0, tk: 0, ph: "", tx: "", n: 0, waits: [], hi: null, use: null, stars: null, mark: null, box: null, tina: null, path: null, ptT: 0, ov: null, ok: 0 };
 const t15K = (k, t) => (k);
@@ -21,7 +22,9 @@ const t15Nm = () => Q[S.me].n.split(" ")[0];
 
 function g9St() {
   if (!g9In()) return null;
-  if (!S.g9 || S.g9.s == null) S.g9 = { s: 0, off: 0 };
+  if (!S.g9 || S.g9.s == null) S.g9 = { s: 0, off: 0, v: 2 };
+  // 23.0: a visita encolheu de 12 para 8 paradas; quem salvou no meio continua do lugar equivalente
+  if (S.g9.v != 2) (S.g9.s = [0, 1, 2, 2, 3, 4, 4, 4, 5, 5, 6, 7][S.g9.s] ?? 0), (S.g9.v = 2);
   return S.g9;
 }
 const g9Cine = () => typeof CINE != "undefined" && CINE && CINE.on;
@@ -36,7 +39,7 @@ function g9Refazer() {
   if (!g9In()) return;
   g9MapClose();
   t15Stop();
-  S.g9 = { s: 0, off: 0, re: 1 };
+  S.g9 = { s: 0, off: 0, re: 1, v: 2 };
 }
 const t15Livre = () => {
   const m = document.getElementById("m"),
@@ -218,6 +221,8 @@ function t15Tina(x, y) {
 const t15Diz = (t) => T15.tina && typeof say == "function" && say("tina", t, 1);
 
 // ---------- o roteiro ----------
+// 23.0: oito paradas, só o que a sala tem para ensinar. Cada prova, a passarela e os jurados se explicam na hora.
+const t15Cena = (k, f) => () => new Promise((r) => ofAbre(k, (q) => (f(q || 0), r())) || r()); // a cena de verdade (oficina29.js), por conta da casa
 const T15PASSOS = [
   {
     id: "oi",
@@ -225,17 +230,15 @@ const T15PASSOS = [
       t15Tina(264, 214);
       await t15Espera(() => T15.tina && !T15.tina.path.length, "Alguém da produção está vindo falar com você…");
       await t15Falas([
-        "Psiu! {n}! Aqui, ó. Oi!",
-        "Tina Claquete, da produção. Se hoje der tudo certo, fui eu. Se der errado, foi a iluminação.",
-        { t: "Primeira vez nos bastidores de um reality?", op: [["Primeira! Tô tremendo.", "Treme bonito, que a câmera gosta. Fica comigo que eu te levo pela mão."], ["Eu já nasci pronta.", "Adoro! Mas olha o cabo no chão, que queen pronta também tropeça."]] },
-        "Vou te mostrar a Werk Room antes da primeira prova. Sem correria: aqui a conversa só anda quando você quiser.",
+        "Psiu! {n}! Aqui, ó. Oi! Tina Claquete, da produção. Se hoje der tudo certo, fui eu. Se der errado, foi a iluminação.",
+        { t: "Primeira vez nos bastidores de um reality?", op: [["Primeira! Tô tremendo.", "Treme bonito, que a câmera gosta. Vem que eu te mostro a Werk Room."], ["Eu já nasci pronta.", "Adoro! Então é só uma voltinha. Olha o cabo no chão, que queen pronta também tropeça."]] },
       ]);
     },
   },
   {
     id: "andar",
     f: async () => {
-      await t15Falas(["Vamos começar pelo básico, querida! Você é quem tem a setinha rosa em cima da cabeça.", t15K("Para andar, use [W] [A] [S] [D] ou as setas [←] [↑] [↓] [→]. Quero ver você explorando esse lugar!", "Para andar, toque no chão ou use as setas da tela. Quero ver você explorando esse lugar!")]);
+      await t15Falas(["Você é quem tem a setinha rosa na cabeça. Para andar: [W] [A] [S] [D], as setas, ou um clique no chão."]);
       T15.stars = [[200, 203, 0], [280, 187, 0], [200, 107, 0]];
       await t15Espera(
         () => {
@@ -249,7 +252,7 @@ const T15PASSOS = [
           T15.alvo = nx || null;
           return !nx;
         },
-        t15K("Ande com [W][A][S][D] ou as setas e pise nas 3 estrelas do chão.", "Toque no chão para andar e pise nas 3 estrelas."),
+        "Ande com [W][A][S][D] ou as setas e pise nas 3 estrelas do chão.",
         () => `${T15.stars.filter((s) => s[2]).length}/3 ★`,
       );
       T15.stars = null;
@@ -258,36 +261,19 @@ const T15PASSOS = [
     },
   },
   {
-    id: "achar",
+    id: "camarim",
     f: async () => {
-      await t15Falas([
-        "Agora, o mapa da casa. Cada letreiro aceso é um lugar com uma função.",
-        { t: "De um lado ficam o camarim e a costura…", ver: "sew" },
-        { t: "…do outro, o figurino, o ensaio, a foto e o fliperama.", ver: "ens" },
-        { t: "E no meio, o PALCO. Toda semana termina atravessando aquela porta. Mas calma, ainda não.", ver: "palco" },
-        "Está vendo as luzes redondas no chão? Cada uma é a marca de uma estação. Parou em cima, dá para usar.",
-      ]);
+      await t15Falas(["Cada letreiro aceso é um lugar, e a luz redonda no chão é onde você para para usar.", { t: "Começa pelo CAMARIM. Para na luz rosa, aperta [E] e capricha nessa make.", ver: "make" }]);
       t15Tina(140, 123);
-      await t15Vai("make", "Encontre o CAMARIM e pare na luz rosa do chão.");
-      t15Ok("ACHOU!");
-    },
-  },
-  {
-    id: "usar",
-    f: async () => {
-      await t15Falas([{ t: "Repara: quando você para na marca, o nome da estação aparece embaixo da tela.", ver: "make" }, { t: t15K("Aí é só apertar [E]. Vai, senta e capricha nessa make.", "Aí é só tocar no botão [E]. Vai, senta e capricha nessa make."), ver: "make" }]);
-      await t15Usa("make", t15K("Na luz rosa, aperte [E] para usar a penteadeira.", "Na luz rosa, toque em [E] para usar a penteadeira."), async () => {
-        S.glam = Math.min(25, S.glam + 10);
-        meSit("mk");
-        t15Ok("GLAM +10");
+      await t15Usa("make", "Vá até a luz rosa do CAMARIM e aperte [E].", t15Cena("mk", (q) => {
+        S.glam = Math.min(25, S.glam + Math.round(8 + q * 5));
         hudR();
-        await t15Espera(() => (T15.mk = (T15.mk || 0) + 1) > 110, "Um cílio, mais um cílio…");
-        T15.mk = 0;
-      });
+        meSit("mk", 1);
+        t15Ok("GLAM +" + Math.round(8 + q * 5));
+      }));
       await t15Falas([
-        "Linda! Você ganhou +10 de GLAM, que vira ponto na passarela.",
-        { t: "Normalmente isso custa uma ação. São 4 estrelas por episódio, ali embaixo, do lado do seu nome.", ui: 1 },
-        "Quando elas acabam, acabou a preparação. Hoje quem paga é a produção. Não acostuma.",
+        "Linda! Quanto melhor você faz, mais GLAM ganha, e glam vira ponto na passarela.",
+        { t: "Só que isso custa uma ação. São 4 estrelas por episódio, ali embaixo. Hoje a produção paga. Não acostuma.", ui: 1 },
       ]);
     },
   },
@@ -295,101 +281,39 @@ const T15PASSOS = [
     id: "look",
     f: async () => {
       t15Tina(330, 91);
-      const run = (ce() || {}).run || "livre";
-      await t15Falas([`Todo episódio a passarela tem um tema. O desta semana é: ${run}.`, { t: "O FIGURINO é o seu guarda-roupa. Cruza a sala que eu te mostro.", ver: "fig" }]);
-      await t15Vai("fig", "Atravesse a sala até a luz azul do FIGURINO.");
-      await t15Falas([{ t: "Aqui você troca roupa, cabelo, adereço e make com as setinhas ◀ ▶. O alvo 🎯 marca o que combina com o tema.", ver: "fig" }]);
-      await t15Usa("fig", t15K("Aperte [E], troque uma peça e depois feche o guarda-roupa.", "Toque em [E], troque uma peça e depois feche o guarda-roupa."), async () => {
+      await t15Falas([{ t: `Toda semana a passarela tem um tema. O desta é: ${(ce() || {}).run || "livre"}. O FIGURINO é o seu guarda-roupa: cruza a sala!`, ver: "fig" }]);
+      await t15Usa("fig", "Vá até a luz azul do FIGURINO, aperte [E], troque uma peça e feche.", async () => {
         wdOpen({ mode: "werk" });
         await t15Espera(() => 1, "");
       });
-      await t15Falas([{ t: "E aí, gostou?", op: [["Ficou um escândalo!", "No bom sentido, espero. Look no tema dá mais ponto que look caro, guarda essa."], ["Não troquei nada.", "Segura de si. Mas lembra: look no tema dá mais ponto que look caro."]] }]);
-    },
-  },
-  {
-    id: "costura",
-    f: async () => {
-      t15Tina(100, 171);
-      await t15Falas([{ t: "Gente, que barulho foi esse na COSTURA? Vem comigo!", ver: "sew" }]);
-      await t15Vai("sew", "Corra até a luz verde da máquina, na COSTURA.");
-      await t15Falas(["Não acredito. O ventilador rasgou o seu pôster da temporada em pedacinhos!", t15K("Me ajuda a montar? Clica na peça, segura e arrasta até o lugar dela. Quando chega perto, ela encaixa.", "Me ajuda a montar? Arrasta cada peça com o dedo até o lugar dela. Quando chega perto, ela encaixa.")]);
-      await t15Usa("sew", t15K("Aperte [E] para abrir a mesa e montar o pôster.", "Toque em [E] para abrir a mesa e montar o pôster."), t15Poster);
-      await t15Falas([
-        "Ó você aí! Estrela do próprio pôster. Vou emoldurar.",
-        "Nas provas de humor e de atuação, antes do palco tem a Ilha de Edição: você escolhe os clipes e a ordem. Clipe que combina com o próximo segura a plateia.",
-        "Já nas provas de costura, esta máquina vira sua melhor amiga: escolher o tecido, cortar e costurar no tempo. Quando chegar a hora, eu explico lá.",
-      ]);
-    },
-  },
-  {
-    id: "foto",
-    f: async () => {
-      t15Tina(296, 235);
-      await t15Falas([{ t: "Agora, foto! Ali no fundo rosa.", ver: "foto" }]);
-      await t15Vai("foto", "Vá até a luz do fundo rosa, na FOTO.");
-      await t15Falas(["O truque é sempre o mesmo: um anel vai fechando. Quando ele encosta no círculo e fica verde, é o clique."]);
-      await t15Usa("foto", t15K("Aperte [E] para ligar a câmera.", "Toque em [E] para ligar a câmera."), () => new Promise((r) => t15Foto(r)));
-      await t15Falas(["Capa de revista! Esperar o tempo certo vale para foto, pose e passarela. E treinar aqui é de graça, volta quando quiser."]);
+      await t15Falas(["O alvo 🎯 mostra o que combina com o tema. Look no tema dá mais ponto que look caro, guarda essa."]);
     },
   },
   {
     id: "ensaio",
     f: async () => {
       t15Tina(420, 155);
-      await t15Falas([{ t: "Sobe no tablado do ENSAIO. Hora do lip sync, meu amor.", ver: "ens" }]);
-      await t15Vai("ens", "Suba no tablado e pare na luz roxa do ENSAIO.");
-      await t15Falas(["Toda semana as duas piores dublam pela vaga. Quem dublar melhor fica. A outra apaga a luz do próprio espelho e vai embora.", "Para dublar: a palavra chega na boca, você aperta. As primeiras esperam por você. Depois, é no ritmo."]);
-      await t15Usa("ens", t15K("Aperte [E] para soltar a música.", "Toque em [E] para soltar a música."), () => new Promise((r) => t15Dubla(r)));
-      S.prep = Math.min(30, S.prep + 10);
-      hudR();
-      await t15Falas([
-        "Arrepiei. Ganhou +10 de ENSAIO, que ajuda na prova principal.",
-        { t: "Agora atuação, rapidinho. Eu digo a fala, você escolhe a emoção: “Gustavo… você estava VIVO esse tempo todo?!”", op: [["😱 Choque", "ISSO! Emoção certa para a fala. O Gustavo que lute."], ["😂 Riso", "Hmm… riu do Gustavo? Funciona na comédia. Na novela, o certo era choque: escute a fala antes de escolher."], ["😴 Tédio", "O Gustavo voltou dos mortos, mulher! O certo era choque: escute a fala antes de escolher."]] },
-        t15K("Na prova, depois da emoção, você segura [E] para dar intensidade e solta na faixa dourada. Passou da faixa, virou canastrona.", "Na prova, depois da emoção, você segura o dedo para dar intensidade e solta na faixa dourada. Passou da faixa, virou canastrona."),
-      ]);
-    },
-  },
-  {
-    id: "passarela",
-    f: async () => {
-      t15Tina(200, 155);
-      T15.mark = [240, 139];
-      await t15Falas(["Está vendo o tapete no meio da sala? Finge que é a passarela. Eu finjo que sou os jurados."]);
-      T15.alvo = [240, 139];
-      let pose = 0;
-      T15.onE = () => {
-        if (t15Longe(240, 139) < 11) pose = 1;
-        else t15Diz("No ✖, diva! Mais pertinho.");
-      };
-      await t15Espera(() => pose, t15K("Desfile até o ✖ do tapete e aperte [E] em cima dele.", "Desfile até o ✖ do tapete e toque em [E] em cima dele."));
-      T15.onE = null;
-      T15.alvo = null;
-      T15.mark = null;
-      const me = WD.me;
-      me.dir = 0;
-      me.pose = 3;
-      WD.flash = 0.25;
-      typeof snd == "function" && snd("win");
-      confetti(WD, 50);
-      t15Ok("POSE!");
-      setTimeout(() => (me.pose = 0), 1800);
-      await t15Espera(() => (T15.mk = (T15.mk || 0) + 1) > 80, "SEGURA A POSE!");
-      T15.mk = 0;
-      await t15Falas(["No desfile de verdade é assim: a sua queen anda sozinha, e você aperta quando os pés dela passam no ✖. Em cima, vale mais."]);
+      await t15Falas([{ t: "Agora sobe no tablado do ENSAIO, meu amor. É ali que a prova principal começa a ser ganha.", ver: "ens" }]);
+      await t15Usa("ens", "Suba no tablado, pare na luz roxa e aperte [E].", t15Cena("ens", (q) => {
+        S.prep = Math.min(30, S.prep + Math.round(8 + q * 5));
+        hudR();
+        t15Ok("ENSAIO +" + Math.round(8 + q * 5));
+      }));
+      await t15Falas(["Arrepiei! Ensaio vale ponto na prova principal.", { t: "Cansou? O sofá devolve energia. Cansada, você vai pior em tudo.", ver: "lounge" }]);
     },
   },
   {
     id: "colegas",
     f: async () => {
-      await t15Falas(["Falta o mais perigoso daqui: as colegas.", "Amiga torce por você e te ajuda. Rival mexe nas suas coisas. Vai lá dar um oi para uma delas, qualquer uma."]);
+      await t15Falas(["Falta o mais perigoso daqui: as colegas. Amiga torce por você, rival mexe nas suas coisas. Vai dar um oi para uma delas."]);
       T15.fala = 0;
       T15.queen = 1;
       try {
-        await t15Espera(() => T15.fala && t15Livre(), t15K("Chegue perto de uma queen e aperte [E] para conversar.", "Toque em uma queen para conversar."));
+        await t15Espera(() => T15.fala && t15Livre(), "Chegue perto de uma queen e aperte [E] para conversar.");
       } finally {
         T15.queen = 0;
       }
-      await t15Falas(["Boa! Conversar não gasta estrela. Aliança, presente e sabotagem gastam.", { t: "Se sumir alguma coisa sua, a lupa da mesa de corte ajuda a descobrir quem foi.", ver: "inv" }, { t: "Cansou? O sofá devolve energia. Cansada, você vai pior em tudo.", ver: "lounge" }, { t: "E no fliperama dá para treinar os jogos das provas.", ver: "arc" }]);
+      await t15Falas(["Boa! Conversar é de graça. Aliança, presente e sabotagem gastam estrela.", { t: "O resto você descobre passeando: a costura, a foto, o som, os petiscos… e o fliperama, para treinar as provas.", ver: "arc" }]);
     },
   },
   {
@@ -397,8 +321,7 @@ const T15PASSOS = [
     f: async () => {
       t15Tina(206, 107);
       await t15Falas([{ t: "Última parada: o quadro do ELENCO. É aqui que a semana se decide.", ver: "elenco" }]);
-      await t15Usa("elenco", t15K("Vá até o quadro do ELENCO, ao lado do palco, e aperte [E].", "Vá até o quadro do ELENCO, ao lado do palco, e toque em [E]."), () => new Promise((r) => t15Quadro(r)));
-      await t15Falas(["Entendeu tudo? Se esquecer, eu fico no 🗺️ mapa, no alto da tela. E toda prova nova eu explico antes de valer."]);
+      await t15Usa("elenco", "Vá até o quadro do ELENCO, ao lado do palco, e aperte [E].", () => new Promise((r) => t15Quadro(r)));
     },
   },
   {
@@ -407,8 +330,8 @@ const T15PASSOS = [
       t15Tina(276, 107);
       confetti(WD, 90);
       typeof snd == "function" && snd("win");
-      await t15Falas(["{n}, está oficial: você sabe mais desse lugar do que o eletricista.", "Agora é com você. Respira, levanta o queixo e atravessa aquela porta. A primeira competição vai começar!"]);
-      await t15Usa("palco", t15K("Vá até a porta do PALCO e aperte [E] para começar a competição.", "Vá até a porta do PALCO e toque em [E] para começar a competição."));
+      await t15Falas(["Pronto, {n}: você já sabe mais desse lugar do que o eletricista. O resto eu explico na hora em que aparecer.", "Esqueceu alguma coisa? É tudo no 📖 Guia, no alto da tela. Agora respira, levanta o queixo e atravessa aquela porta!"]);
+      await t15Usa("palco", "Vá até a porta do PALCO e aperte [E] para começar a competição.");
     },
   },
 ];
@@ -443,7 +366,8 @@ function t15Limpa() {
   T15.ph = "";
   if (T15.ov) {
     T15.ov.remove();
-    T15.ov = null;
+    T15.ov = T15.ovKey = T15.ovTick = null;
+    if (typeof OF29 != "undefined") OF29.on = OF29.hold = 0;
   }
   const el = document.getElementById("t15");
   if (el) el.hidden = true;
@@ -474,7 +398,7 @@ function t15Prox() {
 }
 function t15Pular() {
   t15Fim();
-  wmsg("Sem visita, então! Se mudar de ideia: 🗺️ mapa › Refazer a visita.");
+  wmsg("Sem visita, então! Se mudar de ideia: 📖 Guia › Com a Tina.");
 }
 function t15Tick(dt) {
   const gEl = g9Game(),
@@ -703,148 +627,7 @@ function t15OvFim(el, cb) {
   T15.ov = null;
   cb && cb();
 }
-// quebra-cabeça do pôster (6 peças, sem relógio)
-function t15Poster() {
-  return new Promise((res) => {
-    const el = t15Ov("t15qz", "");
-    let J = jgOpen(el, { img: jgArt("poster"), cols: 3, rows: 2, ghost: 2, title: "O pôster rasgado", brief: "Arraste cada peça até o lugar dela.", time: 0, tut: 1, cta: "🖼️ Pendurar!", win: "PÔSTER MONTADO!" }, () => t15OvFim(el, () => (jgMark("visita"), t15Ok("ARRASOU!"), res())));
-    T15.ovKey = (k, ev) => J.key(k, ev);
-    T15.ovTick = (dt) => J.tick(dt);
-  });
-}
-// foto: escolher a pose e clicar com o anel no lugar
-const T15FP = [
-  ["😎", "Pose de capa"],
-  ["💃", "Pose de diva"],
-  ["😜", "Pose divertida"],
-];
-function t15Foto(cb) {
-  if (T15.ov) return;
-  const el = t15Ov("t15ft", ""),
-    D = 1.7,
-    C = 0.62,
-    S0 = { ph: "pick", i: 1, n: 0, ok: 0, t: 0, fb: "", w: 0 };
-  const draw = () => {
-    el.innerHTML =
-      S0.ph == "pick"
-        ? `<div class=g9ft-card role=dialog aria-label="treino de foto"><b class=g9ft-tt>📸 ESCOLHA A POSE</b><p>${t15Kbd(t15K("[←] [→] escolhem e [E] confirma.", "Toque em uma pose."))}</p><div class=g9ft-ops>${T15FP.map(([ic, n], k) => `<button type=button class="g9ft-o${k == S0.i ? " on" : ""}" data-i=${k}><span aria-hidden=true>${ic}</span>${n}</button>`).join("")}</div></div>`
-        : `<div class=g9ft-card role=dialog aria-label="treino de foto"><b class=g9ft-tt>📸 FOTO ${Math.min(2, S0.n + 1)} DE 2</b><p>${t15Kbd(t15K("Aperte [E] quando o anel encostar no círculo e ficar VERDE.", "Toque quando o anel encostar no círculo e ficar VERDE."))}</p><div class=g9ft-ring><i class=g9ft-alvo></i><i class=g9ft-anel></i><span aria-hidden=true>${T15FP[S0.i][0]}</span></div><p class=g9ft-fb aria-live=polite>${S0.fb || "espere…"}</p></div>`;
-    el.querySelectorAll(".g9ft-o").forEach((b) => (b.onclick = () => ((S0.i = +b.dataset.i), pick())));
-    const r = el.querySelector(".g9ft-ring");
-    if (r) r.onpointerdown = () => shot();
-  };
-  const pick = () => {
-    S0.ph = "shot";
-    S0.t = 0;
-    typeof sfx == "function" && sfx("pop");
-    draw();
-  };
-  const shot = () => {
-    if (S0.ph != "shot" || S0.w > 0) return;
-    const p = S0.t / D,
-      er = Math.abs(p - C);
-    S0.fb = er < 0.12 ? "PERFEITA!" : p < C ? "Cedo! Espere o verde." : "Tarde! Aperte assim que ficar verde.";
-    if (er < 0.12) S0.ok++;
-    S0.n += er < 0.12 ? 1 : 0;
-    typeof snd == "function" && snd(er < 0.12 ? "hit" : "miss");
-    S0.w = 0.9;
-    draw();
-    el.classList.toggle("flash", er < 0.12);
-  };
-  T15.ovTick = (dt) => {
-    if (S0.ph != "shot") return;
-    if (S0.w > 0) {
-      if ((S0.w -= dt) > 0) return;
-      el.classList.remove("flash");
-      if (S0.n >= 2) return t15OvFim(el, () => (t15Ok("FOTÃO!"), cb ? cb() : wmsg("📸 Pose treinada! É a mesma mão para foto e passarela.")));
-      S0.t = 0;
-      draw();
-      return;
-    }
-    S0.t += dt;
-    const p = S0.t / D,
-      a = el.querySelector(".g9ft-anel");
-    if (p > 1.15) {
-      S0.t = 0;
-      S0.fb = "Passou! Aperte assim que ficar verde.";
-      return draw();
-    }
-    if (a) {
-      a.style.transform = `scale(${Math.max(0.2, 2.4 - 1.4 * (p / C))})`;
-      a.classList.toggle("ok", Math.abs(p - C) < 0.12);
-    }
-  };
-  T15.ovKey = (k, ev) => {
-    const ok = k == "e" || k == " " || k == "enter";
-    if (k == "escape" && !cb) return t15OvFim(el);
-    if (ev && ev.repeat) return;
-    if (S0.ph == "pick") {
-      if (k == "arrowleft" || k == "a") S0.i = (S0.i + 2) % 3;
-      else if (k == "arrowright" || k == "d") S0.i = (S0.i + 1) % 3;
-      else if (ok) return pick();
-      else return;
-      typeof sfx == "function" && sfx("tick");
-      draw();
-    } else if (ok) shot();
-  };
-  draw();
-}
-// dublagem: as palavras chegam na boca; as três primeiras param e esperam
-function t15Dubla(cb) {
-  const el = t15Ov(
-      "t15db",
-      `<div class=g9ft-card role=dialog aria-label="treino de dublagem"><b class=g9ft-tt>🎤 DUBLE A MÚSICA</b><p class=t15db-t>${t15Kbd(t15K("A palavra encostou na boca? Aperte [E]!", "A palavra encostou na boca? Toque!"))}</p><div class=t15db-l><i class=t15db-b aria-hidden=true>👄</i></div><p class=g9ft-fb aria-live=polite>as três primeiras esperam por você</p></div>`,
-    ),
-    ln = el.querySelector(".t15db-l"),
-    fb = el.querySelector(".g9ft-fb"),
-    WS = ["HOJE", "A", "LUZ", "É", "MINHA", "E", "NINGUÉM", "APAGA!"],
-    N = WS.map((w, i) => {
-      const s = document.createElement("span");
-      s.textContent = w;
-      ln.appendChild(s);
-      return { s, x: 0.75 + i * 0.44 + (i > 2 ? 0.1 : 0), d: 0, i };
-    });
-  let hits = 0,
-    fim = 0;
-  const boca = 0.16;
-  const hit = () => {
-    const n = N.find((q) => !q.d);
-    if (!n) return;
-    const e = n.x - boca;
-    if (e > 0.3) return void (fb.textContent = "Ainda não… espere encostar na boca.");
-    n.d = 1;
-    const bom = Math.abs(e) < 0.085;
-    hits += bom ? 1 : 0.5;
-    n.s.className = bom ? "ok" : "meh";
-    fb.textContent = bom ? P(["NO TEMPO!", "ISSO!", "ARRASOU!"]) : e > 0 ? "Um tiquinho cedo." : "Um tiquinho tarde.";
-    typeof snd == "function" && snd(bom ? "hit" : "tick");
-    el.querySelector(".t15db-b").animate && el.querySelector(".t15db-b").animate([{ transform: "scale(1.5)" }, { transform: "scale(1)" }], 180);
-  };
-  T15.ovTick = (dt) => {
-    const w = ln.clientWidth,
-      nx = N.find((q) => !q.d),
-      para = nx && nx.i < 3 && nx.x <= boca + 0.005;
-    if (!para) N.forEach((n) => (n.x -= dt * 0.36));
-    if (para) fb.textContent = t15K("AGORA! Aperte E", "AGORA! Toque");
-    N.forEach((n) => {
-      n.s.style.transform = `translateX(${Math.round(n.x * w)}px) translateX(-50%)`;
-      n.s.style.opacity = n.d ? Math.max(0, 1 - (boca - n.x) * 4) : 1;
-      if (!n.d && n.x < boca - 0.17) {
-        n.d = 1;
-        n.s.className = "no";
-        fb.textContent = "Escapou! Pega a próxima.";
-        typeof snd == "function" && snd("miss");
-      }
-    });
-    el.classList.toggle("agora", !!nx && Math.abs(nx.x - boca) < 0.085);
-    if (!nx && (fim += dt) > 1) t15OvFim(el, () => (t15Ok(hits >= 6 ? "DIVA!" : "BOA!"), cb && cb()));
-  };
-  T15.ovKey = (k, ev) => {
-    if ((k == "e" || k == " " || k == "enter") && !(ev && ev.repeat)) hit();
-  };
-  el.onpointerdown = hit;
-}
-// quadro do elenco: como a semana funciona, de onde vem a nota, os atributos e uma pergunta
+// quadro do elenco: como a semana funciona, de onde vem a nota e os talentos
 const T15SK = { hum: ["😂", "piadas, roast e imitações"], cos: ["🧵", "costura e ateliê"], dan: ["💃", "dança e coreografia"], atu: ["🎭", "novela e terror"], pas: ["👠", "foto, pose e desfile"], lip: ["🎤", "a dublagem que salva"] };
 function t15Quadro(cb) {
   const q = Q[S.me],
@@ -855,33 +638,15 @@ function t15Quadro(cb) {
       () => `<h3>Uma semana de competição</h3><ol class=t15q-ep>${EPS.map((x, i) => `<li style="--d:${i * 0.12}s"><b aria-hidden=true>${x[0]}</b><strong>${x[1]}</strong><small>${x[2]}</small></li>`).join("")}</ol><p>A cada semana, uma queen sai. Quem chegar ao fim leva a coroa. 👑</p>`,
       () => `<h3>De onde vem a sua nota</h3><div class=t15q-nt>${NT.map((x, i) => `<div><span><b aria-hidden=true>${x[0]}</b> ${x[1]}</span><i><u style="--w:${x[2]}%;--d:${i * 0.15}s"></u></i></div>`).join("")}</div><p>Jogar bem sempre conta mais do que o talento de fábrica.</p>`,
       () => `<h3>Os talentos de ${g9Esc(t15Nm())}</h3><div class=t15q-sk>${sk.map(([k, v], i) => `<div class="${i < 2 ? "hi" : i == 5 ? "lo" : ""}"><b aria-hidden=true>${T15SK[k][0]}</b><span>${L[k]}<small>${T15SK[k][1]}</small></span><i><u style="--w:${v}%;--d:${i * 0.1}s"></u></i><em>${v}</em></div>`).join("")}</div><p>${L[sk[0][0]]} é o seu forte. Em ${L[sk[5][0]]}, capriche no ensaio. Está sempre em 📊 Desempenho.</p>`,
-      () => `<h3>Vamos ver se entendeu</h3><p class=t15q-pg>Você ficou entre as duas piores da semana. E agora?</p><div class=t15q-op><button type=button class="btn ghost" data-r=0>Vou embora na hora</button><button type=button class="btn ghost" data-r=1>Dublo pela minha vaga</button><button type=button class="btn ghost" data-r=2>Nada, tento na próxima</button></div><p class=t15q-r aria-live=polite></p>`,
     ],
     el = t15Ov("t15q", ""),
-    s = { p: 0, ok: 0, sel: 1 };
+    s = { p: 0 };
   const draw = () => {
-    el.innerHTML = `<div class=t15q-c role=dialog aria-label="como funciona a competição">${PG[s.p]()}<footer><span class=t15-dots>${PG.map((_, i) => `<i class="${i < s.p ? "ok" : i == s.p ? "on" : ""}"></i>`).join("")}</span><button type=button class="btn t15q-n"${s.p == 3 ? " hidden" : ""}>${t15K("<kbd>E</kbd> ", "")}${s.p < 3 ? "Próximo ▸" : "Entendi! ▸"}</button></footer></div>`;
+    el.innerHTML = `<div class=t15q-c role=dialog aria-label="como funciona a competição">${PG[s.p]()}<footer><span class=t15-dots>${PG.map((_, i) => `<i class="${i < s.p ? "ok" : i == s.p ? "on" : ""}"></i>`).join("")}</span><button type=button class="btn t15q-n"><kbd>E</kbd> ${s.p < PG.length - 1 ? "Próximo ▸" : "Entendi! ▸"}</button></footer></div>`;
     el.querySelector(".t15q-n").onclick = next;
-    el.querySelectorAll(".t15q-op .btn").forEach((b) => (b.onclick = () => resp(+b.dataset.r)));
-    mark();
-  };
-  const mark = () => el.querySelectorAll(".t15q-op .btn").forEach((b, i) => b.classList.toggle("on", i == s.sel));
-  const resp = (i) => {
-    if (s.ok) return;
-    const r = el.querySelector(".t15q-r");
-    if (i == 1) {
-      s.ok = 1;
-      r.textContent = "✔ Isso! Quem dublar melhor fica. Por isso vale treinar o lip sync.";
-      el.querySelectorAll(".t15q-op .btn")[1].classList.add("certo");
-      typeof snd == "function" && snd("win");
-      el.querySelector(".t15q-n").hidden = false;
-    } else {
-      r.textContent = i ? "Quase! Se fosse assim ninguém saía. Tente outra." : "Calma, ainda tem uma chance! Tente outra.";
-      typeof snd == "function" && snd("miss");
-    }
   };
   const next = () => {
-    if (s.p == 3) return s.ok && t15OvFim(el, () => (t15Ok("ENTENDEU!"), cb && cb()));
+    if (s.p >= PG.length - 1) return t15OvFim(el, () => (t15Ok("ENTENDEU!"), cb && cb()));
     s.p++;
     typeof sfx == "function" && sfx("tick");
     draw();
@@ -889,13 +654,8 @@ function t15Quadro(cb) {
   T15.ovTick = null;
   T15.ovKey = (k, ev) => {
     if (ev && ev.repeat) return;
-    const ok = k == "e" || k == " " || k == "enter";
-    if (s.p == 3 && !s.ok) {
-      if (/^arrow(left|up)$|^[aw]$/.test(k)) s.sel = (s.sel + 2) % 3;
-      else if (/^arrow(right|down)$|^[sd]$/.test(k)) s.sel = (s.sel + 1) % 3;
-      else if (ok) return resp(s.sel);
-      mark();
-    } else if (ok) next();
+    if (k == "e" || k == " " || k == "enter") next();
+    else if (k == "arrowleft" && s.p) s.p--, draw();
   };
   draw();
 }
@@ -912,10 +672,16 @@ const t15Seen = (k) => {
   }
   return false;
 };
+// só pergunta, sem marcar
+const t15Visto = (k) => {
+  try {
+    return !!JSON.parse(localStorage.getItem("dsb_t15") || "{}")[k];
+  } catch (e) {
+    return true;
+  }
+};
 const T15CTX = {
-  look: () => ["Hora do look! O tema desta passarela é " + ((ce() || {}).run || "livre") + ".", "Olhe a mira 🎯 de cada opção: quanto mais no tema, mais pontos. Depois é a sua vez de desfilar."],
-  judge: () => ["Agora respira: os jurados vão falar. A nota junta prova, talento, look, passarela e preparo.", "Quem fica no alto está salva. As duas de baixo dublam pela vaga. Depois você pode abrir a sua ficha e ver de onde veio cada ponto."],
-  lsyn: () => (S.ls && S.ls.includes(S.me) ? ["Ei. Olha para mim. Você está entre as duas piores, mas isso aqui ainda não acabou.", "É igual ao ensaio: a palavra chega, você aperta. Quem dublar melhor fica. Vai lá e acaba com elas!"] : ["Ufa, você está salva! Agora as duas piores dublam pela vaga.", "Quem perder apaga a luz do próprio espelho e deixa a competição. Assiste, que um dia pode ser você ali."]),
+  lsyn: () => (S.ls && S.ls.includes(S.me) ? ["Ei. Olha para mim. Você está entre as duas piores, mas isso aqui ainda não acabou.", "Dubla no tempo da música e não olha para o lado. Quem dublar melhor fica. Acaba com ela!"] : ["Ufa, você está salva! Agora as duas piores dublam pela vaga.", "Quem perder apaga a luz do próprio espelho e deixa a competição. Assiste, que um dia pode ser você ali."]),
 };
 function t15First(k, go) {
   if (!G9.dom || !g9Hist() || S.spec || T15.d || !document.getElementById("game") || t15Seen(k)) return go();
@@ -926,7 +692,7 @@ function t15First(k, go) {
 // ---------- ganchos ----------
 (() => {
   if (typeof window == "undefined" || typeof document == "undefined" || typeof HTMLElement == "undefined") return;
-  ["look", "judge", "lsyn"].forEach((k) => {
+  ["judge", "lsyn"].forEach((k) => {
     const f = window[k];
     if (typeof f != "function") return;
     window[k] = function () {

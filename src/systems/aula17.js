@@ -6,7 +6,8 @@
 //   look17   Estratégia de look: três opções para um tema, depois a mesma roupa em outro tema
 //   cost17   Costura: qual tecido aguenta este molde, e a ordem das etapas
 //   impro17  Improviso: a mesma deixa, três respostas
-// Cada uma aparece uma vez no modo História (a16Pode) e pode ser revista pelo 🗺️ (A16L).
+// 23.0: só o confessionário e o look aparecem sozinhos (uma vez, no modo História), curtos. Os treinos de equipe,
+// costura e improviso são convites na apresentação da prova (T23TR, aula16.js); tudo se revê no 📖 Guia (A16L).
 // =====================================================================
 // painel de prática: draw(el, s) monta o miolo; botões com data-r chamam pick(r)
 function a17Prat(rot, tit, st) {
@@ -54,26 +55,18 @@ async function a17Conf() {
   const guarda = (on) => g9Game().classList.toggle("a17-cf", !on);
   try {
     guarda(0);
-    await t15Falas(["{n}, vem comigo. É aqui, a porta estreita. Cuidado com a cabeça. A sua, não: a peruca.", "Isto é o confessionário. Você fala com aquela câmera, e as outras só vão ouvir quando for ao ar."], 1);
-    await t15Falas(["Uma visita por episódio. Vamos gravar o seu primeiro? Escolha um assunto."], 1);
+    await t15Falas(["{n}, vem comigo. Isto é o confessionário: você fala com aquela câmera, e as outras só vão ouvir quando for ao ar. Vamos gravar o seu primeiro?"], 1);
     guarda(1);
-    a16Tarefa(t15K("Escolha sobre o que falar.", "Toque em um assunto."));
+    a16Tarefa("Escolha sobre o que falar.");
     await a17CfEspera(() => CF.s != null);
-    a16Tarefa();
-    const s = CF.subj[CF.s];
-    guarda(0);
-    await t15Falas([s.x != null ? `${nm1(s.x)}? Delícia. Lembra que ela vai assistir.` : "Você mesma. Clássico. Agora escolha COMO contar.", "O mesmo fato vira fofoca, piada ou choro. Depende do tom."], 1);
-    guarda(1);
-    a16Tarefa(t15K("Escolha o tom do depoimento.", "Toque em um tom."));
+    a16Tarefa("Agora escolha o tom. O mesmo fato vira fofoca, piada ou choro.");
     await a17CfEspera(() => CF.tone != null);
     a16Tarefa();
     await new Promise((r) => setTimeout(r, 4200)); // a cena roda: ela fala olhando para a câmera
     if (!CF) return;
     const t = TONES[CF.tone];
     guarda(0);
-    await t15Falas([{ sha: "Uau. Eu ia cortar isso. Não vou.", emo: "…Espera. Entrou um cílio no meu olho.", pia: "A equipe riu. Ou tossiu. Eu contei como riso.", hum: "Bonito. Isso segura uma torcida." }[CF.tone] || "Gravou! Ficou ótimo.", `Embaixo está o que mudou. E esse tom puxa você para ${ARC[t.arc].ic} ${ARC[t.arc].n}.`], 1);
-    await a16Quadro("como funciona o confessionário", A17CO());
-    await t15Falas(["É isso. Toda semana a cabine te espera. Eu também, mas com menos paciência."], 1);
+    await t15Falas([({ sha: "Uau. Eu ia cortar isso. Não vou.", emo: "…Espera. Entrou um cílio no meu olho.", pia: "A equipe riu. Ou tossiu. Eu contei como riso.", hum: "Bonito. Isso segura uma torcida." }[CF.tone] || "Gravou! Ficou ótimo.") + ` Esse tom puxa você para ${ARC[t.arc].ic} ${ARC[t.arc].n}. Toda semana a cabine te espera.`], 1);
   } catch (e) {
   } finally {
     a16Tarefa();
@@ -126,19 +119,6 @@ const a17Mini = () =>
 const A17TI = () => [
   `<h3>Cinco jeitos de estar numa equipe</h3><div class="a16-li a17-5">${[["📣", "Liderar", "organizar e responder pelo resultado"], ["🎯", "Delegar", "dar a tarefa a quem sabe. Não é sumir"], ["🤝", "Colaborar", "reforçar onde falta"], ["🌟", "Protagonizar", "mais visto, para o bem e para o mal"], ["🧰", "Bastidores", "a equipe agradece; o jurado nem sempre vê"]].map(([i, t, d]) => `<div><b aria-hidden=true>${i}</b><span><strong>${t}</strong> ${d}.</span></div>`).join("")}</div>`,
 ];
-function a17Equipe(go) {
-  a16Aula(
-    "time17",
-    async () => {
-      await t15Falas(["Equipe formada não é equipe pronta. Alguém precisa dizer quem faz o quê.", "Treina aqui com três amigas minhas. Olha a força de cada uma antes de decidir."], 1);
-      await a17Mini();
-      await a16Quadro("jeitos de trabalhar em equipe", A17TI(), { p: "Você deu a parte difícil para quem sabe fazer. E você?", op: ["Descanso: já fiz a minha parte", "Pego algo em que eu apareça bem", "Refaço a dela, por garantia"], certo: 1, ok: "Delegar e ainda ser vista. É assim.", nao: "Hum… e quando o jurado perguntar o que VOCÊ fez?" });
-      await t15Falas(["Agora é para valer, e com as suas colegas de verdade."], 1);
-    },
-    go,
-  );
-}
-
 // ---------- 3 · estratégia de look ----------
 const A17LK = [
   { k: "seg", n: "Coluna preto", o: { ft: 13, oc: 9, op: 0, sh: 0, nl: 0, ws: 4, wc: 1, ac: 0 }, tag: "seguro, no tema", b: [88, 60, 35], t: "“Correto. Limpo. Eu já esqueci metade.”", d: "Bem feito e no tema: dificilmente cai, dificilmente ganha." },
@@ -167,10 +147,8 @@ const A17LI = () => [
   `<h3>Categoria também conta</h3><div class="a16-4 a17-ct">${Object.values(M17C).map(([i, n]) => `<div><b aria-hidden=true>${i}</b><small>${n}</small></div>`).join("")}</div><p>Repetir a categoria da semana passada custa caro. Estrear uma nova soma.</p>`,
 ];
 const a17Look = async () => {
-  await t15Falas(["Antes de abrir a arara: roupa bonita todo mundo aqui tem. O que ganha é a escolha."], 1);
-  await a17Lk3();
-  await a16Quadro("como escolher um look", A17LI(), { p: "Semana passada você foi de vestido de gala, e deu certo. E agora?", op: ["Gala de novo: em time que ganha não se mexe", "Depende do tema, mas de preferência outra silhueta", "O mais ousado da arara, sempre"], certo: 1, ok: "Tema primeiro, novidade depois, risco na medida.", nao: "Os jurados têm memória, e ousadia não é cupom de desconto." });
-  await t15Falas(["Não existe look certo. Existe look certo para hoje, em você. Pode abrir a arara."], 1);
+  const r = await t15Fala({ t: `Hora do look! O tema é ${(ce() || {}).run || "livre"}. O alvo 🎯 mostra o que combina: tema primeiro, novidade depois. Quer treinar o olho antes?`, op: [["👗 Quero treinar"], ["Pode abrir a arara!"]] }, 1);
+  if (!r) await a17Lk3();
 };
 
 // ---------- 4 · costura ----------
@@ -208,15 +186,6 @@ const a17Ordem = () =>
 const A17CI = () => [
   `<h3>O que cada escolha decide</h3><div class=a16-li><div><b>📐 Molde</b><span>A silhueta. Difícil impressiona, e pune erro.</span></div><div><b>🧵 Tecido</b><span>Se o molde fica em pé. Caro não é sinônimo de certo.</span></div><div><b>🎨 Cor</b><span>A paleta do tema fica no alto da bancada.</span></div><div><b>⏱️ Tempo</b><span>Cada etapa tem o seu. Cortar bem poupa tempo na costura.</span></div></div>`,
 ];
-const a17Cost = async () => {
-  await t15Falas(["Primeira vez na bancada? Duas coisas, e eu te solto. A primeira: tecido não obedece, tecido negocia."], 1);
-  await a17Teci();
-  await t15Falas(["A segunda é a ordem. Parece óbvia. Você não imagina o que eu já vi aqui."], 1);
-  await a17Ordem();
-  await a16Quadro("como funciona a costura", A17CI());
-  await t15Falas(["A faixa no alto da bancada sempre diz em que etapa você está e o que falta. Mãos à obra!"], 1);
-};
-
 // ---------- 5 · improviso ----------
 const A17IM = [
   { t: "“Se afundar, eu quero ser enterrada com esta peruca.”", p: 90, r: "Você aceitou o naufrágio e deu um motivo para ela continuar. A cena cresceu.", ok: 1 },
@@ -241,20 +210,6 @@ const a17Imp = () =>
 const A17II = () => [
   `<h3>O que faz um bom improviso</h3><div class=a16-li><div><b>👂</b><span>Escute a deixa. A resposta nasce do que ela disse.</span></div><div><b>🪞</b><span>O que é a sua cara soa verdadeiro. Os seus talentos também pesam.</span></div><div><b>⏱️</b><span>Rápido é bom. Antes de entender a cena, não.</span></div><div><b>🔁</b><span>O mesmo truque duas vezes perde a graça.</span></div></div>`,
 ];
-const a17Impro = async () => {
-  await t15Falas(["Improviso! Ninguém escreveu nada. Você ganha uma situação, uma parceira e uma deixa."], 1);
-  await a17Imp();
-  await a16Quadro("como funciona o improviso", A17II());
-  await t15Falas(["Não tem etiqueta dizendo qual resposta é a boa. Leia, sinta a cena e vai!"], 1);
-};
-// a aula certa antes da prova certa
-function a17Prova(go) {
-  const k = xkOf(ce())[0];
-  if (k == "costura7") return a16Aula("cost17", a17Cost, go);
-  if (/cena7|terror7|comedia7/.test(k)) return a16Aula("impro17", a17Impro, go);
-  go();
-}
-
 // ---------- ganchos ----------
 Object.assign(A16L, { confessionario: ["🎥", "Confessionário", A17CO], tarefas: ["🧩", "Divisão de tarefas", A17TI], looks: ["👗", "Estratégia de look", A17LI], costura: ["🪡", "Costura", A17CI], improviso: ["🎭", "Improviso", A17II] });
 (() => {
@@ -270,14 +225,6 @@ Object.assign(A16L, { confessionario: ["🎥", "Confessionário", A17CO], tarefa
     const a = arguments;
     if (ct || !S || S.spec) return lk0.apply(this, a);
     a16Aula("look17", a17Look, () => lk0.apply(this, a));
-  };
-  // o improviso também aparece em minis
-  const mg0 = miniGo;
-  miniGo = window.miniGo = function () {
-    const a = arguments,
-      k = mkOf(ce())[0];
-    if (k == "impro" || k == "talk") return a16Aula("impro17", a17Impro, () => mg0.apply(this, a));
-    return mg0.apply(this, a);
   };
 })();
 

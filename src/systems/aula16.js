@@ -3,7 +3,8 @@
 // A visita à Werk Room (tour15.js) ensina a sala. Daqui em diante cada etapa se explica na hora em que chega:
 //   equipe → passarela → julgamento → Bastidores → fim do episódio.
 // Cada aula é: poucas falas da Tina, um quadro para olhar e, quando dá, uma prática. Aparece uma vez só
-// (localStorage dsb_t15) e pode ser revista pelo 🗺️ da Werk Room, seção Informações (a16Rever).
+// (localStorage dsb_t15) e pode ser revista no 📖 Guia da Tina (a16Rever). 23.0: sem perguntas no fim e sem
+// treino obrigatório; o que era prática virou convite (T23TR).
 // =====================================================================
 const a16Pode = (k) => G9.dom && S && !S.spec && g9Hist() && !T15.d && !!document.getElementById("game") && !t15Seen(k);
 function a16Aula(k, f, go) {
@@ -70,8 +71,7 @@ const A16EQ = () => [
 ];
 const a16Eq = async () => {
   await t15Falas([`Atenção, meninas! Esta prova é ${{ dup: "em dupla", col: "em equipe", hib: "em equipe, mas com parte individual" }[S.t16.fmt] || "em equipe"}. Antes de sair escolhendo, olha aqui comigo.`], 1);
-  await a16Quadro("como funcionam as equipes", A16EQ());
-  await t15Falas(["Talento ganha prova. Amizade segura equipe. O difícil é ter as duas. Boa sorte!"], 1);
+  await a16Quadro("como escolher a equipe", A16EQ().slice(1));
 };
 
 // ---------- 2 · passarela ----------
@@ -143,10 +143,8 @@ function a16Pose() {
   });
 }
 const a16Pas = async () => {
-  await t15Falas(["Sua primeira passarela! As queens entram uma por uma. Quando for a sua vez, você anda sozinha: o que é seu é a POSE.", "Bora ensaiar aqui atrás da cortina?"], 1);
-  await a16Pose();
-  await a16Quadro("o que vale na passarela", A16PAS());
-  await t15Falas(["Pronta. Ombro para trás, queixo para cima, e finge que o salto não dói."], 1);
+  const r = await t15Fala({ t: "Sua primeira passarela! Ela anda sozinha: o que é seu é a POSE. Quer ensaiar aqui atrás da cortina?", op: [["👠 Quero ensaiar"], ["Já sei, abre a cortina!"]] }, 1);
+  if (!r) await a16Pose();
 };
 
 // ---------- 3 · julgamento ----------
@@ -161,8 +159,8 @@ const A16JU = () => [
 ];
 const a16Jui = async () => {
   await t15Falas(["Respira. Agora os jurados comentam cada uma, e no fim saem as posições."], 1);
-  await a16Quadro("como funciona o julgamento", A16JU(), { p: "A sua equipe foi a pior da semana, mas você foi a melhor dela. O que acontece?", op: ["Vou para o BOTTOM com certeza", "Posso me salvar, e até ficar entre as melhores", "Ganho automaticamente"], certo: 1, ok: "Isso! A equipe pesa, mas quem é julgada é você.", nao: "Nada é automático aqui. Tente outra." });
-  await t15Falas(["Depois do resultado, abre o 📊 Quadro da semana: está tudo lá, com o motivo. Agora vai, que a Madame não espera."], 1);
+  const eq = typeof eq16Tem == "function" && eq16Tem();
+  await a16Quadro("como funciona o julgamento", A16JU().slice(0, eq ? 2 : 1));
 };
 
 // ---------- 4 · Bastidores ----------
@@ -194,17 +192,12 @@ function a16Bast() {
   const fim = () => ((U16.tut = 0), a16Tarefa());
   (async () => {
     await new Promise((r) => setTimeout(r, 900));
-    await t15Falas(["Fim de expediente! Estes são os Bastidores. Sem nota, sem jurado… e com muito mais perigo.", "O que se diz aqui muda a temporada: amizade, rivalidade, aliança. Vem ver."], 1);
-    await a16Quadro("como funcionam os Bastidores", A16BA().slice(0, 1));
+    await t15Falas(["Fim de expediente! Estes são os Bastidores. Sem nota, sem jurado… e com muito mais perigo.", "Ouvir os balões é de graça. Cada conversa gasta uma taça 🥂, e o que se diz aqui volta no próximo episódio."], 1);
     WD.ctrl = true;
-    a16Tarefa(t15K("Chegue perto de uma queen e aperte [E] para conversar.", "Toque em uma queen para conversar."));
+    a16Tarefa("Chegue perto de uma queen e aperte [E] para conversar.");
     await a16Espera(() => U16.n > 0 && !U16.dlg && U16.cena != 1);
     a16Tarefa();
-    WD.ctrl = false;
-    await t15Falas(["Viu as etiquetas? Cada queen gosta de um jeito: tem a que quer abraço e a que quer piada. Você vai pegando.", "E quando duas resolverem brigar, porque vão, é assim:"], 1);
-    await a16Quadro("quando o clima esquenta", A16BA().slice(1));
-    WD.ctrl = true;
-    await t15Falas(["A sala é sua. Quando cansar, a saída é a porta da direita."], 1);
+    await t15Falas(["Viu as etiquetas 💗 💔? É quem se aproximou e quem se afastou. A sala é sua: quando cansar, a saída é a porta da direita."], 1);
   })().then(fim, fim);
 }
 
@@ -216,9 +209,7 @@ function a16Fim(cb) {
   a16Aula(
     "fimep",
     async () => {
-      await t15Falas(["E assim acabou o seu primeiro episódio inteiro, {n}! Eu só derrubei café duas vezes."], 1);
-      await a16Quadro("como a temporada continua", A16FI());
-      await t15Falas(["Daqui para a frente é com você. Se esquecer alguma coisa, está tudo no 🗺️ da Werk Room. Dorme um pouco!"], 1);
+      await t15Falas(["E assim acabou o seu primeiro episódio inteiro, {n}! Eu só derrubei café duas vezes.", "Agora é toda semana: prova nova, tema novo, uma queen a menos. Suas posições viram trajetória, e os jurados lembram dela. Dorme um pouco!"], 1);
     },
     cb,
   );
@@ -230,6 +221,18 @@ function a16Rever(k) {
   g9MapClose();
   if (T15.ov || !A16L[k]) return;
   a16Quadro(A16L[k][1], A16L[k][2]());
+}
+// 23.0 · treinos opcionais: antes abriam sozinhos no meio da prova; agora são um convite (📋 da prova e 📖 Guia)
+const T23TR = {
+  passarela: ["👠", "Pose no ✖", () => a16Pose()],
+  look: ["👗", "Olho para look", () => a17Lk3()],
+  equipe: ["🧩", "Dividir tarefas", () => a17Mini()],
+  costura: ["🪡", "Tecido e etapas", async () => (await a17Teci(), await a17Ordem())],
+  improviso: ["🎭", "Improviso", () => a17Imp()],
+};
+function t23Treina(k) {
+  if (T15.ov || !T23TR[k]) return Promise.resolve();
+  return Promise.resolve(T23TR[k][2]());
 }
 
 // ---------- ganchos ----------
@@ -256,17 +259,5 @@ function a16Rever(k) {
   s4Runway = window.s4Runway = function () {
     const a = arguments;
     a16Aula("runway", a16Pas, () => sr0.apply(this, a));
-  };
-  const mo0 = g9Map;
-  g9Map = window.g9Map = function () {
-    const r = mo0.apply(this, arguments),
-      u = [...document.querySelectorAll("#g9map .g9m-c ul")].pop();
-    if (u && !u.querySelector(".a16-rv")) {
-      const li = document.createElement("li");
-      li.className = "a16-rv";
-      li.innerHTML = `<span class=g9m-ic aria-hidden=true>📘</span><span class=g9m-tx><b>Rever as explicações</b><span class=a16-rb>${Object.entries(A16L).map(([k, x]) => `<button type=button class="btn sm ghost" onclick="a16Rever('${k}')">${x[0]} ${x[1]}</button>`).join("")}</span></span>`;
-      u.appendChild(li);
-    }
-    return r;
   };
 })();

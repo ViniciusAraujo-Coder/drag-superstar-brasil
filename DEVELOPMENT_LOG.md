@@ -4,6 +4,34 @@ Formato: o mais recente primeiro. Cada versão diz **o que mudou, por quê e com
 
 ---
 
+## 23.0.0 · Uma tutora só, tudo animado e menos travadas (2026-12-24)
+
+**Tutorial.** Três sistemas explicavam a mesma coisa (cartões antigos, passo a passo e a Tina). Agora vale uma regra: uma voz (a Tina), uma explicação por momento e um lugar para rever.
+- A visita à Werk Room foi de 12 para 8 paradas e usa as cenas reais do jogo. Saíram o quiz e as versões antigas de pôster, dublagem e foto. Jogo salvo no meio da visita antiga é convertido.
+- Na primeira vez de uma prova aparece só o passo a passo. Depois, só o cartão curto, com o botão "Como se joga".
+- As aulas do episódio 1 ficaram mais curtas e sem perguntas. Treinar virou opcional. As aulas automáticas de equipe, costura e improviso saíram, porque repetiam o passo a passo.
+- A vinheta "Como funciona" não passa mais no modo História; no Livre, passa uma vez.
+- O mapa tem uma única entrada, "Guia da Tina": rever a visita, a semana, os treinos e as provas.
+
+**Interações animadas** (`src/games/oficina30.js`). Foto (poses e três fotos impressas), guardar o look na capa, petisco, som e arquivo viraram cenas com a queen fazendo a ação. O sofá ganhou coberta, gato no colo e luz baixando. Quadro, mural e porta ganharam gesto próprio. "Fazer rápido" continua disponível, e Esc antes de começar não gasta ação.
+
+**Fluidez.** O cabelo antigo não é mais calculado à toa, reflexos e cores ficam guardados e o preparo dos bonecos é dividido entre os quadros.
+- Pior travada, com o processador 4 vezes mais lento, da 22.0 para a 23.0: começar temporada 4233 para 1283 ms; passarela 1300 para 716; voltar à sala 1150 para 500; abrir a costura 1066 para 483; dublagem 916 para 383; Bastidores 816 para 533; figurino 666 para 400.
+- Ainda há travada curta ao começar a temporada e na primeira abertura do painel Amizades (cerca de 800 ms nessa mesma simulação), por causa da criação dos retratos.
+
+**Corrigido:** o quadro "Os cinco lugares da semana" tinha texto claro em fundo claro.
+
+**Verificado:** 1.800 bonecas iguais às da 22.0; título, sala, passarela, dublagem e mini comparados pixel a pixel com a 22.0 (iguais; só o título varia 1 em 255 numa faixa de texto); cenas novas jogadas até o fim e com mau uso; visita completa, 26 passo a passo, 5 treinos e jogo salvo antigo; Bastidores até o episódio 2; check, simulações, invariante, camarim, franquia, coroação e eliminação sem erros. O robô de QA rodou 60 s sem erro, mas não chegou ao fim de uma temporada nesse tempo.
+
+## 22.0.0 · Mini games na Werk Room e jogo mais leve (2026-12-24)
+
+- A pedido (só clicar era pouco), costura, maquiagem, ensaio, investigação e descanso viraram cenas curtas em pixel art, com a queen fazendo a ação (`src/games/oficina29.js`). A nota muda o ganho de 80% a 130%; "Fazer rápido" dá 80%. Esc antes de começar não gasta ação.
+- A máquina de costura da sala ganhou volante, linha e tecido saindo. Ao clicar em outro lugar, ela termina o ponto, levanta e só então anda (cerca de 0,85 s), em vez de sair na hora.
+- Desempenho, sem mudar a imagem: brilhos, poças de luz, néon e bonecos com filtro são desenhados uma vez e reaproveitados (`src/render/leve29.js`); quadros de caminhada são gerados nas folgas; limite de cerca de 60 quadros por segundo; medida da tela em cache.
+- Medido em 1080p sem trava, 21.0 para 22.0. Com placa de vídeo, pior 1% dos quadros: passarela 106 para 40 ms, lip sync 110 para 50 ms, mini challenge 108 para 39 ms. Sem aceleração: passarela 13 para 72 quadros/s, lip sync 5 para 61.
+- Corrigido antes de fechar: `leve29.js` carregava por último e a tela de título ficava vazia. Agora carrega logo após `engine/world.js`.
+- Verificado: cinco cenas (título, sala, passarela, lip sync, mini) comparadas com a 21.0, com o mesmo elenco, diferença média abaixo de 0,2 em 255; as cinco cenas novas jogadas até o fim e com mau uso (Esc, tecla presa, sem ações); check, simulações clássica 4 e All Stars 3, invariante, camarim, franquia, eliminação, coroação e robô de QA sem erros.
+
 ## 21.0.0 · Cabelos e acessórios glamurosos (2026-12-24)
 
 - A pedido (cabelos feios ou que não combinavam entre rosto e corpo, chapéus demais), as 28 perucas e os 19 acessórios foram redesenhados em `src/render/cabelo28.js`. O mesmo desenho serve ao retrato e ao boneco, de frente, de lado e de costas. Corpo, altura e rosto não mudaram.

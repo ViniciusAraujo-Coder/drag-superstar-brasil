@@ -1629,6 +1629,13 @@ function shwSeason() {
   const pr = shwPromoShots();
   S.opn = S.ep;
   cinePlay(pr, "Promo da temporada");
+  // 23.0: no modo História quem explica é a Tina, na visita; no Livre a vinheta passa uma vez só
+  let viu = typeof G9 != "undefined" && G9.modo == "hist";
+  try {
+    viu = viu || !!localStorage.getItem("dsb_regras");
+    if (!viu) localStorage.setItem("dsb_regras", "1");
+  } catch (e) {}
+  if (viu) return true;
   const id = shwId();
   cinePlay(SHW_RULES.map((x, k) => shwShRules(k, id)), "Como funciona");
   return true;

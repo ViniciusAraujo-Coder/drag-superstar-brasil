@@ -239,6 +239,7 @@ Camada carregada por último. Não há sistema paralelo: ela embrulha funções 
 ## Visita aos bastidores (10.0, `src/systems/tour15.js`)
 
 - `T15PASSOS`: uma função assíncrona por parada. Dentro dela: `t15Falas([...])` (espera a jogadora avançar), `t15Vai(k, texto)` (chegar à luz), `t15Usa(k, texto, fn)` (apertar E ali; `fn` pode devolver promessa) e `t15Espera(fn, texto, progresso)`.
+- 23.0: 8 paradas (oi, andar, camarim, look, ensaio, colegas, regras, porta), com as cenas de `oficina29.js`/`oficina30.js` em vez de treinos próprios. `S.g9.v = 2` marca a lista nova; saves antigos são convertidos em `g9St()`.
 - `S.g9 = { s, off, re }`: parada, terminou/pulou, refazendo. `g9Cur()` devolve a parada ou `null` (fora do História, depois do ep. 1, em cena).
 - `T15.tk` muda ao pular ou parar: toda espera antiga é rejeitada com `"fim"`.
 - A sala é refeita a cada ação, então `t15Tick` recoloca a Tina e embrulha de novo o `use` das estações (`W._t15`).
@@ -326,6 +327,21 @@ Camada carregada por último. Não há sistema paralelo: ela embrulha funções 
 - **20.2:** reversão das 19.0–20.1: removidos `src/render/boneca27.js` e `src/render/glam28.js` (tags no index.html e checks no package.json); body.js, avatar.js, art4.js, estilo26.js e wardrobe6.js voltaram ao estado da 18.1 (edições desfeitas em ordem inversa a partir do histórico). Mantidos os nomes trocados em core.js. As notas 19.0–20.1 acima são só histórico.
 - **20.3:** `src/render/pecas27.js` (carregado por último, após estilo26): só as peças da 19.0. `HAIR27`/`FT27`, `nov27` (peças novas no elenco), `ftBase27`, `hair27(ws,c)` (perucas em mechas) e `enfeite27` (segunda cor e enfeites no boneco, chamado em `head5` depois de `hairPaint4`). Moldes 20–25 em `FITS` (body.js). Sem `OP.cp`/`OP.al`, `cp27`, boneca 19.0 nem glam 20.0.
 - **21.0:** `src/render/cabelo28.js` (carregado por último): `peruca28(o,view)` devolve formas (fita, bola, poli) que `pinta28` rasteriza com luz; `acessorio28` faz o mesmo para `ac`; `cabelo28(o,view,W,H,map,inv,un)` → `{tr, fr, orelha, topo, acess}`, usado por `pxDraw` e `spr3` (avatar.js). Só queens: `o.civ` segue no desenho antigo (`hairPaint4`, `hair27`). `enfeite27` foi removido. Em `spr4`, `c28h`/`c28` controlam cabelo das costas, contorno e o preenchimento do vão do balanço (`vao` em `putHair`). `elenco28(L)` (pecas27.js) distribui perucas e acessórios no `gen` e no elenco inicial, com `LEVE28` e `PRESO28`.
+- **22.0:** `src/games/oficina29.js`: `OFC` (cenas `sew`, `mk`, `ens`, `inv`, `sofa`), `ofUsa(k)` (chamado pelas estações), `ofV(n)`/`OFQ` (nota aplicada ao ganho), `meSit` e `me.of.st` (vai, senta, on, fecha, sobe). `src/render/leve29.js` carrega **logo após world.js**, porque o título é desenhado durante o carregamento: `lvPinta` (cache de brilhos), `lvFiltro` (boneco filtrado) e aquecimento dos quadros. `window.NOCAP=1` tira o limite de quadros para medir.
+- **23.0:** `src/games/oficina30.js` (logo após oficina29): `OFC.foto`, `capa`, `petisco`, `som`, `ficha`; `ofGesto(k, f)` anima quadro, mural e porta; `ofUsa` aceita a cena como terceiro item em `OFAC`. `leve29.js`: `lvSpr` cria bonecos com orçamento de cerca de 9 ms por quadro (`LV29.lim`).
+- **Mapa das explicações (23.0).** Uma voz (Tina), uma explicação por momento, um lugar para rever. Antes de criar outra, veja se o momento já tem dona:
+
+| Momento | Quem explica | Quando aparece |
+| --- | --- | --- |
+| Werk Room | `T15PASSOS` (`tour15.js`), 8 paradas | História, episódio 1 |
+| Regras da temporada | visita (História) ou vinheta de `show6.js` (Livre) | uma vez |
+| Tipo de prova | `provas17.js`, 2 páginas e "Treinar antes" | primeira vez |
+| Como jogar a prova | `TUT25` (`tut25.js`) | primeira vez; depois, botão no cartão |
+| Equipe, passarela, julgamento, Bastidores, fim | `aula16.js` | História, episódio 1 |
+| Look e confessionário | `aula17.js` | História, primeira vez |
+| Treinos | `T23TR`, `t23Treina(k)` | só quando a jogadora pede |
+| Rever tudo | `g9Guia(pg)`, página "Com a Tina" (`canal10.js`) | sempre |
+
 - Gravação sem número na tela: `f19Rot` → "Temporada inédita"; `snTag` → "REC".
 - **Sem celular (14.2):** não há `TOUCH`, controles de toque nem `@media` de tela pequena. Escreva só para teclado e mouse e para janela de computador.
 

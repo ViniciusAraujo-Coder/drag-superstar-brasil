@@ -44,13 +44,16 @@ function s4Pool(X, cx, cy, rx, ry, col, a, comp) {
   X.save();
   X.globalCompositeOperation = comp || "lighter";
   X.globalAlpha = Math.min(1, a);
-  X.translate(cx, cy);
-  X.scale(1, ry / rx);
-  const g = X.createRadialGradient(0, 0, 0, 0, 0, rx);
-  g.addColorStop(0, col);
-  g.addColorStop(1, "rgba(0,0,0,0)");
-  X.fillStyle = g;
-  X.fillRect(-rx, -rx, rx * 2, rx * 2);
+  const pin = (X) => {
+    X.translate(cx, cy);
+    X.scale(1, ry / rx);
+    const g = X.createRadialGradient(0, 0, 0, 0, 0, rx);
+    g.addColorStop(0, col);
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    X.fillStyle = g;
+    X.fillRect(-rx, -rx, rx * 2, rx * 2);
+  };
+  if (!lvPinta(X, "p" + rx + "," + ry + col, cx - rx, cy - ry, rx * 2, ry * 2, pin)) pin(X); // 22.0: guardada
   X.restore();
 }
 // cortina de veludo com dobras (luz vinda de cima)
@@ -140,41 +143,46 @@ function s4Frame(e) {
 // O sprite é espelhado num quadro à parte, achatado, e some num degradê curto (len px): nada de
 // "segunda queen" de cabeça para baixo. As linhas alternadas imitam o verniz riscado pela luz, e a
 // força (a) vem da luz que bate ali (holofote = reflexo; penumbra = quase nada).
-const S4RC = document.createElement("canvas");
-S4RC.width = 32;
-S4RC.height = 24;
+// 23.0: cada reflexo é feito uma vez por quadro do boneco e reaproveitado (antes: por queen, 60 vezes por segundo)
+const S4RM = new WeakMap();
 function s4Refl(X, e, a, len) {
   if (!e || e.hid || a <= 0.004 || (e.alpha != null && e.alpha <= 0)) return;
   try {
-    const c = sprC(e.q, e.dir, s4Frame(e), e.o2),
-      L = Math.max(4, Math.min(24, len || 12)),
-      r = S4RC.getContext("2d");
-    r.setTransform(1, 0, 0, 1, 0, 0);
-    r.globalCompositeOperation = "source-over";
-    r.globalAlpha = 1;
-    r.clearRect(0, 0, 32, 24);
-    r.imageSmoothingEnabled = false;
-    // espelho achatado: a linha 63 do sprite (sola) encosta no piso
-    r.setTransform(1, 0, 0, -0.6, 0, 64 * 0.6);
-    r.drawImage(c, 0, 0);
-    r.setTransform(1, 0, 0, 1, 0, 0);
-    // some rápido: degradê de cima (pés) para baixo
-    r.globalCompositeOperation = "destination-in";
-    const g = r.createLinearGradient(0, 0, 0, L);
-    g.addColorStop(0, "rgba(0,0,0,1)");
-    g.addColorStop(0.45, "rgba(0,0,0,.45)");
-    g.addColorStop(1, "rgba(0,0,0,0)");
-    r.fillStyle = g;
-    r.fillRect(0, 0, 32, 24);
-    // verniz: uma linha sim, outra quase não
-    r.globalCompositeOperation = "destination-out";
-    r.fillStyle = "rgba(0,0,0,.55)";
-    for (let y = 1; y < L; y += 2) r.fillRect(0, y, 32, 1);
+    const c = lvSpr(e, s4Frame(e));
+    if (!c) return;
+    const L = Math.round(Math.max(4, Math.min(24, len || 12)) * 2) / 2;
     X.save();
     X.globalAlpha = Math.min(1, a) * (e.alpha == null ? 1 : e.alpha);
-    X.drawImage(S4RC, Math.round(e.x) - 16, Math.round(e.y) + 1);
+    X.drawImage(s4Refl0(c, L), Math.round(e.x) - 16, Math.round(e.y) + 1);
     X.restore();
   } catch (err) {}
+}
+function s4Refl0(c, L) {
+  let m = S4RM.get(c);
+  if (!m) S4RM.set(c, (m = {}));
+  if (m[L]) return m[L];
+  const cv = document.createElement("canvas");
+  cv.width = 32;
+  cv.height = 24;
+  const r = cv.getContext("2d");
+  r.imageSmoothingEnabled = false;
+  // espelho achatado: a linha 63 do sprite (sola) encosta no piso
+  r.setTransform(1, 0, 0, -0.6, 0, 64 * 0.6);
+  r.drawImage(c, 0, 0);
+  r.setTransform(1, 0, 0, 1, 0, 0);
+  // some rápido: degradê de cima (pés) para baixo
+  r.globalCompositeOperation = "destination-in";
+  const g = r.createLinearGradient(0, 0, 0, L);
+  g.addColorStop(0, "rgba(0,0,0,1)");
+  g.addColorStop(0.45, "rgba(0,0,0,.45)");
+  g.addColorStop(1, "rgba(0,0,0,0)");
+  r.fillStyle = g;
+  r.fillRect(0, 0, 32, 24);
+  // verniz: uma linha sim, outra quase não
+  r.globalCompositeOperation = "destination-out";
+  r.fillStyle = "rgba(0,0,0,.55)";
+  for (let y = 1; y < L; y += 2) r.fillRect(0, y, 32, 1);
+  return (m[L] = cv);
 }
 // quanta luz chega ao piso nesse ponto: holofotes (spots) valem muito, o resto quase nada
 function s4LitAt(x, y, spots) {

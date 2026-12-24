@@ -1322,11 +1322,28 @@ const hx4 = (c) => (typeof hx == "function" ? hx(c) : [parseInt(c.slice(1, 3), 1
 
 // ---------- substitui o gerador de sprites ----------
 sprC = function (q, dir, fr, o2) {
-  const o = Object.assign({}, q.o || (q.o = ro()), o2 || {}),
-    ok = Object.keys(OP).map((k) => o[k] | 0).join(".") + "|" + (o.bd | 0) + (o.civ ? "c" : "") + (o.fem ? "f" : ""),
-    g = gaitOf(q, o),
+  // 22.0: a chave é montada sem criar objetos (isto roda para cada queen em cada quadro)
+  const o1 = q.o || (q.o = ro()),
+    p = (k) => (o2 && k in o2 ? o2[k] : o1[k]);
+  let ok = "";
+  for (const k in OP) ok += (ok ? "." : "") + (p(k) | 0);
+  ok += "|" + (p("bd") | 0) + (p("civ") ? "c" : "") + (p("fem") ? "f" : "");
+  const g = p("civ") ? "neutra" : gaitOf(q, null),
     key = ok + "|" + dir + "|" + fr + "|" + g + "|s4";
   if (SPC[key]) return SPC[key];
+  if (LV29.lim && performance.now() > LV29.lim) return null; // 23.0: passou do tempo deste quadro (ver lvSpr)
+  // olhando para a direita é o espelho da esquerda: aproveita o que já existe
+  const esq = dir == 2 && SPC[ok + "|1|" + fr + "|" + g + "|s4"];
+  if (esq && typeof HTMLElement != "undefined") {
+    const c = document.createElement("canvas"),
+      X = ((c.width = SPW4), (c.height = SPH4), c.getContext("2d"));
+    X.imageSmoothingEnabled = false;
+    X.translate(SPW4, 0);
+    X.scale(-1, 1);
+    X.drawImage(esq, 0, 0);
+    return (SPC[key] = c);
+  }
+  const o = Object.assign({}, o1, o2 || {});
   const cv = document.createElement("canvas");
   cv.width = SPW4;
   cv.height = SPH4;

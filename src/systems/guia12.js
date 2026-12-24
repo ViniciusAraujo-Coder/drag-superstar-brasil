@@ -124,9 +124,9 @@ function g9Map() {
   el.innerHTML = `<div class=g9m-card role=dialog aria-label="o que fazer na Werk Room"><div class=g9m-hd><b>🗺️ O QUE FAZER AQUI</b><span>Você tem <b>${ap}</b> ${ap == 1 ? "ação" : "ações"} ★ neste episódio. Conversar e ler painéis não gasta nada.</span><button type=button class="btn sm ghost" onclick="g9MapClose()" aria-label="fechar">✕</button></div><div class=g9m-cols>
 <section class=g9m-c style="--c:#ffd24a"><h3>🏆 COMPETIÇÃO</h3><p class=g9m-next>Próxima prova: <b>${g9Esc(e.f ? "Grande Final" : e.t || "")}</b>${e.d ? ` · ${g9Esc(e.d)}` : ""}</p><ul>
 ${it("🚪", "Porta do palco", e.f ? "Ir para a Grande Final" : "Ir para a Mini Challenge e a prova", walk("/Porta/"), "Ir até lá")}
-${it("🎤", "Tablado · ensaiar", "+10 de ensaio na prova principal · 1 ação", walk("/Tablado/"), "Ir até lá")}
-${it("💄", "Penteadeira · glam", "+10 de glam na passarela · 1 ação", walk("/Penteadeira/"), "Ir até lá")}
-${it("🛋️", "Sofá · descansar", "+30 de energia · 1 ação", walk("/Sofá/"), "Ir até lá")}
+${it("🎤", "Tablado · ensaiar", "até +13 de ensaio na prova principal · 1 ação", walk("/Tablado/"), "Ir até lá")}
+${it("💄", "Penteadeira · glam", "até +13 de glam na passarela · 1 ação", walk("/Penteadeira/"), "Ir até lá")}
+${it("🛋️", "Sofá · descansar", "até +39 de energia · 1 ação", walk("/Sofá/"), "Ir até lá")}
 ${it("🕹️", "Fliperama", "Treinar um minijogo · 1 ação", walk("/Fliperama/"), "Ir até lá")}
 </ul></section>
 <section class=g9m-c style="--c:#ff4fa8"><h3>💬 SOCIAL</h3><p class=g9m-next>Converse, faça amigas, alianças… ou rivais.</p><ul class=g9m-qs>${oth
@@ -137,8 +137,7 @@ ${it("📊", "Desempenho", "talentos, energia e semanas", "g9MapClose();tabO('de
 ${it("👥", "Amizades", "como cada queen se sente com você", "g9MapClose();tabO('ami')", "Abrir")}
 ${it("🧭", "Trajetórias", "como cada concorrente vem indo", "g9MapClose();tabO('tra')", "Abrir")}
 ${it("📋", "Acordos", "alianças, uniões e pactos", "g9MapClose();tabO('aco')", "Abrir")}
-${it("📖", "Guia oficial", "todas as regras, quando quiser", "g9MapClose();g9Guia()", "Abrir")}
-${it("🎓", "Refazer a visita", "a Tina mostra a sala de novo, parada por parada", "g9Refazer()", "Começar")}
+${it("📖", "Guia da Tina", "rever qualquer explicação, treinar e consultar as regras", "g9MapClose();g9Guia(0)", "Abrir")}
 </ul></section></div></div>`;
   el.hidden = false;
   G9.map = 1;
@@ -153,10 +152,10 @@ function g9MapClose() {
     el.innerHTML = "";
   }
 }
-function g9Guia() {
+function g9Guia(pg) {
   if (typeof ajuda != "function") return;
   g9MapClose();
-  ajuda();
+  pg != null && typeof CX != "undefined" && CX.guia ? CX.guia(pg) : ajuda();
 }
 
 // ---------- seta da missão (desenhada por cima da Werk Room) ----------
@@ -338,7 +337,7 @@ function wkTopHook(X, t, W) {
       const r = st0.apply(this, arguments);
       try {
         if (S && !S.modo) S.modo = typeof ASM != "undefined" && ASM ? "livre" : G9.modo || "livre";
-        if (S && (!S.g9 || S.g9.s == null)) S.g9 = { s: 0, off: S.modo != "hist" ? 1 : 0 };
+        if (S && (!S.g9 || S.g9.s == null)) S.g9 = { s: 0, off: S.modo != "hist" ? 1 : 0, v: 2 };
       } catch (e) {}
       return r;
     };
@@ -386,6 +385,8 @@ function wkTopHook(X, t, W) {
       const e = ce() || {},
         a = arguments,
         self = this;
+      // 23.0: se a Tina acabou de ensaiar com ela, o cartão entra curto
+      if (typeof t15Visto == "function" && t15Visto("runway") && !mg4Seen().passarela) mg4Seen().passarela = 0.5;
       gm("dock");
       const seen = typeof mg4Seen == "function" ? mg4Seen() : {};
       mg4Show(G9RUN, { full: !seen.passarela, ctx: "PASSARELA · TEMA " + String(e.run || "").toUpperCase(), title: "Passarela: " + (e.run || ""), _g9: 1, onGo: () => (typeof mg4Mark == "function" && mg4Mark("passarela"), rw0.apply(self, a)) });
@@ -497,8 +498,8 @@ function wkTopHook(X, t, W) {
           const b = document.createElement("button");
           b.id = "g9guia";
           b.className = "btn sm ghost";
-          b.title = "Guia oficial";
-          b.setAttribute("aria-label", "guia oficial");
+          b.title = "Guia da Tina";
+          b.setAttribute("aria-label", "guia da Tina");
           b.innerHTML = "📖";
           b.onclick = () => (g9Werk() ? g9Guia() : typeof wmsg == "function" && WD ? wmsg("O 📖 Guia abre na Werk Room") : null);
           hb.prepend(b);
