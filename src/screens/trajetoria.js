@@ -106,7 +106,7 @@ function tlTrack(i, mode) {
     if (fin) cls += " fin";
     if (k == S.ep && !tlDone(k) && alive) cls += " now";
     tip = `${fin ? "Final" : "Ep. " + (k + 1)} · ${tlTitle(k)}: ${R2 ? R2.n : gone ? "—" : k < N ? "não competiu" : "ainda vai acontecer"}${e1 ? " · " + e1.t : ""}`;
-    out += `<li class="${cls}" title="${tip.replace(/"/g, "'")}">${e1 ? `<i class=tl-ev aria-hidden=true>${e1.ic}</i>` : ""}<b>${R2 ? R2.t : fin && !gone ? "♛" : ""}</b>${mode == "big" ? `<small>${fin ? "F" : k + 1}</small>` : ""}<span class=sr>${tip}</span></li>`;
+    out += `<li class="${cls}" title="${tip.replace(/"/g, "'")}">${e1 ? `<i class=tl-ev aria-hidden=true>${e1.ic}</i>` : ""}<b>${R2 ? (mode == "big" ? LB[r] || R2.t : LBS[r] || R2.t) : fin && !gone ? "♛" : ""}</b>${mode == "big" ? `<small>${fin ? "F" : k + 1}</small>` : ""}<span class=sr>${tip}</span></li>`;
     if (R2 && R2.c == "out") gone = true;
   }
   return `<ol class="tl-track${mode == "big" ? " big" : ""}">${out}</ol>`;

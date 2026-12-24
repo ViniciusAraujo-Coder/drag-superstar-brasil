@@ -1,0 +1,93 @@
+/* 10.0 · A VISITA AOS BASTIDORES (src/systems/tour15.js): conversa com a Tina, tarefa da vez e treinos */
+#t15 { position: absolute; z-index: 56; font-family: VT323, monospace; color: #fff; }
+#t15[hidden] { display: none; }
+#t15 kbd, .t15ov kbd { font-family: "Press Start 2P", VT323, monospace; font-size: 11px; padding: 3px 6px 5px; margin: 0 1px; color: #1b0f22; background: #ffd24a; box-shadow: inset 0 -3px 0 #c8801a, 0 0 0 2px #0b0214; }
+
+/* ---------- conversa: retrato grande, uma fala por vez ---------- */
+#t15.talk { left: 50%; bottom: calc(var(--barh, 80px) + 12px); transform: translateX(-50%); width: min(860px, calc(100% - 24px)); display: grid; grid-template-columns: auto 1fr; column-gap: 18px; padding: 16px 20px 12px 16px;
+  background: linear-gradient(#ffd24a, #ffd24a) 0 0 / 100% 4px no-repeat, #1b0830f7; box-shadow: 0 0 0 4px #0b0214, inset 0 0 0 2px #6a3aa6, 0 14px 0 -4px #0b021488; animation: t15in 0.22s steps(4); }
+#t15.talk.top { bottom: auto; top: calc(var(--hudh, 44px) + 12px); }
+#t15.talk.livre { z-index: 80; }
+@keyframes t15in { from { opacity: 0; transform: translate(-50%, 14px); } }
+.t15-pic { grid-row: 1 / 3; width: 112px; height: 112px; background: #ff4fa8; box-shadow: 0 0 0 4px #0b0214, 0 0 0 7px #ffd24a; overflow: hidden; align-self: center; margin: 7px; }
+.t15-pic img { width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+.t15-n { font-family: "Press Start 2P", VT323, monospace; font-size: 12px; font-weight: 400; color: #ffd24a; }
+.t15-n small { font: 17px VT323, monospace; color: #c9b0ff; margin-left: 8px; }
+#t15.talk .t15-tx { margin: 8px 0 6px; font-size: 26px; line-height: 1.18; min-height: 2.36em; cursor: pointer; }
+.t15-gh { opacity: 0; }
+.t15-op { display: flex; flex-wrap: wrap; gap: 8px; visibility: hidden; }
+#t15.full .t15-op { visibility: visible; }
+.t15-op .btn { font-size: 20px; padding: 8px 14px; }
+.t15-op .btn.on, .t15q-op .btn.on { outline: 3px solid #ffd24a; outline-offset: 2px; }
+.t15-ft { display: flex; align-items: center; gap: 14px; }
+.t15-dots { display: inline-flex; gap: 4px; margin-right: auto; }
+.t15-dots i { width: 9px; height: 9px; background: #3a1a5e; }
+.t15-dots i.ok { background: #7dff9a; }
+.t15-dots i.on { background: #ffd24a; }
+.t15-ft .t15-go { margin-left: auto; opacity: 0.55; }
+#t15.full .t15-go { opacity: 1; animation: t15pulse 0.9s steps(2) infinite; }
+@keyframes t15pulse { 50% { transform: translateY(-2px); } }
+.t15-x { border: 0; background: none; color: #b8a6d8; font: 18px VT323, monospace; text-decoration: underline; cursor: pointer; padding: 6px; }
+.t15-x:hover, .t15-x:focus-visible { color: #fff; }
+
+/* ---------- a tarefa: uma linha, dentro da faixa do alto (não tapa a sala) ---------- */
+#t15.do { left: 430px; right: 200px; top: 5px; margin: 0 auto; width: fit-content; min-height: 40px; display: flex; align-items: center; gap: 12px; padding: 6px 8px 7px 12px; background: #0d3a22; box-shadow: 0 0 0 3px #0b0214, inset 0 0 0 2px #7dff9a; animation: t15dn 0.25s steps(4); }
+@keyframes t15dn { from { transform: translateY(-40px); } }
+.t15-vez { font-family: "Press Start 2P", VT323, monospace; font-size: 9px; color: #0b0214; background: #7dff9a; padding: 6px 7px; flex: none; }
+#t15.do .t15-tx { margin: 0; flex: 1; font-size: 21px; line-height: 1.05; }
+.t15-pg { color: #ffd24a; font-weight: 400; white-space: nowrap; }
+#game.t15talk #whint { display: none !important; }
+#game.t15ui .hap { display: inline-block; outline: 4px solid #ffd24a; outline-offset: 5px; animation: t15pulse 0.6s steps(2) infinite; }
+
+/* ---------- treinos ---------- */
+.t15ov { position: absolute; inset: var(--hudh, 44px) 0 var(--barh, 80px); z-index: 57; display: grid; place-items: center; background: #0b0214c8; font-family: VT323, monospace; color: #fff; padding: 12px; }
+.t15ov.t15qz { display: block; padding: 0; }
+.t15ov.flash { animation: t15fl 0.35s; }
+@keyframes t15fl { from { background: #ffffff; } }
+.t15db .g9ft-card { width: min(760px, 100%); }
+.t15db-l { position: relative; height: 96px; overflow: hidden; background: #12041f; box-shadow: inset 0 0 0 3px #4a1a86; }
+.t15db-l::before { content: ""; position: absolute; left: 0; right: 0; top: 46px; height: 4px; background: #4a1a86; }
+.t15db-b { position: absolute; left: calc(16% - 34px); top: 14px; width: 68px; height: 68px; display: grid; place-items: center; font-size: 38px; font-style: normal; background: #2a0f45; box-shadow: 0 0 0 4px #ffd24a; }
+.t15db.agora .t15db-b { background: #0d3a22; box-shadow: 0 0 0 5px #7dff9a; }
+.t15db-l span { position: absolute; left: 0; top: 28px; padding: 9px 12px 11px; font: 14px "Press Start 2P", VT323, monospace; color: #1b0f22; background: #ff8ac8; box-shadow: inset 0 -4px 0 #c01f5a; white-space: nowrap; }
+.t15db-l span.ok { background: #7dff9a; box-shadow: none; }
+.t15db-l span.meh { background: #ffd24a; box-shadow: none; }
+.t15db-l span.no { background: #6a5a8a; box-shadow: none; }
+
+.t15q-c { width: min(900px, 100%); max-height: 100%; overflow-y: auto; padding: 22px 26px 18px; background: repeating-linear-gradient(45deg, #b07a40 0 3px, #a87038 3px 6px); box-shadow: 0 0 0 5px #0b0214, 0 0 0 13px #7a4218, 0 0 0 17px #0b0214; color: #2a1008; }
+.t15q-c h3 { display: inline-block; margin: 0 0 16px; padding: 12px 18px 13px; font: 15px/1.2 "Press Start 2P", VT323, monospace; color: #2a1008; background: #ffe680; transform: rotate(-1deg); box-shadow: 0 3px 0 #0006; }
+.t15q-c p { margin: 16px 0 0; padding: 8px 12px 9px; font-size: 23px; line-height: 1.12; background: #fff6e8; width: fit-content; }
+.t15q-c footer { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
+.t15q-c footer .btn[hidden] { display: none; }
+.t15q-ep { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; counter-reset: e; }
+.t15q-ep li { counter-increment: e; position: relative; display: grid; justify-items: center; align-content: start; text-align: center; gap: 4px; padding: 16px 6px 12px; background: #fff6e8; box-shadow: 0 4px 0 #0005; animation: t15pin 0.3s steps(4) var(--d) both; }
+.t15q-ep li:nth-child(odd) { transform: rotate(-1.5deg); }
+.t15q-ep li::before { content: counter(e); position: absolute; top: -9px; width: 22px; height: 22px; font: 11px/23px "Press Start 2P", monospace; color: #fff; background: #e0245e; }
+@keyframes t15pin { from { opacity: 0; transform: translateY(-20px) rotate(5deg); } }
+.t15q-ep b { font-size: 36px; font-weight: 400; }
+.t15q-ep strong { font-size: 21px; font-weight: 400; color: #a01248; line-height: 1; }
+.t15q-ep small { font-size: 18px; line-height: 1.05; }
+.t15q-nt, .t15q-sk { display: grid; gap: 7px; }
+.t15q-nt > div { display: grid; grid-template-columns: minmax(200px, 340px) 1fr; gap: 14px; align-items: center; padding: 8px 12px; background: #fff6e8; font-size: 22px; }
+.t15q-nt i, .t15q-sk i { display: block; height: 16px; background: #d8b890; }
+.t15q-c u { display: block; height: 100%; width: var(--w); background: #e0245e; animation: t15bar 0.6s steps(12) var(--d) both; }
+@keyframes t15bar { from { width: 0; } }
+.t15q-sk { grid-template-columns: 1fr 1fr; }
+.t15q-sk > div { display: grid; grid-template-columns: 34px 150px 1fr 32px; gap: 8px; align-items: center; padding: 6px 10px; background: #fff6e8; font-size: 21px; }
+.t15q-sk b { font-size: 26px; font-weight: 400; }
+.t15q-sk span { display: grid; line-height: 1; }
+.t15q-sk small { font-size: 16px; color: #7a4a30; }
+.t15q-sk em { font-style: normal; text-align: right; }
+.t15q-sk .hi { box-shadow: inset 5px 0 0 #2fae5a; } .t15q-sk .hi u { background: #2fae5a; }
+.t15q-sk .lo { box-shadow: inset 5px 0 0 #e0803a; } .t15q-sk .lo u { background: #e0803a; }
+.t15q-op { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+.t15q-op .btn { font-size: 21px; padding: 12px 16px; background: #2a0f45; color: #fff; }
+.t15q-op .btn.certo { background: #0d5a32; outline-color: #7dff9a; }
+.t15q-c .t15q-r:empty { visibility: hidden; }
+
+@media (max-width: 1080px) {
+  #t15.do { top: calc(var(--hudh, 44px) + 8px); left: 12px; right: 12px; max-width: 620px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #t15, .t15q-ep li, .t15q-c u { animation: none; }
+}

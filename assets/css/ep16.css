@@ -1,0 +1,126 @@
+/* 11.0 · equipes, quadro da semana, Bastidores e aulas do 1º episódio */
+/* ---------- formação das equipes ---------- */
+.e16-h span { color: #ffd24a; }
+.e16-por { margin: 2px 0 0; font-size: 20px; line-height: 1.1; color: #d9c8f5; }
+.e16-t { margin: 6px 0 8px; font-size: 25px; line-height: 1.12; }
+.e16-t b { color: #ffd24a; font-weight: 400; }
+.e16-t small { font-size: 20px; color: #ff9bd0; }
+.e16-t .e16-du { color: #ff8ab0; }
+.e16-pl { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; margin: 0 0 8px; }
+.e16-pl.dup { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.e16-eq { padding: 7px 12px 8px; background: #1c0a30; box-shadow: inset 5px 0 0 var(--c), inset 0 0 0 2px #3a1a5e; font-size: 20px; line-height: 1.1; }
+.e16-eq b { display: block; font-weight: 400; color: var(--c); }
+.e16-eq em { font-style: normal; color: #ffd24a; }
+.e16-gr { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.e16-gr.dois { grid-template-columns: 1fr 1fr; }
+.e16-c { display: grid; justify-items: center; gap: 1px; padding: 8px 4px 7px; border: 0; background: #2a0f45; box-shadow: inset 0 0 0 2px #5a2a8a; color: #fff; font: 20px/1.05 VT323, monospace; cursor: pointer; }
+.e16-c:hover, .e16-c.on { background: #45186e; box-shadow: inset 0 0 0 3px #ffd24a; }
+.e16-c.off { opacity: 0.4; cursor: default; }
+.e16-c b { font-weight: 400; font-size: 22px; }
+.e16-c small { font-size: 17px; color: #d9c8f5; }
+.e16-c img, .e16-c canvas { image-rendering: pixelated; }
+.e16-c.lado { box-shadow: inset 0 0 0 3px var(--c); padding: 10px; }
+.e16-c.lado b { color: var(--c); }
+.e16-c.lado.on { background: #45186e; box-shadow: inset 0 0 0 5px var(--c); }
+.e16-av { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; }
+.e16-es { font-style: normal; font-size: 18px; letter-spacing: 1px; color: #ffd24a; }
+.e16-es s { text-decoration: none; color: #5a3a7a; }
+.e16-lg { margin: 6px 0 0; font-size: 18px; color: #b8a6d8; }
+.mx7t-cf { margin: 0 0 8px; font-size: 21px; color: #ffd9ec; }
+
+/* ---------- cartões de equipe (painel e quadro) ---------- */
+.q16-eqs { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 10px; }
+.q16-eqs.dup { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.q16-eq { padding: 10px 12px; background: #1c0a30; box-shadow: inset 0 5px 0 var(--c), inset 0 0 0 2px #3a1a5e; }
+.q16-eq header { display: flex; align-items: center; gap: 8px; padding-top: 4px; }
+.q16-eq header b { flex: 1; min-width: 0; font-weight: 400; font-size: 23px; line-height: 1; color: var(--c); }
+.q16-eq header strong { font: 15px "Press Start 2P", VT323, monospace; color: #fff; }
+.q16-v { padding: 2px 7px 3px; font-size: 18px; line-height: 1; color: #1b0f22; background: #ffd24a; }
+.q16-v.ex { background: #7dff9a; }
+.q16-v.bo { background: #b8f0a0; }
+.q16-v.fr { background: #ff8a8a; }
+.q16-m { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 4px; }
+.q16-m span { display: grid; justify-items: center; }
+.q16-m small { font-size: 16px; line-height: 1; }
+.q16-eq p { margin: 6px 0 0; font-size: 20px; line-height: 1.1; color: #e9dcff; }
+
+/* ---------- quadro da semana ---------- */
+.pz-card.q16 { width: min(1060px, calc(100% - 24px)); }
+.q16-f { margin: 0 0 10px; font-size: 21px; line-height: 1.12; }
+.q16-f span { padding: 2px 8px 3px; margin-right: 4px; color: #1b0f22; background: #ffd24a; }
+.q16-l { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 4px; }
+.q16-l li { display: grid; grid-template-columns: 86px 46px minmax(0, 1fr) 130px 130px; gap: 10px; align-items: center; padding: 5px 10px 5px 14px; background: #1c0a30; box-shadow: inset 6px 0 0 var(--c); }
+.q16-l.eq li { grid-template-columns: 86px 46px minmax(0, 1fr) 124px 124px 124px; }
+#pause .q16-l b, #pause .q16-l i, #pause .q16-eq strong { color: #fff; }
+.q16-l li.WIN, .q16-l li.TOP2 { background: #4a3408; }
+.q16-l li.BOTTOM { background: #3a0a1c; }
+.q16-l li.me { outline: 2px solid #ff4fa8; outline-offset: -2px; }
+.q16-l li.q16-hd { padding-block: 0; background: none; box-shadow: none; font-size: 17px; color: #b8a6d8; }
+.q16-l .pill { justify-self: start; }
+.q16-n b { display: block; font-weight: 400; font-size: 22px; line-height: 1; }
+.q16-n small { font-size: 18px; line-height: 1.05; color: #e0d0f8; }
+.q16-c { display: grid; grid-template-columns: 1fr auto; column-gap: 6px; align-items: center; }
+.q16-c small { grid-column: 1 / 3; font-size: 16px; line-height: 1; color: #b8a6d8; }
+.q16-c i { font-style: normal; font-size: 21px; line-height: 1; min-width: 30px; text-align: right; }
+.q16-b { display: block; height: 9px; background: #3a1a5e; text-decoration: none; }
+.q16-b em { display: block; height: 100%; width: var(--v); background: var(--c); }
+
+/* ---------- Bastidores: conversa ---------- */
+#game[data-mode="dock"] #app:has(.u16-d) { width: min(980px, calc(100% - 20px)); max-height: 46%; }
+#game[data-mode="dock"] #app:has(.e16-gr:not(.dois)) { width: min(1180px, calc(100% - 20px)); }
+.u16-d { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: start; }
+.u16-d.so { grid-template-columns: minmax(0, 1fr); }
+.u16-p { display: grid; justify-items: center; text-align: center; line-height: 1; }
+.u16-p b { margin-top: 5px; font-weight: 400; font-size: 23px; color: #ffd9a0; }
+.u16-p small { font-size: 17px; color: #d9c8f5; }
+#game[data-mode="dock"] #app .u16-p .px { width: 96px; height: 96px; }
+.u16-tag { display: inline-block; margin-bottom: 6px; padding: 5px 9px 6px; font: 11px/1 "Press Start 2P", VT323, monospace; color: #2a1008; background: #ffb45a; }
+#game[data-mode="dock"] #app .u16-t { margin: 0 0 8px; font-size: 25px; line-height: 1.12; }
+#game[data-mode="dock"] #app .u16-n { margin: 0 0 8px; font-size: 21px; line-height: 1.12; color: #ffd9a0; }
+.u16-fx { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 8px; }
+.bd-ch.ft { box-shadow: inset 0 0 0 2px #ffd24a; }
+.u16-o { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+.u16-o.um { display: flex; justify-content: flex-end; }
+.u16-o:not(.um) .btn { display: block; text-align: left; font: 21px/1.05 VT323, monospace; padding: 7px 12px 8px; color: #fff; text-shadow: none; background: #3a1230; box-shadow: inset 0 0 0 2px #8a3a5a; border: 0; }
+.u16-o:not(.um) .btn b { font-weight: 400; }
+.u16-o:not(.um) .btn small { display: block; font-size: 17px; color: #ffc8a0; }
+.u16-o:not(.um) .btn.on, .u16-o:not(.um) .btn:hover { background: #641a48; box-shadow: inset 0 0 0 3px #ffb45a; }
+.u16-l { margin: 4px 0 8px; padding: 0 0 0 20px; font-size: 22px; line-height: 1.15; }
+
+/* ---------- aulas da Tina ---------- */
+.a16-c > div, .a16-c > ol { margin: 0; }
+.a16-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.a16-4 > div { display: grid; justify-items: center; align-content: start; gap: 4px; padding: 14px 10px 12px; text-align: center; background: #fff6e8; box-shadow: 4px 4px 0 #6a3a1866; }
+.a16-4 b { font-size: 36px; font-weight: 400; line-height: 1; }
+.a16-4 strong { font-size: 23px; font-weight: 400; color: #a01248; line-height: 1; }
+.a16-4 small { font-size: 19px; line-height: 1.08; }
+.a16-li { display: grid; gap: 7px; }
+.a16-li > div { display: grid; grid-template-columns: 110px 1fr; gap: 12px; align-items: center; padding: 8px 12px; background: #fff6e8; font-size: 22px; line-height: 1.1; }
+.a16-li b { font-weight: 400; font-size: 24px; text-align: center; color: #c07a10; white-space: nowrap; }
+.a16-esc { list-style: none; padding: 0; display: grid; gap: 6px; }
+.a16-esc li { display: grid; grid-template-columns: 38px 96px 1fr; gap: 10px; align-items: center; margin-right: calc(var(--k) * 22px); padding: 7px 12px; background: #fff6e8; font-size: 22px; line-height: 1.08; box-shadow: inset 8px 0 0 var(--c, #ccc); }
+.a16-esc b { font-size: 28px; font-weight: 400; text-align: right; }
+.a16-esc strong { font: 13px "Press Start 2P", VT323, monospace; }
+.a16-esc .WIN { --c: #ffb800; } .a16-esc .HIGH { --c: #2fb870; } .a16-esc .SAFE { --c: #9a8ab0; } .a16-esc .LOW { --c: #ff8a3a; } .a16-esc .BOTTOM { --c: #e0245e; }
+.a16-ex { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.a16-ex > div { display: grid; gap: 7px; align-content: start; padding: 12px; background: #fff6e8; }
+.a16-ex > div > div { display: grid; grid-template-columns: 92px 1fr; align-items: center; font-size: 19px; }
+.a16-ex > div > div b { font-weight: 400; }
+.a16-ex i { display: block; height: 13px; background: #d8b890; }
+.a16-ex strong { font-size: 22px; font-weight: 400; line-height: 1; color: #a01248; }
+.a16-ex .pill { justify-self: start; }
+.a16-ex small { font-size: 18px; line-height: 1.08; }
+.a16-tr { list-style: none; padding: 0; margin: 0 0 12px !important; display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; }
+.a16-tr li { display: grid; justify-items: center; padding: 10px 2px 6px; background: #fff6e8; }
+.a16-tr li.ok { background: #bff0c8; } .a16-tr li.on { background: #ffd24a; outline: 3px solid #e0245e; }
+.a16-tr b { font: 16px "Press Start 2P", VT323, monospace; }
+.a16-tr small { font-size: 17px; }
+.a16-ps canvas { width: min(560px, 100%); image-rendering: pixelated; display: block; margin: 8px auto; box-shadow: 0 0 0 4px #0b0214; }
+.a16-ps .g9ft-card { width: min(660px, 100%); }
+#a16t { position: absolute; z-index: 56; top: calc(var(--hudh, 44px) + 8px); left: 50%; transform: translateX(-50%); max-width: calc(100% - 20px); display: flex; align-items: center; gap: 10px; padding: 6px 12px 7px 8px; background: #0d3a22; box-shadow: 0 0 0 3px #0b0214, 0 0 0 6px #7dff9a; color: #fff; font: 21px/1.05 VT323, monospace; }
+#a16t p { margin: 0; }
+#a16t kbd { font: 11px "Press Start 2P", VT323, monospace; padding: 3px 6px 5px; color: #1b0f22; background: #ffd24a; }
+.a16-rb { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 5px; }
+.g9m-c li.a16-rv { align-items: start; }
+#game .a16 .t15q-op { display: grid; gap: 8px; margin-top: 10px; }
+#game .a16 .t15q-op .btn { width: 100%; font: 24px/1.1 VT323, monospace; text-align: left; padding: 10px 14px; white-space: normal; }

@@ -284,6 +284,25 @@ function h7Temas(v) {
   L.push({ id: "eu", ic: "🪞", n: "Eu mesma (autodeboche)", fit: 0.85, cb: "E se alguém tiver uma crítica… eu já fiz todas.", s: [{ id: "eu_" + w, e: me.e, t: me.t, p: me.p }] });
   return L;
 }
+// 17.4 · tutoriais da segunda parte (aparecem na primeira vez; o jogo para enquanto estão abertos)
+const H7TUT = {
+  palco: [
+    { ic: "🎤", t: "Hora do palco!", d: ["Agora você apresenta o número que montou no roteiro.", "Cada fala sai quando você aperta <b>🎤</b> (ou a tecla <b>E</b>)."] },
+    { ic: "🤣", t: "Leia a plateia", v: `<div class=tut-fila><span><i>🤣🤣🤣</i><small>ainda gargalhando<br>❌ espere</small></span><b>→</b><span class=ok><i>😄😄😄</i><small>parou de gargalhar<br>✅ FALE AGORA</small></span><b>→</b><span><i>😒🥱</i><small>esfriou<br>❌ demorou</small></span></div>`, d: ["Depois de cada fala a plateia ri. Falar com todo mundo 🤣 é <b>pisar na risada</b>.", "Espere os rostos virarem <b>😄</b> e aperte 🎤. Se demorar, a plateia esfria (😒 🥱)."] },
+  ],
+  anel: [
+    { ic: "💥", t: "A pausa da piada final", v: `<svg viewBox="-60 -60 120 120" class=tut-anel><circle r=22 fill=none stroke="#ffd24a88" stroke-width=9 /><circle r=50 fill=none stroke="#fff" stroke-width=3><animate attributeName=r values="52;10" dur="2.6s" repeatCount=indefinite /><animate attributeName=stroke values="#fff;#fff;#3ddc97;#3ddc97;#fff" keyTimes="0;0.55;0.6;0.75;0.8" dur="2.6s" repeatCount=indefinite /></circle><text y=9 text-anchor=middle font-size=24>💥</text></svg>`, d: ["Antes da piada final vem uma pausa de suspense.", "O anel branco fecha sozinho. Aperte <b>🎤</b> (ou <b>E</b>) quando ele estiver <b>em cima do anel dourado</b>: ele fica verde.", "Cedo demais atropela a piada; tarde demais a plateia perde o fio."] },
+  ],
+  inter: [{ ic: "🗣️", t: "Interrupção!", d: ["Alguém da plateia gritou no meio do número.", "Escolha uma resposta antes da barrinha de tempo acabar.", "A resposta que você preparou no roteiro aparece destacada."] }],
+  emo: [{ ic: "🎭", t: "Gravando a cena", d: ["A colega diz uma fala. Você responde com uma <b>emoção</b>.", "Escolha a emoção que combina com o que ela disse e com a sua personagem.", "Emoções com 🔒 pedem mais talento. A barrinha embaixo é o tempo."] }],
+  int: [{ ic: "🤯", t: "Agora, a intensidade", v: `<div class=tut-fila><span><i>🤫</i><small>Contida<br>segredo, medo calado</small></span><span><i>😤</i><small>Firme<br>discussão, tensão</small></span><span><i>🤯</i><small>Explosiva<br>grito, desespero</small></span></div>`, d: ["Leia de novo a fala da colega: ela pede uma resposta contida, firme ou explosiva?", "Acertou = <b>na medida</b>. Errou por um nível = perde um pouco. Contida ↔ explosiva = <b>canastrona</b>."] }],
+  fuga: [{ ic: "🧟", t: "Fuja do zumbi!", d: ["Corra até a marca <b>✚</b> no chão antes do zumbi te pegar.", "Use as <b>setas</b> (← ↑ ↓ →) ou clique no lugar para onde quer correr."] }],
+};
+function h7Coach(g, k) {
+  if (typeof ed21Coach != "function" || !H7TUT[k]) return;
+  g.coach = 1;
+  ed21Coach("h7" + k, H7TUT[k], () => (g.coach = 0));
+}
 const H7KEYS = { comedia7: "imita", roast7: "roast", veneno7: "veneno", comercial7: "comercial", cozinha7: "cozinha", marca7: "marca" };
 const H7VX = {
   roast: { n: "Roast ao Vivo", ic: "🔥", ttl: "ROAST DA WERK ROOM", ask: "Quem vai pra fogueira?", hw: { aci: 1, iro: 0.95, abs: 0.75, aut: 0.65, fis: 0.6 }, prop: { id: "tema", ic: "🪑", n: "Trono do roast", h: ["diva", "aci"] } },
@@ -379,6 +398,10 @@ function gComedia7(o, cb) {
     if (c.est && c.hum) H7E[c.est].h.includes(c.hum) ? add(1, `${H7E[c.est].n} pede ${H7H[c.hum].n}`) : add(0, `${H7E[c.est].n} não segura ${H7H[c.hum].n}`);
     if (c.pun && c.pun.q == "tw") c.per && c.per.h.includes(c.pun.h) ? add(1, "virada ousada que a voz segura") : add(0, "virada ousada demais para essa voz");
     if (c.pun && c.pun.q == "flat") add(0, "clímax sem graça");
+    if (c.tema && c.set && c.set.tid && c.set.tid != c.tema.id) add(0, "desenvolvimento fora da premissa");
+    if (c.set && c.pun && c.pun.sid && c.pun.sid != c.set.id) add(0, "clímax que não nasce do desenvolvimento");
+    if (c.hkok === true) add(1, "reação certa para o imprevisto");
+    if (c.hkok === false) add(0, "reação que não combina com o imprevisto");
     if (c.hum && VV.hw[c.hum] >= 0.95) add(1, `${H7H[c.hum].n}: o clima do episódio`);
     if (c.hum && VV.hw[c.hum] <= 0.62) add(0, `${H7H[c.hum].n} foge do clima do episódio`);
     if (c.rit && c.rit.h.some((t) => t == c.hum || t == c.est)) add(1, `${c.rit.n} combina com o texto`);
@@ -504,6 +527,140 @@ ${STEPS.map((s, i) => {
       d && d.classList.add("in");
     }
   };
+  // ---- 9.1 · mesa de montagem: as peças viram o roteiro (g.c) e o palco segue como antes ----
+  const imita = v == "imita",
+    cap = S.ep >= 1 ? 4 : 3,
+    rr = (L, k) => {
+      // reparte as peças entre as premissas, uma de cada vez, até o limite
+      const out = [];
+      for (let r = 0; out.length < k && r < 4; r++) L.forEach((a) => a[r] && out.length < k && out.push(a[r]));
+      return out;
+    };
+  const H7GOOD = [["devolve", "palco"], ["abraca", "devolve"], ["ignora", "palco"], ["abraca", "ignora"]];
+  const edStart = () => {
+    const tm = temas.slice(0, 3),
+      pc = [],
+      add = (k, x, o) => pc.push(Object.assign({ id: k + pc.length, k, x }, o));
+    tm.forEach((t) => add("tema", t, { ic: t.ic || "💡", n: t.n, t: imita ? "" : t.id == "eu" ? "zoar a si mesma" : t.qi != null ? "zoar esta colega" : "", cost: t.qi != null || t.id == "eu" ? 1 : 2, q: { hum: 2, coe: Math.round((t.fit || 0.6) * 3), imp: t.id == "eu" ? 1 : 2, ene: 2, sur: 1 } }));
+    const best = h7St("hum") >= h7St("atu") ? "hum" : "atu";
+    // 9.2: a voz/personagem não é mais um espaço: vem do ponto forte da queen e aparece no alto da mesa
+    const autoPer = per4.find((x) => x.st == best) || per4[0];
+    let SLOTS;
+    if (!imita) {
+      const sets = rr(tm.map((t) => t.s.slice(0, 2).map((z) => Object.assign({}, z, { tid: t.id }))), cap);
+      sets.forEach((z) => add("set", z, { ic: H7E[z.e].ic, n: H7E[z.e].n, t: z.t, cost: z.e == "regra3" || z.e == "quebra" ? 2 : 1, q: { hum: z.e == "exagero" || z.e == "quebra" ? 3 : 2, coe: z.e == "regra3" || z.e == "confissao" ? 3 : 2, imp: z.e == "anti" ? 1 : 2 } }));
+      sets.slice(0, cap).forEach((z, i) => {
+        const j = i % 2 && z.p[1] ? 1 : 0,
+          u = z.p[j];
+        if (u) add("pun", { h: u[0], t: u[1], q: j ? "tw" : "ok", sid: z.id }, { ic: H7H[u[0]].ic, n: (j ? "Ousada · " : "Segura · ") + H7H[u[0]].n, t: u[1], cost: j ? 3 : 2, q: { hum: j ? 3 : 2, coe: j ? 1 : 3, imp: j ? 3 : 2 } });
+      });
+      const ft = P(H7FLAT);
+      add("pun", { h: null, t: ft, q: "flat" }, { ic: "😶", n: "Sem graça", t: ft, cost: 0, q: { hum: 0, coe: 2, imp: 0 } });
+      SLOTS = [["tema", "Abertura", "💡"], ["set", "Piada", "😂"], ["pun", "Virada", "💥"], ["fec", "Final", "🎀"]];
+    } else {
+      h7Sh(H7HK.map((x, i) => [x, i])).slice(0, cap).forEach(([x, i]) => add("hk", Object.assign({ gi: i }, x), { ic: "⚡", n: x.t.replace(/^\S+ \(|\)$/g, "").replace(/^\(|\)$/g, ""), cost: i == 3 ? 2 : 1, q: { ene: 2, coe: 1, sur: i == 3 || i == 2 ? 3 : 2 } }));
+      H7I.forEach((x) => add("rea", x, { ic: x.ic, n: x.n, t: x.d, cost: x.id == "palco" ? 3 : x.id == "ignora" ? 1 : 2, q: { ene: x.id == "palco" || x.id == "devolve" ? 3 : 1, coe: x.id == "ignora" ? 3 : 2, sur: x.id == "palco" || x.id == "abraca" ? 3 : 1 } }));
+      SLOTS = [["tema", "Situação", "🎲"], ["hk", "Imprevisto", "⚡"], ["rea", "Reação", "🔁"], ["fec", "Final", "🎀"]];
+    }
+    h7Sh(H7F).slice(0, cap).forEach((x) => add("fec", x, { ic: x.ic, n: x.n, t: x.d, cost: x.id == "bordao" || x.id == "callback" ? 2 : 1, q: { hum: x.id == "aplauso" || x.id == "saida" ? 2 : 1, coe: x.id == "callback" || x.id == "moral" ? 3 : 1, imp: x.id == "bordao" || x.id == "saida" ? 3 : 2, ene: x.id == "saida" ? 3 : 1, sur: x.id == "callback" ? 3 : 1 } }));
+    if (S.ep >= 2) {
+      // a partir do 3º episódio, uma peça rara por número: forte e cara
+      const r = P(pc.filter((p) => p.k == "fec"));
+      if (r) pc.push(Object.assign({}, r, { id: "raro", raro: 1, n: "✨ " + r.n, cost: r.cost + 1, q: Object.fromEntries(Object.keys(r.q).map((k) => [k, Math.min(3, r.q[k] + 1)])) }));
+    }
+    const slots = SLOTS.filter((x) => !mini || x[0] != "fec").map(([k, nm, ic]) => ({ k, n: nm, ic }));
+    // encaixe entre duas peças: 3 perfeito · 2 possível · 1 arriscado · 0 não encaixa
+    const hum = (pl) => (pl.pun && pl.pun.x.h) || (pl.per && pl.per.x.h[0]),
+      est = (pl) => pl.set && pl.set.x.e;
+    const fPS = (pe, z) => (pe.x.x.includes(z.e) ? 1 : H7E[z.e].h.some((h) => pe.x.h.includes(h)) ? 3 : 2);
+    const fit0 = (k, p, pl) => {
+      const L = [];
+      const x = p.x;
+      if (!imita) {
+        if (k == "tema" && pl.set) L.push(pl.set.x.tid == x.id ? 3 : 0);
+        if (k == "set") {
+          if (pl.tema) L.push(x.tid == pl.tema.x.id ? 3 : 0);
+          if (pl.per) L.push(fPS(pl.per, x));
+          if (pl.pun && pl.pun.x.sid) L.push(pl.pun.x.sid == x.id ? 3 : 0);
+        }
+        if (k == "pun") {
+          if (pl.set) L.push(x.q == "flat" ? 1 : x.sid == pl.set.x.id ? (x.q == "tw" ? 2 : 3) : 0);
+          if (pl.per) L.push(x.q == "flat" ? (pl.per.x.id == "seria" ? 3 : 1) : pl.per.x.h.includes(x.h) ? 3 : pl.per.x.x.includes(x.h) ? 0 : x.q == "tw" ? 1 : 2);
+        }
+        if (k == "per") {
+          if (pl.set) L.push(fPS(p, pl.set.x));
+          if (pl.pun && pl.pun.x.h) L.push(x.h.includes(pl.pun.x.h) ? 3 : x.x.includes(pl.pun.x.h) ? 0 : 2);
+        }
+      } else {
+        if (k == "tema" && pl.per) L.push(Math.max(...x.s.map((z) => fPS(pl.per, z))));
+        if (k == "per") {
+          if (pl.tema) L.push(Math.max(...pl.tema.x.s.map((z) => fPS(p, z))));
+          if (pl.rea) L.push(x.imp.includes(pl.rea.x.id) ? 3 : 2);
+        }
+        if (k == "hk" && pl.rea) L.push(H7GOOD[x.gi].includes(pl.rea.x.id) ? 3 : 1);
+        if (k == "rea") {
+          if (pl.hk) L.push(H7GOOD[pl.hk.x.gi].includes(x.id) ? 3 : 1);
+          if (pl.per) L.push(pl.per.x.imp.includes(x.id) ? 3 : 2);
+        }
+      }
+      if (k == "fec") {
+        const tg = [hum(pl), est(pl), pl.per && pl.per.x.id].filter(Boolean);
+        if (tg.length) L.push(x.h.some((t) => tg.includes(t)) ? 3 : 1);
+      }
+      if (k != "fec" && pl.fec) {
+        const t2 = k == "per" ? [x.id, x.h[0]] : k == "pun" ? [x.h] : k == "set" ? [x.e] : [];
+        if (t2.length) L.push(pl.fec.x.h.some((t) => t2.includes(t)) ? 3 : 2);
+      }
+      if (!L.length) return null;
+      return L.includes(0) ? 0 : Math.round(L.reduce((a, b) => a + b, 0) / L.length);
+    };
+    const fit = (k, p, pl) => fit0(k, p, Object.assign({ per: { x: autoPer } }, pl));
+    const stats = imita ? [["ene", "⚡", "Energia"], ["coe", "🧩", "Coerência"], ["sur", "🎲", "Surpresa"]] : [["hum", "😂", "Humor"], ["coe", "🧩", "Coerência"], ["imp", "💥", "Impacto"]];
+    const budget = (mini ? 5 : 7) + (imita ? 1 : 0);
+    g.ph = "edit";
+    g.ED = jgMesa(
+      g,
+      {
+        modo: imita ? "impro" : "comedia",
+        ic: VV.ic,
+        n: VV.n,
+        brief: imita ? `Sua personagem: ${autoPer.ic} ${autoPer.n}` : `Sua voz: ${autoPer.ic} ${autoPer.n}`,
+        slots,
+        pieces: pc,
+        stats,
+        budget,
+        time: mini ? 60 : 80,
+        fit,
+        mini,
+        art: v,
+        par: g.c.alvo,
+      },
+      (res) => {
+        const pl = res.pl;
+        g.ed = res;
+        g.c.tema = pl.tema.x;
+        g.c.per = autoPer;
+        if (pl.fec) g.c.fec = pl.fec.x;
+        if (!imita) {
+          g.c.set = pl.set.x;
+          g.c.pun = pl.pun.x;
+        } else {
+          // no improviso a estrutura nasce da situação e da personagem; a reação planejada vira o improviso preparado
+          const pe = { x: autoPer },
+            z = pl.tema.x.s.slice().sort((a, b) => fPS(pe, b) - fPS(pe, a))[0],
+            tw = z.p[1] && autoPer.h.includes(z.p[1][0]) && (pl.rea.x.id == "devolve" || pl.rea.x.id == "palco"),
+            u = tw ? z.p[1] : z.p[0];
+          g.c.set = Object.assign({}, z, { tid: pl.tema.x.id });
+          g.c.pun = { h: u[0], t: u[1], q: tw ? "tw" : "ok", sid: z.id };
+          g.c.imp = pl.rea.x;
+          g.hk0 = pl.hk.x;
+          g.c.hkok = H7GOOD[pl.hk.x.gi].includes(pl.rea.x.id);
+        }
+        g.ph = "build";
+        startExec();
+      }
+    );
+  };
   // ---- 2. o palco ----
   const R0 = () => g.c.rit,
     skR = () => h7Sk(R0().sk == "hum" ? "hum" : "atu") * (g.c.per.st == "mix" ? 0.8 : 1),
@@ -538,12 +695,12 @@ ${STEPS.map((s, i) => {
   };
   const beats = () => {
     const c = g.c,
-      hk = P(H7HK);
+      hk = g.hk0 || P(H7HK);
     g.hk = hk;
     return [
       { k: "line", who: "eu", t: c.per.intro, A: () => 0.32 + 0.3 * carisma + 0.1 * perFit() },
       { k: "line", who: "eu", t: c.set.t, A: () => 0.24 + 0.22 * (g.calc.coer / 100) },
-      ...(mini ? [] : [{ k: "heckle" }]),
+      ...(mini && !imita ? [] : [{ k: "heckle" }]),
       { k: "pause" },
       { k: "line", who: "eu", t: closeTxt(c), A: () => 0.3 + 0.45 * (g.calc.cs / 100) + (c.fec.id == "bordao" ? 0.08 : 0), last: 1 },
     ];
@@ -553,7 +710,7 @@ ${STEPS.map((s, i) => {
     const c = Object.assign(g.c, derive(g.c));
     c.rit = H7R.find((r) => r.h.includes(c.hum) && r.h.includes(c.est)) || H7R.find((r) => r.h.includes(c.hum) || r.h.includes(c.est)) || H7R[2];
     c.pro = H7A.find((a) => a.h.includes(c.per.id) && (a.h.includes(c.hum) || a.h.includes(c.est))) || (VV.prop && VV.prop.h.some((t) => t == c.hum || t == c.est || t == c.per.id) ? VV.prop : null) || H7A.find((a) => a.h.includes(c.per.id)) || VV.prop || H7A[0];
-    c.imp = H7I.find((i) => c.per.imp[0] == i.id) || H7I[0];
+    c.imp = c.imp || H7I.find((i) => c.per.imp[0] == i.id) || H7I[0];
     if (!c.fec) c.fec = H7F.find((f) => f.h.includes(c.per.id) || f.h.includes(c.hum)) || H7F[0];
     build();
     g.ph = "exec";
@@ -567,6 +724,7 @@ ${STEPS.map((s, i) => {
     mem.per.push(g.c.per.id);
     if (typeof camZoom == "function") try { camZoom(1.08, 160, 100, 1); } catch (e) {}
     liveRender();
+    h7Coach(g, "palco");
   };
   const waveL = (w, t) => (t < 0.35 ? (w.A * t) / 0.35 : w.A * Math.exp(-(t - 0.35) / (1.5 * w.d)));
   const zone = () => {
@@ -583,7 +741,7 @@ ${STEPS.map((s, i) => {
     const who = b && (b.k == "reply" || b.k == "line" || b.k == "punch") ? "🎤" : "";
     el.innerHTML = `<div class=h7-live>
 <div class=h7-say>${hk ? `<p class=hk><b>🗣️</b>${h7Esc(g.hk.t)}</p>` : b && b.k == "pause" ? `<p class=wait><b>🤫</b>· · ·</p>` : said ? `<p><b>${who}</b>${h7Esc(said)}</p>` : `<p class=wait><b>👏</b>…</p>`}</div>
-${hk ? `<div class=h7-hk>${g.hkO.map((x, i) => `<button type=button class="h7-c${i == g.sel ? " on" : ""}${x.prep ? " prep" : ""}${x.gen ? " gen" : ""}" data-i=${i}><b class=h7-ic>${x.ic}</b><span class=h7-cn>${h7Esc(x.t)}</span></button>`).join("")}</div><div class=h7-time><i></i></div>` : `<div class=h7-row><div class=h7-mt aria-hidden=true><s class=zn></s><s class=bd></s><i></i><u></u></div><button type=button class=h7-mic aria-label="falar">${nx && nx.k == "pause" ? "⏸️" : "🎤"}</button></div>`}
+${hk ? `<div class=h7-hk>${g.hkO.map((x, i) => `<button type=button class="h7-c${i == g.sel ? " on" : ""}${x.prep ? " prep" : ""}${x.gen ? " gen" : ""}" data-i=${i}><b class=h7-ic>${x.ic}</b><span class=h7-cn>${h7Esc(x.t)}</span></button>`).join("")}</div><div class=h7-time><i></i></div>` : `<div class=h7-row>${g.pz ? `<div class=h7-pz aria-hidden=true><svg viewBox="-60 -60 120 120"><circle class=alvo r=30 /><circle class=anel r=40 /><text y=9>💥</text></svg></div>` : `<div class=h7-plat aria-hidden=true>${"<i>🤔</i>".repeat(12)}</div>`}<button type=button class=h7-mic aria-label="falar">${g.pz ? "💥" : nx && nx.k == "pause" ? "⏸️" : "🎤"}</button></div><p class=h7-dica>${g.pz ? "Aperte 💥 (ou E) quando o anel branco encostar no dourado" : "Aperte 🎤 (ou E) quando a plateia parar de gargalhar e ficar 😄"}</p>`}
 <div class=h7-fb></div></div>`;
     const mic = el.querySelector(".h7-mic");
     if (mic) {
@@ -607,35 +765,39 @@ ${hk ? `<div class=h7-hk>${g.hkO.map((x, i) => `<button type=button class="h7-c$
     });
     liveUpd();
   };
+  // 17.3 · sem barra: a plateia de rostos mostra a risada; a pausa é um anel que fecha
+  const anelS = (T) => 2.2 - 1.8 * T;
   const liveUpd = () => {
     if (!el) return;
-    const mt = el.querySelector(".h7-mt");
-    if (mt) {
-      const fill = mt.querySelector("i"),
-        zn = mt.querySelector(".zn"),
-        bd = mt.querySelector(".bd"),
-        nub = mt.querySelector("u");
-      if (g.pz) {
-        const [a, b] = g.pz.band;
-        mt.classList.add("pz");
-        fill.style.width = g.pz.T * 100 + "%";
-        bd.style.left = a * 100 + "%";
-        bd.style.width = (b - a) * 100 + "%";
-        zn.style.width = "0";
-        nub.style.left = g.pz.T * 100 + "%";
-      } else {
-        mt.classList.remove("pz");
-        const Lv = curL(),
-          w = g.wave,
-          [lo, hi] = zone(),
-          fall = w && w.t > 0.35;
-        fill.style.width = h7Cl(Lv, 0, 1) * 100 + "%";
-        zn.style.left = (w ? w.A * lo : 0) * 100 + "%";
-        zn.style.width = (w ? w.A * (hi - lo) : 0) * 100 + "%";
-        zn.classList.toggle("on", !!fall);
-        bd.style.width = "0";
-        nub.style.left = h7Cl(Lv, 0, 1) * 100 + "%";
-      }
+    const pzEl = el.querySelector(".h7-pz");
+    if (pzEl && g.pz) {
+      const [a, b] = g.pz.band;
+      // anel dourado = o miolo da pausa; o anel branco fecha até ele
+      const ro = anelS(a) * 22,
+        ri = anelS(b) * 22,
+        al = pzEl.querySelector(".alvo"),
+        an = pzEl.querySelector(".anel");
+      al.setAttribute("r", (ro + ri) / 2);
+      al.setAttribute("stroke-width", Math.max(3, ro - ri));
+      an.setAttribute("r", Math.max(2, anelS(g.pz.T) * 22));
+      pzEl.classList.toggle("ok", g.pz.T >= a && g.pz.T <= b);
+    }
+    const fc = el.querySelectorAll(".h7-plat i");
+    if (fc.length) {
+      const w = g.wave,
+        [lo, hi] = zone(),
+        rel = w ? h7Cl(curL() / Math.max(0.05, w.A), 0, 1.2) : 0;
+      fc.forEach((f, k) => {
+        const o = (((k * 5) % 12) / 12) * 0.14 - 0.07,
+          lv = rel + o;
+        // 🤣 ainda gargalhando (cedo) · 😄 sorrindo (a hora de falar) · 😒 esfriando · 🥱 entediada
+        let e = "🤔";
+        if (w && (w.t < 0.35 || lv > hi)) e = "🤣";
+        else if (w && lv >= lo) e = "😄";
+        else if (w) e = g.waitT > 1.4 ? "🥱" : "😒";
+        if (f.textContent != e) f.textContent = e;
+        f.className = e == "🤣" ? "r" : "";
+      });
     }
     const tm = el.querySelector(".h7-hk + .h7-time i");
     if (tm && g.hkT0) tm.style.transform = `scaleX(${h7Cl(g.hkT / g.hkT0, 0, 1)})`;
@@ -687,7 +849,10 @@ ${hk ? `<div class=h7-hk>${g.hkO.map((x, i) => `<button type=button class="h7-c$
     }
   };
   const press = () => {
-    if (g.ph != "exec" || g.pz || g.endW) return;
+    if (g.coach) return;
+    // 17.3: na pausa, o clique solta a punchline (o anel encostou no dourado?)
+    if (g.ph == "exec" && g.pz) return release();
+    if (g.ph != "exec" || g.endW) return;
     const nx = g.B[g.bi + 1];
     if (!nx) return;
     const tq = timingQ();
@@ -721,12 +886,14 @@ ${hk ? `<div class=h7-hk>${g.hkO.map((x, i) => `<button type=button class="h7-c$
       typeof snd == "function" && snd("miss");
       typeof fxShake == "function" && fxShake(1, 0.2);
       liveRender();
+      h7Coach(g, "inter");
     } else if (b.k == "pause") {
       // começa a pausa: segure; solte na faixa dourada
       const [a, c] = R0().band,
         w = 0.05 * (1 + skR());
       g.pz = { T: 0, band: [h7Cl(a - w, 0.05, 0.9), h7Cl(c + w, 0.15, 0.97)], sp: 1 / (R0().id == "pausa" ? 3 : 2.4) };
       liveRender();
+      h7Coach(g, "anel");
     }
   };
   const reply = (auto) => {
@@ -781,7 +948,11 @@ ${hk ? `<div class=h7-hk>${g.hkO.map((x, i) => `<button type=button class="h7-c$
       plateia = h7Cl((100 * ex.A.reduce((a, b) => a + b, 0)) / Math.max(1, ex.A.length) * 1.25, 0, 100),
       improv = ex.hk ? ex.hk.s : 30;
     const N = { coer: cl.coer, timing, orig: cl.orig, improv, tema: cl.tema, combo: h7Cl(cl.cs + (cl.bomb ? 25 : 0), 0, 100), talento: cl.fit, plateia, cria: cl.cria };
-    let p = 0.16 * N.coer + 0.2 * N.timing + 0.08 * N.orig + 0.1 * N.improv + 0.08 * N.tema + 0.1 * N.combo + 0.08 * N.talento + 0.12 * N.plateia + 0.08 * N.cria;
+    // 9.1 · a produção montada na mesa (encaixes, qualidade das peças e uso do orçamento)
+    if (g.ed) N.prod = g.ed.prod;
+    let p = g.ed
+      ? 0.12 * N.coer + 0.17 * N.timing + 0.06 * N.orig + 0.1 * N.improv + 0.07 * N.tema + 0.08 * N.combo + 0.07 * N.talento + 0.1 * N.plateia + 0.06 * N.cria + 0.17 * N.prod
+      : 0.16 * N.coer + 0.2 * N.timing + 0.08 * N.orig + 0.1 * N.improv + 0.08 * N.tema + 0.1 * N.combo + 0.08 * N.talento + 0.12 * N.plateia + 0.08 * N.cria;
     let flop = null;
     if (cl.bomb) p += 6;
     if (N.coer < 42 && N.timing >= 70) (flop = "Flopou tão bem que virou piada: a plateia riu do desastre."), (p += 7);
@@ -799,9 +970,9 @@ ${hk ? `<div class=h7-hk>${g.hkO.map((x, i) => `<button type=button class="h7-c$
     el = h7Root(g, "res");
     const r = g.res,
       c = g.c,
-      LB = { coer: "Coerência", combo: "Desenvolvimento", cria: "Criatividade", orig: "Originalidade", plateia: "Impacto", tema: "Adequação", timing: "Timing", improv: "Improviso", talento: "Persona × talento" };
+      LB = Object.assign({ coer: "Coerência", combo: "Desenvolvimento", cria: "Criatividade", orig: "Originalidade", plateia: "Impacto", tema: "Adequação", timing: "Timing", improv: "Improviso", talento: "Persona × talento" }, r.N.prod != null ? { prod: "Cenário montado" } : {});
     el.innerHTML = `<div class=h7-ficha><small>${VV.ic} ${h7Esc(VV.n)} · ${h7Esc(c.tema.n)}</small>
-<h3>${c.per.ic} ${h7Esc(c.per.n)} · ${H7H[c.hum].ic} ${h7Esc(H7H[c.hum].n)} · ${H7E[c.est].ic} ${h7Esc(H7E[c.est].n)}</h3>
+<h3>${c.per.ic} ${h7Esc(c.per.n)} · ${H7H[c.hum].ic} ${h7Esc(H7H[c.hum].n)} · ${H7E[c.est].ic} ${h7Esc(H7E[c.est].n)}</h3>${typeof jgStrip == "function" ? jgStrip(g.ed) : ""}
 <blockquote><p>${h7Esc(c.set.t)}</p><p><b>${h7Esc(c.pun.t)}</b></p>${g.ex.hk ? `<p class=hk>🗣️ ${h7Esc(g.hk.t)} → ${h7Esc(g.ex.hk.t)}</p>` : ""}<p>${h7Esc(closeTxt(c))}</p></blockquote>
 ${g.calc.bomb ? `<p class=h7-bomb>💣 COMBO BOMBA · ${h7Esc(g.calc.bomb.t)}</p>` : r.flop ? `<p class=h7-bomb fl>🙃 ${h7Esc(r.flop)}</p>` : ""}
 <div class=h7-bars>${Object.keys(LB).map((k, i) => `<div class=h7-bar><span>${LB[k]}</span><i><u style="--w:${Math.round(r.N[k])}%;--d:${i * 0.08}s"></u></i><b>${Math.round(r.N[k])}</b></div>`).join("")}</div>
@@ -832,6 +1003,7 @@ ${g.calc.bomb ? `<p class=h7-bomb>💣 COMBO BOMBA · ${h7Esc(g.calc.bomb.t)}</p
     onKey: (k, ev) => {
       if (g.tt < 0) return 0;
       const ok = k == "e" || k == " " || k == "enter";
+      if (g.ph == "edit") return g.ED ? g.ED.key(k, ev) : 0;
       const n = g.ph == "build" ? g.opts.length : g.hkO ? g.hkO.length : 0;
       if (g.ph == "build" || (g.ph == "exec" && g.hkO)) {
         const cols = g.ph == "build" && (stepK() == "set" || stepK() == "pun") ? 1 : n;
@@ -865,17 +1037,21 @@ ${g.calc.bomb ? `<p class=h7-bomb>💣 COMBO BOMBA · ${h7Esc(g.calc.bomb.t)}</p
       if (H7.el) H7.el.classList.remove("blk");
       if (g.tt < 0) return;
       if (g.ph == "pre") {
+        if (typeof jgMesa == "function") return edStart();
         g.ph = "build";
         openStep();
         return;
       }
       if (H7.g !== g && g.ph != "end") return;
       if (g.fbt > 0) g.fbt -= dt;
-      if (g.ph == "build") {
+      if (g.ph == "edit") {
+        g.ED && g.ED.tick(dt);
+      } else if (g.ph == "build") {
         g.td -= dt;
         if (g.td <= 0) pick(1);
         else timeUpd();
       } else if (g.ph == "exec") {
+        if (g.coach) return; // 17.4: tutorial aberto, o palco espera
         if (g.wave) {
           g.wave.t += dt;
           if (curL() < g.wave.A * zone()[0] && g.wave.t > 0.35) g.waitT += dt;
@@ -884,16 +1060,9 @@ ${g.calc.bomb ? `<p class=h7-bomb>💣 COMBO BOMBA · ${h7Esc(g.calc.bomb.t)}</p
           g.hkT -= dt;
           if (g.hkT <= 0) reply(1);
         } else if (g.pz) {
-          const held = h7Held(g);
-          if (g.pz.on && !held) release();
-          else if (held) {
-            g.pz.on = 1;
-            g.pz.T += dt * g.pz.sp;
-            if (g.pz.T >= 1) release("long");
-          } else {
-            g.pz.idle = (g.pz.idle || 0) + dt;
-            if (g.pz.idle > 4) release("none");
-          }
+          // o anel fecha sozinho; passou do miolo, a pausa ficou longa demais
+          g.pz.T += dt * g.pz.sp;
+          if (g.pz.T >= 1) release("long");
         } else if (g.endW) {
           if (g.wave && g.wave.t > 2.4) finish();
         } else if (g.waitT > 3) {
@@ -968,6 +1137,12 @@ const C7EMO = {
   comico: { ic: "🤪", n: "Virada cômica", need: ["hum", 65] },
 };
 const C7INT = { sutil: [0.2, 0.42], forte: [0.48, 0.7], explosao: [0.72, 0.9] };
+// 17.3: a intensidade é escolhida (lendo a fala), não segurada numa barra
+const C7NIV = [
+  { k: "sutil", ic: "🤫", n: "Contida" },
+  { k: "forte", ic: "😤", n: "Firme" },
+  { k: "explosao", ic: "🤯", n: "Explosiva" },
+];
 const C7N = {
   papel: [
     { id: "moc", ic: "😢", n: "Mocinha Sofredora", d: "sofre com classe", pr: { choro: 0.15, choque: 0.1, contida: 0.1 } },
@@ -1015,6 +1190,21 @@ const C7T = {
   vira: [
     ["REVIRAVOLTA: o zumbi é o seu ex!", "Oi, amor… voltei. E dessa vez eu não vou embora.", { furia: 1, comico: 1, deboche: 0.9, choque: 0.7 }, "forte"],
     ["REVIRAVOLTA: a sua amiga foi mordida!", "Eu tô bem… só tô com uma vontade estranha de comer o seu cérebro.", { choque: 1, choro: 0.9, comico: 0.7 }, "explosao"],
+  ],
+};
+// 9.1 · conclusões da cena (peças da mesa de montagem): e = emoções que fecham bem
+const C7FIM = {
+  n: [
+    { id: "tapa", ic: "👋", n: "Tapa e saída", e: ["furia", "deboche"] },
+    { id: "beijo", ic: "💋", n: "Beijo roubado", e: ["choro", "contida"] },
+    { id: "gancho", ic: "📺", n: "Gancho pro próximo capítulo", e: ["choque", "contida"] },
+    { id: "risada", ic: "😈", n: "Gargalhada de vilã", e: ["deboche", "comico"] },
+  ],
+  t: [
+    { id: "grito", ic: "😱", n: "Grito final", e: ["choque", "choro"] },
+    { id: "porta", ic: "🚪", n: "Porta batida na cara dele", e: ["furia", "deboche"] },
+    { id: "vela", ic: "🕯️", n: "Sopra a vela no escuro", e: ["contida", "choque"] },
+    { id: "selfie", ic: "🤳", n: "Selfie com o zumbi", e: ["comico", "deboche"] },
   ],
 };
 const C7IMP = [
@@ -1089,6 +1279,87 @@ function gCena7(o, cb) {
     }
     castRender();
   };
+  // ---- 9.1 · etapa 1 na mesa de montagem: personagem, objetivo, conflito, reviravolta e conclusão ----
+  const edCena = () => {
+    const pc = [],
+      add = (k, x, o) => pc.push(Object.assign({ id: k + pc.length, k, x }, o)),
+      top = (w) => Object.keys(w).sort((a, b) => w[b] - w[a])[0],
+      cap = S.ep >= 1 ? 4 : 3;
+    D.papel.forEach((x) => add("papel", x, { ic: x.ic, n: x.n, t: x.d, cost: Object.keys(x.pr).length >= 3 ? 2 : 1, q: { dra: x.id == "moc" || x.id == "fin" ? 3 : 2, coe: 2, imp: x.id == "vil" || x.id == "med" ? 3 : 1 } }));
+    // 9.2: o objetivo não é mais um espaço: a prova dá o objetivo da cena (aparece no alto da mesa)
+    const autoObj = P(D.obj);
+    h7Sh(D.falas)
+      .slice(0, cap)
+      .forEach((f) => {
+        const w = f[1];
+        add("con", f, { ic: (C7EMO[top(w)] || {}).ic || "⚡", n: "Conflito: " + (C7EMO[top(w)] || {}).n, t: f[0], cost: f[2] == "explosao" ? 3 : f[2] == "forte" ? 2 : 1, q: { dra: f[2] == "explosao" ? 3 : 2, coe: Object.keys(w).length >= 4 ? 3 : 2, imp: f[2] == "sutil" ? 1 : 3 } });
+      });
+    if (!mini) D.vira.forEach((x) => add("vira", x, { ic: "🌀", n: x[0].replace(/^REVIRAVOLTA: /, ""), t: x[1], cost: 2, q: { dra: 2, coe: 1, imp: 3 } }));
+    h7Sh((ter ? C7FIM.t : C7FIM.n).slice()).slice(0, cap).forEach((x) => add("fim", x, { ic: x.ic, n: x.n, cost: x.id == "gancho" || x.id == "selfie" ? 2 : 1, q: { dra: x.e.includes("choro") || x.e.includes("choque") ? 3 : 1, coe: 2, imp: x.id == "tapa" || x.id == "porta" || x.id == "selfie" ? 3 : 2 } }));
+    const wv = (f, e) => Math.max(...e.map((k) => f[1][k] || 0)),
+      lvl = (m) => (m >= 0.9 ? 3 : m >= 0.75 ? 2 : m >= 0.55 ? 1 : 0);
+    const fit0 = (k, p, pl) => {
+      const L = [],
+        x = p.x;
+      if (k == "papel" && pl.obj) L.push(x.pr && pl.obj.x.e.some((e) => x.pr[e]) ? 3 : 1);
+      if (k == "obj") {
+        if (pl.papel) L.push(pl.papel.x.pr && x.e.some((e) => pl.papel.x.pr[e]) ? 3 : 1);
+        if (pl.con) L.push(lvl(wv(pl.con.x, x.e)));
+        if (pl.fim) L.push(pl.fim.x.e.some((e) => x.e.includes(e)) ? 3 : 1);
+      }
+      if (k == "con" && pl.obj) L.push(lvl(wv(x, pl.obj.x.e)));
+      if (k == "vira") {
+        // sem conflito, a reviravolta não tem o que virar
+        if (!pl.con) return 0;
+        L.push(Object.keys(x[2]).some((e) => x[2][e] >= 0.8 && (pl.con.x[1][e] || 0) >= 0.8) ? 3 : 2);
+        if (pl.obj) L.push(lvl(Math.max(...pl.obj.x.e.map((e) => x[2][e] || 0))));
+      }
+      if (k == "con" && pl.vira) L.push(Object.keys(pl.vira.x[2]).some((e) => pl.vira.x[2][e] >= 0.8 && (x[1][e] || 0) >= 0.8) ? 3 : 2);
+      if (k == "fim") {
+        if (pl.obj) L.push(x.e.some((e) => pl.obj.x.e.includes(e)) ? 3 : 1);
+        if (pl.papel && pl.papel.x.pr) L.push(x.e.some((e) => pl.papel.x.pr[e]) ? 3 : 2);
+      }
+      if (!L.length) return null;
+      return L.includes(0) ? 0 : Math.round(L.reduce((a, b) => a + b, 0) / L.length);
+    };
+    const fit = (k, p, pl) => fit0(k, p, Object.assign({ obj: { x: autoObj } }, pl));
+    const slots = [["papel", "Personagem", "🎭"], ["con", "Conflito", "⚡"], ["vira", "Reviravolta", "🌀"], ["fim", "Final", "🎬"]].filter((x) => !mini || x[0] != "vira").map(([k, nm, ic]) => ({ k, n: nm, ic })),
+      budget = mini ? 5 : 7;
+    g.ph = "edit";
+    g.ED = jgMesa(
+      g,
+      {
+        modo: "cena",
+        ic: ter ? "🧟" : "🎬",
+        n: ter ? "Filme de Terror" : "Novela das 9",
+        brief: `Objetivo da cena: ${autoObj.ic} ${autoObj.n}`,
+        slots,
+        pieces: pc,
+        stats: [["dra", "🎭", "Drama"], ["coe", "🧩", "Coerência"], ["imp", "💥", "Impacto"]],
+        budget,
+        time: mini ? 55 : 75,
+        fit,
+        mini,
+        art: ter ? "terror" : "novela",
+        par: pid,
+      },
+      (res) => {
+        const pl = res.pl;
+        g.ed = res;
+        g.c.papel = pl.papel.x;
+        g.c.obj = autoObj;
+        g.c.fim = pl.fim && pl.fim.x;
+        // a cena montada vira a gravação: o conflito abre, a reviravolta (se houver) vem no meio
+        scenes[0] = { f: pl.con.x };
+        const vi = scenes.findIndex((z) => z.vira);
+        if (pl.vira && vi >= 0) scenes[vi] = { f: [pl.vira.x[1], pl.vira.x[2], pl.vira.x[3]], vira: pl.vira.x[0] };
+        g.st = 2;
+        g.sel = 0;
+        me.emo = () => g.c.papel.ic;
+        nextScene();
+      }
+    );
+  };
   // ---- etapa 2: as cenas ----
   const emoList = () =>
     Object.keys(C7EMO).map((e) => {
@@ -1112,7 +1383,7 @@ function gCena7(o, cb) {
       return;
     } else if (s.imp) {
       g.ph = "imp";
-      g.opts = C7IMP.slice();
+      g.opts = h7Sh(C7IMP);
       g.sel = 0;
       g.td0 = g.td = TD * 0.8;
     } else {
@@ -1128,7 +1399,7 @@ function gCena7(o, cb) {
     let body = "";
     if (ph == "imp") {
       body = `<p class=hk><b>😳</b>${h7Esc(pname)} esqueceu a fala! A câmera continua rodando…</p></div><div class=h7-hk>${g.opts
-        .map((x, i) => `<button type=button class="h7-c${i == g.sel ? " on" : ""}" data-i=${i}><b class=h7-ic>${x.ic}</b><span class=h7-cn>${h7Esc(x.n)}</span>${x.st ? `<em>⭐ ${x.st == "hum" ? "Humor" : "Atuação"}</em>` : ""}</button>`)
+        .map((x, i) => `<button type=button class="h7-c${i == g.sel ? " on" : ""}" data-i=${i}><span class=h7-cn>${h7Esc(x.t)}</span></button>`)
         .join("")}</div><div class=h7-time><i></i></div>`;
     } else {
       const line = ph == "vira" ? "" : `<p><b>🎬</b><span class=who>${h7Esc(pname)}:</span> “${h7Esc(c.f[0])}”</p>`;
@@ -1137,7 +1408,8 @@ function gCena7(o, cb) {
         body += `<div class=h7-hk>${g.opts
           .map((x, i) => `<button type=button class="h7-c sm${i == g.sel ? " on" : ""}${x.lock ? " lock" : ""}" data-i=${i} ${x.lock ? "disabled" : ""}><b class=h7-ic>${x.lock ? "🔒" : x.ic}</b><span class=h7-cn>${h7Esc(x.n)}</span>${x.lock ? `<em>${x.need[0] == "hum" ? "Humor" : "Atuação"} ${x.need[1]}</em>` : ""}</button>`)
           .join("")}</div><div class=h7-time><i></i></div>`;
-      if (ph == "int") body += `<div class=h7-row><div class="h7-mt pz in" aria-hidden=true><s class=zn></s><s class=bd></s><i></i><u></u></div><button type=button class=h7-mic aria-label="atuar">${C7EMO[g.cur.emo].ic}</button></div>`;
+      if (ph == "int")
+        body += `<p class=h7-dica>Qual intensidade a fala pede?</p><div class="h7-hk h7-niv">${g.opts.map((x, i) => `<button type=button class="h7-c sm${i == g.sel ? " on" : ""}" data-i=${i}><b class=h7-ic>${x.ic}</b><span class=h7-cn>${h7Esc(x.n)}</span></button>`).join("")}</div><div class=h7-time><i></i></div>`;
     }
     el.innerHTML = `<div class=h7-live><div class=h7-say>${body}<div class=h7-fb></div><div class=h7-sc>${scenes.map((_, i) => `<i class="${i < g.k ? "d" : i == g.k ? "n" : ""}"></i>`).join("")}</div></div>`;
     el.querySelectorAll(".h7-hk .h7-c").forEach((b) => {
@@ -1145,7 +1417,7 @@ function gCena7(o, cb) {
         ev.stopPropagation();
         if (b.disabled) return;
         g.sel = +b.dataset.i;
-        g.ph == "imp" ? impPick() : emoPick();
+        g.ph == "imp" ? impPick() : g.ph == "int" ? intRelease() : emoPick();
       };
     });
     const mic = el.querySelector(".h7-mic");
@@ -1183,6 +1455,7 @@ function gCena7(o, cb) {
     g.sel = g.opts.findIndex((x) => !x.lock);
     g.td0 = g.td = (mini ? 6 : 7) * (1 + 0.3 * sk);
     sceneRender();
+    h7Coach(g, "emo");
   };
   const emoPick = (auto) => {
     if (g.ph != "emo") return;
@@ -1202,24 +1475,30 @@ function gCena7(o, cb) {
     const tgt = x.e == "contida" ? "sutil" : x.e == "comico" ? "forte" : f[2],
       [a, b] = C7INT[tgt],
       w = 0.035 * (1 + sk);
-    g.iz = { T: 0, band: [h7Cl(a - w, 0.05, 0.9), h7Cl(b + w, 0.1, 0.96)], sp: 0.42, tgt };
+    // 17.3: sem barra de segurar: escolha a intensidade lendo a fala (contida, firme ou explosiva)
+    g.iz = { tgt, a, b, w };
+    g.opts = C7NIV.map((x) => Object.assign({}, x));
+    g.sel = 0;
+    g.td0 = g.td = (mini ? 5 : 6) * (1 + 0.3 * sk);
     g.ph = "int";
     g.idle = 0;
     say(S.me, x.ic, 1);
     sceneRender();
+    h7Coach(g, "int");
   };
   const intRelease = (auto) => {
     const z = g.iz;
-    if (!z) return;
-    const [a, b] = z.band;
+    if (!z || g.ph != "int") return;
+    const ord = C7NIV.map((x) => x.k),
+      x = auto ? null : g.opts[g.sel],
+      d = x ? ord.indexOf(x.k) - ord.indexOf(z.tgt) : 0;
     let q, t, c;
-    if (auto == "can") (q = 0.05), (t = "CANASTRONA!"), (c = "#ff5a6b");
-    else if (auto == "none") (q = 0.15), (t = "Sem entrega nenhuma"), (c = "#ff9f43");
-    else if (z.T < a) (q = h7Cl(0.25 + (0.45 * z.T) / a, 0.2, 0.7)), (t = "Faltou entrega"), (c = "#ff9f43");
-    else if (z.T <= b) {
-      const d = Math.abs(z.T - (a + b) / 2) / ((b - a) / 2);
-      (q = d < 0.6 ? 1 : 0.85), (t = d < 0.6 ? "NA MEDIDA!" : "Boa entrega"), (c = "#3ddc97");
-    } else (q = h7Cl(0.7 - (z.T - b) * 4, 0.1, 0.6)), (t = "Exagerou…"), (c = "#ff9f43");
+    if (!x) (q = 0.15), (t = "Sem entrega nenhuma"), (c = "#ff9f43"), (auto = "none");
+    else if (d == 0) (q = 1), (t = "NA MEDIDA!"), (c = "#3ddc97");
+    else if (d >= 2) (q = 0.05), (t = "CANASTRONA!"), (c = "#ff5a6b"), (auto = "can");
+    else if (d == 1) (q = 0.5 + 0.1 * sk), (t = "Exagerou…"), (c = "#ff9f43");
+    else if (d == -1) (q = 0.5 + 0.1 * sk), (t = "Faltou entrega"), (c = "#ff9f43");
+    else (q = 0.2), (t = "Apagada demais"), (c = "#ff9f43");
     g.iz = null;
     const fit = g.cur.fit;
     g.sc.push({ emo: g.cur.emo, e: fit, i: q });
@@ -1230,7 +1509,7 @@ function gCena7(o, cb) {
     if (good) typeof confetti == "function" && WD && confetti(WD, 20, me.x - 30, me.x + 30, 60);
     typeof snd == "function" && snd(good ? "win" : "miss");
     g.ph = "cut";
-    g.pt = 1.4;
+    g.pt = 2.4;
     sceneRender();
   };
   const impPick = (auto) => {
@@ -1262,6 +1541,7 @@ function gCena7(o, cb) {
     h7Root(g, "live cena ter chase").innerHTML = `<div class=h7-live><div class=h7-say><p class=hk><b>🧟</b>O zumbi está solto no set!</p><div class=h7-fb></div></div></div>`;
     el = H7.el;
     typeof fxShake == "function" && fxShake(2, 0.3);
+    h7Coach(g, "fuga");
   };
   const chaseTick = (W, dt) => {
     g.ct += dt;
@@ -1309,11 +1589,12 @@ function gCena7(o, cb) {
       emos = L.map((x) => x.emo).filter(Boolean),
       vari = new Set(emos).size,
       last = emos[emos.length - 1],
-      arco = h7Cl(40 + (vari >= Math.min(3, L.length) ? 30 : vari >= 2 ? 15 : -10) + (g.c.obj.e.includes(last) ? 30 : 0), 0, 100),
+      arco = h7Cl(40 + (vari >= Math.min(3, L.length) ? 30 : vari >= 2 ? 15 : -10) + (g.c.obj.e.includes(last) ? 30 : 0) + (g.c.fim && g.c.fim.e.includes(last) ? 10 : 0), 0, 100),
       N = { escolha, inten, arco };
+    if (g.ed) N.roteiro = g.ed.prod;
     if (ter) N.fuga = g.fuga == null ? 40 : g.fuga;
     else N.improv = g.imp == null ? 40 : g.imp;
-    const p = Math.round(h7Cl(0.35 * escolha + 0.3 * inten + 0.2 * (ter ? N.fuga : N.improv) + 0.15 * arco, 0, 100)),
+    const p = Math.round(h7Cl(g.ed ? 0.28 * escolha + 0.24 * inten + 0.17 * (ter ? N.fuga : N.improv) + 0.11 * arco + 0.2 * N.roteiro : 0.35 * escolha + 0.3 * inten + 0.2 * (ter ? N.fuga : N.improv) + 0.15 * arco, 0, 100)),
       R = h7Reasons(N, {});
     try {
       S.mx7 = { ep: S.ep, k: GFX && GFX.k, v: ter ? "terror" : "novela", p, notas: N, fit: Math.round(escolha) / 100, razoes: R, papel: g.c.papel.n, obj: g.c.obj.n };
@@ -1322,9 +1603,9 @@ function gCena7(o, cb) {
     g.ph = "res";
     g.rt = 0;
     el = h7Root(g, "res");
-    const LB = { escolha: "Emoção certa", inten: "Intensidade", improv: "Imprevisto", fuga: "Fuga do zumbi", arco: "Arco da personagem" };
+    const LB = { escolha: "Emoção certa", inten: "Intensidade", improv: "Imprevisto", fuga: "Fuga do zumbi", arco: "Arco da personagem", roteiro: "Cenário montado" };
     el.innerHTML = `<div class=h7-ficha><small>${ter ? "🧟 Filme de Terror" : "🎬 Novela das 9"} · ${h7Esc(pname)} contracenou</small>
-<h3>${g.c.papel.ic} ${h7Esc(g.c.papel.n)} · ${g.c.obj.ic} ${h7Esc(g.c.obj.n)}</h3>
+<h3>${g.c.papel.ic} ${h7Esc(g.c.papel.n)} · ${g.c.obj.ic} ${h7Esc(g.c.obj.n)}</h3>${typeof jgStrip == "function" ? jgStrip(g.ed) : ""}
 <blockquote>${L.map((x, i) => `<p>Cena ${i + 1}: ${x.emo ? C7EMO[x.emo].ic + " " + C7EMO[x.emo].n : "🫥 travou"} · ${x.i >= 0.8 ? "na medida" : x.i <= 0.1 ? "canastrona" : x.i < 0.5 ? "fraca" : "ok"}</p>`).join("")}</blockquote>
 <div class=h7-bars>${Object.keys(N).map((k, i) => `<div class=h7-bar><span>${LB[k]}</span><i><u style="--w:${Math.round(N[k])}%;--d:${i * 0.08}s"></u></i><b>${Math.round(N[k])}</b></div>`).join("")}</div>
 <ul class=h7-why>${R.map((x) => `<li class=${x[0] > 0 ? "y" : "n"}><b>${x[0] > 0 ? "✓" : "✗"}</b>${h7Esc(x[1])}</li>`).join("")}</ul>
@@ -1344,14 +1625,11 @@ function gCena7(o, cb) {
     kind: "game",
     cine: 1,
     ttl: ter ? "A NOIVA DO BREJO" : "NOVELA DAS 9",
-    bg: bgSet,
+    // 17.1: o terror é gravado no Castelo do Brejo (cenário em estudio23.js)
+    bg: ter && typeof E23SET != "undefined" ? (X) => E23SET.castelo.bg(X) : bgSet,
     fx: (X, t, W) => {
-      fxSet(X, t, W);
-      if (ter) {
-        X.globalAlpha = 0.38;
-        F(X, 0, 30, 320, 170, "#0a1a10");
-        X.globalAlpha = 1;
-      }
+      if (ter && typeof E23SET != "undefined") E23SET.castelo.fx(X, t);
+      else fxSet(X, t, W);
       if (g.ph == "chase" && g.mk) {
         const [x, y] = g.mk,
           b = Math.sin(t * 8) > 0;
@@ -1361,11 +1639,13 @@ function gCena7(o, cb) {
       }
     },
     ents: [pa, me].concat(zb ? [zb] : []),
+    top: ter && typeof E23SET != "undefined" ? (X, t) => E23SET.castelo.fr(X, t) : undefined,
     hint: "",
     onKey: (k, ev) => {
       if (g.tt < 0) return 0;
       const ok = k == "e" || k == " " || k == "enter";
-      const menu = g.ph == "cast" || g.ph == "emo" || g.ph == "imp";
+      if (g.ph == "edit") return g.ED ? g.ED.key(k, ev) : 0;
+      const menu = g.ph == "cast" || g.ph == "emo" || g.ph == "imp" || g.ph == "int";
       if (menu) {
         const n = g.ph == "cast" ? 3 : g.opts.length;
         const step = (d) => {
@@ -1380,7 +1660,7 @@ function gCena7(o, cb) {
         else if (k == "arrowright" || k == "d" || k == "arrowdown" || k == "s") step(1);
         else if (ok) {
           if (ev && ev.repeat) return 1;
-          g.ph == "cast" ? castPick() : g.ph == "emo" ? emoPick() : impPick();
+          g.ph == "cast" ? castPick() : g.ph == "emo" ? emoPick() : g.ph == "int" ? intRelease() : impPick();
           return 1;
         } else return 0;
         typeof snd == "function" && snd("tick");
@@ -1388,7 +1668,6 @@ function gCena7(o, cb) {
         if (!h7Sel(el, g.sel)) g.ph == "cast" ? castRender() : sceneRender();
         return 1;
       }
-      if (g.ph == "int" && ok) return 1;
       if (g.ph == "res" && ok) {
         if (g.rt > 1) end();
         return 1;
@@ -1406,11 +1685,17 @@ function gCena7(o, cb) {
       if (H7.el) H7.el.classList.remove("blk");
       if (g.tt < 0) return;
       if (g.ph == "pre") {
+        if (typeof jgMesa == "function") return edCena();
         g.ph = "cast";
         castRender();
         return;
       }
+      if (g.ph == "edit") {
+        if (H7.g === g && g.ED) g.ED.tick(dt);
+        return;
+      }
       if (H7.g !== g && g.ph != "end") return;
+      if (g.coach) return; // 17.4: tutorial aberto, a cena espera
       if (g.ph == "cast") {
         g.td -= dt;
         if (g.td <= 0) castPick();
@@ -1432,18 +1717,8 @@ function gCena7(o, cb) {
         if (g.td <= 0) g.ph == "emo" ? emoPick(1) : impPick(1);
         upd();
       } else if (g.ph == "int") {
-        const held = h7Held(g);
-        const z = g.iz;
-        if (!z.arm) {
-          // o E que confirmou a emoção não conta: a intensidade começa num aperto novo
-          if (!held) z.arm = 1;
-          else z.T = 0;
-        } else if (z.on && !held) intRelease();
-        else if (held) {
-          z.on = 1;
-          z.T += dt * z.sp * (1 + z.T * 0.6);
-          if (z.T >= 1) intRelease("can");
-        } else if ((g.idle += dt) > 4) intRelease("none");
+        g.td -= dt;
+        if (g.td <= 0) intRelease(1);
         upd();
       } else if (g.ph == "chase") chaseTick(W, dt);
       else if (g.ph == "cut") {
@@ -1474,65 +1749,109 @@ GAMES.marca7 = (o, cb) => gComedia7(Object.assign({}, o, { v: "marca" }), cb);
 GAMES.cena7 = (o, cb) => gCena7(Object.assign({}, o, { terror: 0 }), cb);
 GAMES.terror7 = (o, cb) => gCena7(Object.assign({}, o, { terror: 1 }), cb);
 {
-  const CK = { k: [["← →", "escolher a peça"], ["E", "confirmar · falar"], ["segure E", "a pausa"]], t: [["toque", "escolher · falar"], ["segure 🎤", "a pausa"]] };
-  const base = { cat: "criacao", demo: "comedia7", vk: "h7comedia", ...CK, obj: "Monte o número peça por peça e entregue no tempo da risada.", r: ["Peças que combinam dão química; algumas brigam.", "No palco, fale quando a risada estiver baixando.", "Antes da punchline, segure a pausa e solte na faixa dourada."], rk: ["Plateia no chão", "Arrancou risadas", "Só grilos"] };
+  const CK = { k: [["mouse", "monte o roteiro"], ["E", "falar"], ["E", "soltar a punchline"]]};
+  const base = { cat: "criacao", demo: "comedia7", vk: "h7comedia", ...CK, obj: "Edite o número e solte as piadas no tempo da risada.", r: ["Sala de Roteiro: uma peça por parte. Tons vizinhos combinam ou brigam; ensaie para descobrir.", "No palco, fale quando a plateia parar de gargalhar 🤣 e ficar só sorrindo 😄.", "Antes da punchline um anel fecha: clique quando ele encostar no dourado."], rk: ["Plateia no chão", "Arrancou risadas", "Só grilos"] };
   const SPEC = {
     comedia7: { ic: "🎭", n: "Show de Imitações", go: "NO AR!" },
     roast7: { ic: "🔥", n: "Roast ao Vivo", go: "ACENDE A FOGUEIRA!" },
     veneno7: { ic: "🐍", n: "Veneno na Língua", go: "O VENENO ESTÁ SERVIDO!" },
     comercial7: { ic: "🧴", n: "Comercial de TV", go: "GRAVANDO!", rk: ["Esgotou nas lojas", "Vendeu bem", "Encalhou"] },
-    cozinha7: { ic: "🍳", n: "Cozinha da Diva", go: "FOGO NO FOGÃO!", obj: "Monte o quadro de culinária e entregue no tempo da risada.", rk: ["Chef estrelada", "Prato honesto", "Queimou o arroz"] },
-    marca7: { ic: "💋", n: "Drag Cosméticos", go: "LANÇA A MARCA!", obj: "Monte o lançamento do produto e venda no tempo certo.", rk: ["Marca de sucesso", "Vendeu bem", "Encalhou"] },
+    cozinha7: { ic: "🍳", n: "Cozinha da Diva", go: "FOGO NO FOGÃO!", obj: "Edite o programa e solte as piadas no tempo da risada.", rk: ["Chef estrelada", "Prato honesto", "Queimou o arroz"] },
+    marca7: { ic: "💋", n: "Drag Cosméticos", go: "LANÇA A MARCA!", obj: "Edite o comercial e venda no tempo certo.", rk: ["Marca de sucesso", "Vendeu bem", "Encalhou"] },
   };
   for (const k in SPEC) MG4S[k] = Object.assign({}, base, SPEC[k]);
-  const CC = { cat: "atuacao", k: [["← →", "escolher"], ["E", "confirmar"], ["segure E", "intensidade"]], t: [["toque", "escolher"], ["segure", "intensidade"]] };
-  MG4S.cena7 = Object.assign({}, CC, { ic: "🎬", n: "Novela das 9", demo: "cena7", vk: "h7cena", go: "AÇÃO!", obj: "Crie a personagem e atue: emoção certa, intensidade na medida.", r: ["Papel e objetivo guiam as reações.", "A colega fala: escolha a emoção.", "Segure para dar intensidade e solte na faixa; passou do ponto é canastrona."], rk: ["Digna de prêmio", "Segurou a cena", "Canastrona"] });
-  MG4S.terror7 = Object.assign({}, CC, { ic: "🧟", n: "Filme de Terror", demo: "terror7", vk: "h7terror", go: "CORRE!", k: CC.k.concat([["← ↑ ↓ →", "fugir"]]), t: CC.t.concat([["toque no chão", "fugir"]]), obj: "Atue o terror: fuja do zumbi e reaja na medida.", r: ["Escolha a personagem e o objetivo.", "Um zumbi de verdade persegue você até a marca ✚.", "Reaja às falas segurando a intensidade."], rk: ["Rainha do grito", "Sobreviveu", "Virou lanche do zumbi"] });
+  const CC = { cat: "atuacao", k: [["mouse", "monte o roteiro"], ["← → E", "escolher a emoção"], ["← → E", "escolher a intensidade"]]};
+  MG4S.cena7 = Object.assign({}, CC, { ic: "🎬", n: "Novela das 9", demo: "cena7", vk: "h7cena", go: "AÇÃO!", obj: "Edite a cena e atue: emoção certa, na medida certa.", r: ["Sala de Roteiro: uma peça por parte. Ensaie para descobrir os tons que combinam.", "A colega fala: escolha a emoção.", "Depois escolha a intensidade que a fala pede: contida, firme ou explosiva. Passou muito do ponto é canastrona."], rk: ["Digna de prêmio", "Segurou a cena", "Canastrona"] });
+  MG4S.terror7 = Object.assign({}, CC, { ic: "🧟", n: "Filme de Terror", demo: "terror7", vk: "h7terror", go: "CORRE!", k: CC.k.concat([["← ↑ ↓ →", "fugir"]]), obj: "Atue o terror: fuja do zumbi e reaja na medida.", r: ["Sala de Roteiro: uma peça por parte. Ensaie para descobrir os tons que combinam.", "Um zumbi de verdade persegue você até a marca ✚.", "Reaja às falas com a emoção e a intensidade certas."], rk: ["Rainha do grito", "Sobreviveu", "Virou lanche do zumbi"] });
   const SKH = ["hum", "o tempo da risada e da pausa fica mais largo; improviso genial com Humor 70+"];
   for (const k in SPEC) SKMAP[k] = SKH;
-  SKMAP.cena7 = SKMAP.terror7 = ["atu", "a faixa de intensidade fica maior e você tem mais tempo"];
+  SKMAP.cena7 = SKMAP.terror7 = ["atu", "mais tempo para escolher a emoção e a intensidade"];
   for (const k of Object.keys(SPEC)) SYFAM[k] = "fala";
   SYFAM.cena7 = SYFAM.terror7 = "ator";
   Object.keys(SPEC).concat(["cena7", "terror7"]).forEach((k) => GFX_TALKGAMES.add(k));
   const GH7 = GH;
   GH = function (k, o) {
-    if (H7KEYS[k]) return "Monte o número com as peças e entregue no tempo da risada.";
-    if (k == "cena7" || k == "terror7") return "Escolha papel e objetivo e atue cada cena na medida.";
+    if (H7KEYS[k]) return "Edite o número e solte as piadas no tempo da risada.";
+    if (k == "cena7" || k == "terror7") return "Edite a cena e atue cada momento na medida.";
     return GH7.apply(this, arguments);
   };
   // demonstrações do cartão (a do terror agora tem zumbi)
   const zq = () => (M4DEMO._zq = M4DEMO._zq || { o: Object.assign(typeof ro == "function" ? ro() : {}, { k: 13, wc: 9, ws: 3, oc: 9, ft: 8, ec: 0, et: 0 }) });
+  // 17.2 · a Ilha de Edição: peças de quebra-cabeça entram uma a uma na fita, pino no buraco (0 → 1)
+  const m4Jig = (X, u) => {
+    M4F(X, 8, 46, 152, 16, "#12031c");
+    const cols = ["#ff4fa8", "#ffd24a", "#2fd4c4", "#b07aff"];
+    cols.forEach((col, i) => {
+      const e = Math.max(0, Math.min(1, u * 5 - i)),
+        x = Math.round(12 + i * 37),
+        y = Math.round(14 + (48 - 14) * e);
+      M4F(X, x - 1, y - 1, 35, 14, "#12031c");
+      M4F(X, x, y, 33, 12, col);
+      M4F(X, x, y, 33, 2, "#ffffff66");
+      // pino da peça (encaixa no buraco da próxima)
+      if (i < 3) M4F(X, x + 33, y + 4, 4, 4, col);
+      if (i) M4F(X, x, y + 4, 4, 4, e >= 1 ? cols[i - 1] : "#12031c");
+    });
+    if (u > 0.85) for (let i = 0; i < 6; i++) m4Spark(X, 20 + i * 24, 40 + (i % 2) * 26, 2, "#ffffff");
+    return 0;
+  };
+  // 17.5 · demos novas: plateia de carinhas + anel da pausa (comédia); cartas de emoção e de intensidade (novela/terror)
+  const m4Cara = (X, x, y, md) => {
+    // md 0 neutra · 1 sorriso · 2 gargalhada · 3 tédio
+    M4F(X, x - 1, y - 1, 12, 12, "#12031c");
+    M4F(X, x, y, 10, 10, md == 3 ? "#c9b98a" : "#ffd24a");
+    M4F(X, x + 2, y + 3, 2, md == 2 ? 1 : 2, "#12031c");
+    M4F(X, x + 6, y + 3, 2, md == 2 ? 1 : 2, "#12031c");
+    if (md == 2) M4F(X, x + 2, y + 6, 6, 3, "#c01f3a");
+    else if (md == 1) (M4F(X, x + 2, y + 6, 6, 1, "#12031c"), M4F(X, x + 1, y + 5, 1, 1, "#12031c"), M4F(X, x + 8, y + 5, 1, 1, "#12031c"));
+    else M4F(X, x + 3, y + 7, 4, 1, "#12031c");
+  };
+  const m4Anel = (X, x, y, r, ok) => {
+    X.lineWidth = 4;
+    X.strokeStyle = "#ffd24a99";
+    X.beginPath();
+    X.arc(x, y, 9, 0, 6.3);
+    X.stroke();
+    X.lineWidth = 2;
+    X.strokeStyle = ok ? "#3ddc97" : "#ffffff";
+    X.beginPath();
+    X.arc(x, y, Math.max(1, r), 0, 6.3);
+    X.stroke();
+  };
+  const m4Cartas = (X, n, sel, cols, ics) => {
+    for (let i = 0; i < n; i++) {
+      const x = 56 + i * (n > 3 ? 26 : 34),
+        on = i == sel;
+      M4F(X, x - 1, (on ? 3 : 7) - 1, (n > 3 ? 22 : 30) + 2, 22, "#12031c");
+      M4F(X, x, on ? 3 : 7, n > 3 ? 22 : 30, 20, on ? "#ffffff" : cols[i]);
+      if (ics) for (let k = 0; k <= i; k++) M4F(X, x + 5 + k * 7, (on ? 3 : 7) + 8, 4, 4, on ? cols[i] : "#12031c");
+    }
+  };
   M4DEMO.comedia7 = (X, t, c) => {
     m4Stage(X, c);
-    const T = 5,
+    const T = 6,
       tt = t % T;
-    if (tt < 2.2) {
-      // cartas viram roteiro
-      for (let i = 0; i < 3; i++) {
-        const on = Math.floor(tt / 0.7) == i;
-        M4F(X, 80 + i * 28, 22 - (on ? 4 : 0), 24, 30, on ? "#ffd24a" : "#3a1060");
-        M4F(X, 82 + i * 28, 24 - (on ? 4 : 0), 20, 26, "#14062a");
-      }
-      M4F(X, 8, 14, 58, 62, "#f4ecd8");
-      for (let i = 0; i < Math.min(4, Math.floor(tt / 0.55) + 1); i++) M4F(X, 13, 22 + i * 12, 40 + ((i * 7) % 9), 3, "#7a0f4a");
-      return tt % 0.7 < 0.25 ? 1 : 0;
+    if (tt < 2.2) return m4Jig(X, tt / 2.2);
+    const u = tt - 2.2;
+    // 1) piada: a plateia ri · 2) anel da pausa fecha no alvo e E · 3) gargalhada
+    const md = u < 0.6 ? 2 : u < 2.3 ? 1 : 2; // gargalhada → sorriso (hora de falar) → anel → gargalhada
+    for (let i = 0; i < 6; i++) m4Cara(X, 8 + i * 15, 6 + (i % 2) * 3, md);
+    if (u >= 1 && u < 2.4) {
+      const k = Math.min(1, (u - 1) / 1.2),
+        r = 22 - 13 * k;
+      m4Anel(X, 140, 22, r, k > 0.92);
     }
-    // palco: risada sobe e cai; o toque acontece na queda
-    const u = tt - 2.2,
-      A = u < 1.4 ? (u < 0.3 ? u / 0.3 : Math.exp(-(u - 0.3) / 0.6)) : 0.2;
-    M4F(X, 70, 12, 90, 8, "#12031c");
-    M4F(X, 70 + 90 * 0.18 * 0.9, 12, 90 * 0.3, 8, "#3ddc9766");
-    M4F(X, 70, 14, 90 * A * 0.9, 4, "#ffd24a");
-    m4Q(X, A > 0.5 ? 33 : 4, 38, 90, 0);
-    if (u > 1.1 && u < 1.5) for (let i = 0; i < 5; i++) m4Spark(X, 90 + i * 14, 36 + (i % 2) * 8, 2, "#ffd24a");
-    return u > 1.1 && u < 1.5 ? 1 : u > 1.6 ? 2 : -1;
+    m4Q(X, md == 2 ? 33 : 4, 60, 90, 0);
+    if (u > 2.3 && u < 2.9) for (let i = 0; i < 6; i++) m4Spark(X, 10 + i * 15, 26 + (i % 2) * 6, 2, "#ffd24a");
+    return u < 0.6 ? -1 : u < 1 ? 1 : 2;
   };
   M4DEMO.cena7 = (X, t, c) => {
-    // a colega fala → cartas de emoção → segurar a intensidade e soltar na faixa
+    // a colega fala → cartas de emoção → cartas de intensidade (contida · firme · explosiva)
     m4Stage(X, c);
-    const T = 4.4,
-      tt = t % T,
-      o = m4Other();
+    const T = 7,
+      tt = (t % T) - 2;
+    if (tt < 0) return m4Jig(X, (tt + 2) / 2);
+    const o = m4Other();
     if (o != null) m4Q(X, 0, 40, 90, 2, o);
     if (tt < 1.2) {
       M4F(X, 18, 6, 60, 14, "#ffffff");
@@ -1540,39 +1859,49 @@ GAMES.terror7 = (o, cb) => gCena7(Object.assign({}, o, { terror: 1 }), cb);
       m4Q(X, 0, 120, 90, 1);
       return -1;
     }
-    const cols = ["#4a8cff", "#ff2d55", "#ffd24a", "#9b6fff"];
-    if (tt < 2.2) {
-      for (let i = 0; i < 4; i++) M4F(X, 70 + i * 24, 8, 20, 14, i == 2 ? "#ffffff" : cols[i]);
+    if (tt < 2.8) {
+      m4Cartas(X, 4, tt > 1.9 ? 2 : -1, ["#4a8cff", "#ff2d55", "#ffd24a", "#9b6fff"]);
       m4Q(X, 0, 120, 90, 1);
-      return tt > 1.7 ? 1 : 0;
+      return 1;
     }
-    const u = Math.min(1, (tt - 2.2) / 1.4) * 0.62;
-    M4F(X, 60, 10, 100, 10, "#12031c");
-    M4F(X, 60 + 48, 10, 22, 10, "#ffd24a55");
-    M4F(X, 60, 12, 100 * u, 6, "#ff2bd6");
-    m4Q(X, u > 0.5 ? 3 : 4, 120, 90, 1);
-    if (tt > 3.7) for (let i = 0; i < 4; i++) m4Spark(X, 100 + i * 14, 34 + (i % 2) * 6, 2, "#ffd24a");
+    m4Cartas(X, 3, tt > 3.8 ? 1 : -1, ["#4a8cff", "#ff9f43", "#ff2d55"], 1);
+    m4Q(X, tt > 3.8 ? 3 : 4, 130, 90, 1);
+    if (tt > 4) for (let i = 0; i < 4; i++) m4Spark(X, 70 + i * 14, 34 + (i % 2) * 6, 2, "#ffd24a");
     return 2;
   };
   M4DEMO.terror7 = (X, t, c) => {
     m4Stage(X, "#2a6a3a");
-    const T = 4,
-      tt = t % T,
-      qx = 30 + Math.min(1, tt / 2.4) * 100,
-      zx = qx - 34 + Math.sin(t * 3) * 2;
+    const T = 8.4,
+      tt = (t % T) - 2;
+    if (tt < 0) return m4Jig(X, (tt + 2) / 2);
     M4F(X, 0, 0, 168, 96, "#0a1a1066");
-    const b = Math.sin(t * 8) > 0;
-    M4F(X, 134, 87, 13, 3, b ? "#ffd24a" : "#ff2bd6");
-    M4F(X, 139, 82, 3, 13, b ? "#ffd24a" : "#ff2bd6");
-    X.save();
-    X.filter = "saturate(0.4) hue-rotate(70deg) brightness(0.85)";
-    try {
-      m4Q(X, 10 + (Math.floor(t * 6) % 8), zx, 90, 2, zq());
-    } catch (e) {}
-    X.restore();
-    m4Q(X, tt < 2.4 ? 10 + (Math.floor(t * 10) % 8) : 21, qx, 90, 2);
-    return tt < 2.4 ? 3 : 1;
+    if (tt < 2.6) {
+      const qx = 30 + Math.min(1, tt / 2.4) * 100,
+        zx = qx - 34 + Math.sin(t * 3) * 2;
+      const b = Math.sin(t * 8) > 0;
+      M4F(X, 134, 87, 13, 3, b ? "#ffd24a" : "#ff2bd6");
+      M4F(X, 139, 82, 3, 13, b ? "#ffd24a" : "#ff2bd6");
+      X.save();
+      X.filter = "saturate(0.4) hue-rotate(70deg) brightness(0.85)";
+      try {
+        m4Q(X, 10 + (Math.floor(t * 6) % 8), zx, 90, 2, zq());
+      } catch (e) {}
+      X.restore();
+      m4Q(X, tt < 2.4 ? 10 + (Math.floor(t * 10) % 8) : 21, qx, 90, 2);
+      return 3;
+    }
+    // chegou na marca: emoção (cartas) → intensidade (3 cartas)
+    const v = tt - 2.6;
+    m4Q(X, v > 2.6 ? 3 : 21, 136, 90, 1);
+    if (v < 1.6) {
+      m4Cartas(X, 4, v > 0.8 ? 3 : -1, ["#4a8cff", "#ff2d55", "#ffd24a", "#9b6fff"]);
+      return 1;
+    }
+    m4Cartas(X, 3, v > 2.6 ? 2 : -1, ["#4a8cff", "#ff9f43", "#ff2d55"], 1);
+    if (v > 2.7) for (let i = 0; i < 4; i++) m4Spark(X, 70 + i * 14, 34 + (i % 2) * 6, 2, "#ffd24a");
+    return 2;
   };
+
 }
 // episódios: cada Maxi de humor/atuação aponta para a sua variante
 {

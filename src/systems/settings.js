@@ -41,8 +41,17 @@ function toast(t, ic, cls) {
   el.innerHTML = `<span class=tic>${ic || "✨"}</span><span>${t}</span>`;
   box.appendChild(el);
   while (box.children.length > 3) box.firstChild.remove();
-  setTimeout(() => el.classList.add("out"), 3200);
-  setTimeout(() => el.remove(), 3700);
+  // 12.0: o aviso fica o tempo de ler (e espera, se o mouse estiver em cima)
+  const ler = Math.max(3400, Math.min(8500, 1800 + el.textContent.length * 62));
+  let em = 0;
+  el.onmouseenter = () => (em = 1);
+  el.onmouseleave = () => (em = 0);
+  const sai = () => {
+    if (em) return setTimeout(sai, 900);
+    el.classList.add("out");
+    setTimeout(() => el.remove(), 500);
+  };
+  setTimeout(sai, ler);
 }
 
 // ---------- velocidade dos textos: escala os intervalos das sequências narradas ----------
@@ -112,7 +121,7 @@ function pzHtml() {
   else if (PZT == "video")
     b = `${pzTog("cine", "Cenas cinematográficas", "entradas do elenco, vitórias, críticas, eliminações e reviravoltas")}${pzTog("motion", "Transições e movimento", "cortinas entre cenas e tremor da câmera")}${pzTog("fx", "Flashes de palco", "clarões e flashes da plateia nos momentos de impacto")}${pzTog("crt", "Filtro de TV antiga", "linhas de varredura no estilo televisão de tubo")}<button type=button class="pz-tog${document.fullscreenElement ? " on" : ""}" onclick="fsTog()"><span class=pz-l><b>Tela cheia</b><small>também com a tecla F11 do navegador</small></span><i>${document.fullscreenElement ? "LIGADO" : "DESLIGADO"}</i></button>`;
   else
-    b = `<div class=pz-keys><p><kbd>WASD</kbd> <kbd>↑←↓→</kbd> andar · ${TOUCH ? "toque no chão também funciona" : "clique no chão também funciona"}</p><p><kbd>E</kbd> <kbd>Espaço</kbd> <kbd>Enter</kbd> interagir / confirmar nas provas</p><p><kbd>Esc</kbd> fecha menus · abre esta pausa</p><p>👥 📊 📋 📰 na barra de baixo: amizades, desempenho, acordos e diário.</p><p>🎥 Depois de cada eliminação você grava um <b>confessionário</b>: o tom que você escolhe muda sua fama, suas relações e a sua <b>narrativa</b> na temporada.</p><p>🔮 Conquistas liberam <b>talismãs</b>, que você leva para a próxima temporada.</p></div>`;
+    b = `<div class=pz-keys><p><kbd>WASD</kbd> <kbd>↑←↓→</kbd> andar · ${"clique no chão também funciona"}</p><p><kbd>E</kbd> <kbd>Espaço</kbd> <kbd>Enter</kbd> interagir / confirmar nas provas</p><p><kbd>Esc</kbd> fecha menus · abre esta pausa</p><p>👥 📊 📋 📰 na barra de baixo: amizades, desempenho, acordos e diário.</p><p>🎥 Depois de cada eliminação você grava um <b>confessionário</b>: o tom que você escolhe muda sua fama, suas relações e a sua <b>narrativa</b> na temporada.</p><p>🔮 Conquistas liberam <b>talismãs</b>, que você leva para a próxima temporada.</p></div>`;
   return `<div class=pz-card role=dialog aria-modal=true aria-label="Pausa"><div class=pz-h><b>⏸ PAUSA</b><button class="btn sm ghost" onclick=optsClose() aria-label="fechar">✕</button></div><div class=pz-tabs role=tablist>${Object.entries(T)
     .map(([k, l]) => `<button type=button role=tab aria-selected=${PZT == k} class="${PZT == k ? "on" : ""}" onclick="opts('${k}')">${l}</button>`)
     .join("")}</div><div class=pz-b>${b}</div></div>`;
@@ -167,6 +176,20 @@ window.addEventListener(
     if (tg && (tg.tagName == "INPUT" || tg.tagName == "TEXTAREA")) return;
     const m = $("#m");
     if ((m && m.innerHTML.trim()) || TAB) return; // o atalho antigo fecha esses primeiro
+    // 10.0: guarda-roupa, mapa e treino livre também fecham antes de a pausa abrir
+    if (typeof WDE != "undefined" && WDE && !WDE.pair && $("#wd6") && !$("#wd6").hidden) return;
+    if (typeof G9 != "undefined" && G9.map) {
+      g9MapClose();
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    if (typeof T15 != "undefined" && T15.ov && !T15.on) {
+      T15.ovKey && T15.ovKey(k, e);
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
     e.preventDefault();
     e.stopPropagation();
     if (window.CX && CX.esc && CX.esc()) return; // 6.0: em tela interna, Esc é a seta de voltar

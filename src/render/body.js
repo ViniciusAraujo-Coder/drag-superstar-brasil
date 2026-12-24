@@ -217,7 +217,7 @@ function spr4(o, view, fr, ok, g) {
   const pants = civ ? mixc(oc, "#22305a", 0.7) : null,
     PN = civ ? [mixc(pants, "#0a0210", 0.6), mixc(pants, KL, 0.25), pants, mixc(pants, "#ffffff", 0.25), mixc(pants, "#ffffff", 0.5)] : Cl;
   const shoe = civ ? "#f2eef8" : mixc(oc, KL, 0.45);
-  const boot = ft == 9 ? mixc(ec, KL, 0.35) : mixc(oc, KL, 0.55);
+  const boot = ft == 9 ? mixc(ec, KL, 0.35) : ft == 22 || ft == 23 ? "#241c30" : mixc(oc, KL, 0.55);
   const SH = [mixc(shoe, KL, 0.55), mixc(shoe, KL, 0.3), shoe, mixc(shoe, "#ffffff", 0.35)];
   const BT = [mixc(boot, KL, 0.5), mixc(boot, KL, 0.25), boot, mixc(boot, "#ffffff", 0.35)];
 
@@ -244,6 +244,13 @@ function spr4(o, view, fr, ok, g) {
     { top: 43, skirt: [37, 48, 0.3], armor: 1, belt: 37, boot: 50 }, // 17 armadura
     { top: 43, skirt: [37, 62, 0], pan: 1, belt: 37, stom: 1 }, // 18 vestido de época (anquinhas)
     { bust: 1, skirt: [37, 62, 0.2], slit: 1 }, // 19 top e saia longa
+    // 19.3 · moldes próprios das roupas novas (antes eram desenhadas como outras peças)
+    { top: 43, skirt: [38, 47, 0.55], tier: [44, 46], corset: 1, net: 1 }, // 20 corset burlesco
+    { top: 43, skirt: [37, 58, 0], sculpt: 1 }, // 21 escultura avant-garde
+    { top: 44, shorts: 46, studs: 1, net: 1, boot: 50, plat: 1, belt: 41 }, // 22 punk de tachas
+    { top: 44, leo: 1, neon: 1, sleeve: 1, boot: 48 }, // 23 cyber neon
+    { top: 43, skirt: [37, 62, 0.26], lace: 1, sleeve: 1, belt: 37 }, // 24 gótico de renda
+    { top: 43, skirt: [38, 51, 0.1], fringe: 1, belt: 37 }, // 25 franjas de cabaré
   ];
   const fit = civ ? { top: 42, pants: [42, 0], civ: 1 } : FIT[ft] || FIT[0];
 
@@ -369,6 +376,7 @@ function spr4(o, view, fr, ok, g) {
     // yl = altura "de desenho" (sem o deslocamento do corpo), para decidir o figurino
     const kk = lit > 0.35 ? 1 : lit < -0.35 ? 3 : 2,
       kf = far ? Math.max(0, kk - 1) : kk;
+    if (fit.neon && fit.boot && yl >= fit.boot && yl < fit.boot + 1.2) return [SP2[4], far ? 9 : 2];
     if (fit.boot && yl >= fit.boot) return [far ? BT[Math.max(0, kk - 1)] : BT[kk], far ? 9 : 2];
     if (fit.pants && yl >= fit.pants[0]) return [fit.civ ? PN[kf] : fab(x, y, kf), far ? 9 : 2];
     if (fit.shorts && yl < fit.shorts) return [fab(x, y, kf), far ? 9 : 2];
@@ -461,7 +469,7 @@ function spr4(o, view, fr, ok, g) {
   const hwAt = (y) => {
     let h = (man ? MAN_HW : FEM_HW)[y] || 0;
     if (h && pad == 1 && y <= 30) h += 1.3; // ombreiras
-    if (h && pad == 3 && y <= 30) h += y <= 29 ? 2.4 : 1.2; // 4.2 · ombros esculturais
+    if (h && (pad == 3 || fit.sculpt) && y <= 30) h += y <= 29 ? 2.4 : 1.2; // 4.2 · ombros esculturais
     return h;
   };
   // perfil olhando para a esquerda: [frente, costas]
@@ -480,6 +488,37 @@ function spr4(o, view, fr, ok, g) {
   const torsoCover = (x, yd, k, rel) => {
     // pele no decote / ombros / barriga
     const a = Math.abs(rel);
+    // 19.3 · roupas novas
+    if (fit.corset && !back && !side) {
+      if (yd < 31 || (yd == 31 && a < 0.14)) return [S[k >= 3 ? 4 : k <= 1 ? 2 : 3], 3]; // decote coração
+      if (yd >= 32 && yd <= 42 && a < 0.16) return [yd % 2 ? goldL : Cl[0], 2]; // laço cruzado
+      if (yd >= 33 && Math.abs(a - 0.55) < 0.09) return [Cl[Math.max(0, k - 1)], 2]; // barbatanas
+      if (yd == 31 || yd == 43) return [Cl[4], 2]; // acabamento
+    }
+    if (fit.corset && back && yd >= 32 && a < 0.12) return [yd % 2 ? goldL : Cl[0], 2];
+    if (fit.corset && yd < 31) return [S[k >= 3 ? 4 : 3], 3];
+    if (fit.sculpt) {
+      const d = (side ? rel * 3 : x + 0.5 - CX) - (yd - 36) * 0.5;
+      if (Math.abs(d) < 0.5) return [Cl[0], 2];
+      if (d > 0) return [SP2[Math.min(4, k)], 2];
+    }
+    if (fit.studs) {
+      if (yd < 31 && !back) return [S[k >= 3 ? 4 : 3], 3]; // tomara que caia
+      if (yd >= 32 && yd <= 42 && yd % 3 == 2 && (x + yd) % 3 == 0) return [(x + yd) % 2 ? "#eef0f6" : gold, 2];
+      if (yd == 31) return [Cl[0], 2];
+    }
+    if (fit.neon) {
+      if (!side && Math.abs(a - 0.62) < 0.1 && yd >= 31) return [SP2[4], 2];
+      if (!side && yd == 34 && a < 0.62) return [SP2[3], 2];
+      if (side && Math.abs(rel) < 0.15) return [SP2[4], 2];
+      if (!back && !side && yd >= 35 && a < 0.1) return [SP2[3], 2];
+      return [Cl[Math.max(0, k - 1)], 2];
+    }
+    if (fit.lace && yd < 34) {
+      if (!back && !side && yd < 33 && a < (33 - yd) * 0.12) return [S[k >= 3 ? 4 : 3], 3];
+      return [(x + yd) % 2 ? Cl[Math.max(0, k - 1)] : mixc(S[k >= 3 ? 3 : 2], Cl[1], 0.45), 2]; // renda transparente
+    }
+    if (fit.fringe && yd >= 33 && yd <= 36) return [fab(x, yd, (x + (walk ? pz.ph >> 1 : 0)) % 2 ? Math.min(4, k + 1) : Math.max(0, k - 1)), 2];
     if (!fit.civ && !fit.suit) {
       if (fit.bust && yd >= 35 && yd <= 36) return [S[k >= 3 ? 4 : k <= 1 ? 2 : 3], 3];
       if (fit.bust && yd < 35) return [fab(x, yd, k, SP2), 2];
@@ -513,7 +552,8 @@ function spr4(o, view, fr, ok, g) {
   };
 
   // ================= camadas =================
-  const head = head4(o, view, ok);
+  const head = head4(o, view, ok),
+    c28h = !civ && typeof cabelo28 == "function";
   // cabelo de trás (atrás de tudo, exceto nas costas)
   // balanço do cabelo: de lado ele fica levemente para trás ao andar; de frente oscila com o quadril
   const hairSwing = jmp ? (side ? pz.hs : 0) : !walk ? 0 : side ? 0.9 + 0.6 * Math.sin(((pz.ph - 2) / 8) * Math.PI * 2) : -pz.lag[0] * 1.1;
@@ -531,7 +571,7 @@ function spr4(o, view, fr, ok, g) {
         if (back && front && isBack) {
           // nas costas o cabelo cai por cima do corpo, mas não cobre os braços
           const ty = y + hy;
-          if (ty >= 30 && reg(x + hx, ty) == 3) continue;
+          if (!c28h && ty >= 30 && reg(x + hx, ty) == 3) continue; // 21.0: nas queens o cabelo longo cai inteiro, sem listras de pele
         }
         if (back && !front) continue;
         // 3.3: o cabelo que cai abaixo do queixo balança como um pêndulo preso à cabeça.
@@ -546,7 +586,9 @@ function spr4(o, view, fr, ok, g) {
           yy = y + hy - vs;
         put(xx, yy, head.COL[p], r);
         // pontas descendo: preenche o vão de 1 px que o deslocamento abriria
-        for (let k = 1; k <= -vs; k++) if (!reg(xx, yy - k)) put(xx, yy - k, head.COL[p], r);
+        // 21.0: nas queens o vão é fechado mesmo com véu, cinto ou vestido atrás (antes eles vazavam num tracejado na cintura)
+        const vao = c28h && hang ? Math.round(hairV * (y >= 28 ? Math.min(1, (y - 28) / 16) : 0)) - vs : 0;
+        for (let k = 1; k <= Math.max(-vs, vao); k++) if (!reg(xx, yy - k) || (k <= vao && head.REG[p - W] == r)) put(xx, yy - k, head.COL[p], r);
       }
   };
 
@@ -815,6 +857,7 @@ function spr4(o, view, fr, ok, g) {
             if (fit.bub) w = 5.4 + 3.2 * Math.sin(Math.PI * Math.min(1, t));
             if (fit.pan) w = 5.4 + 5.6 * Math.sqrt(Math.min(1, (yd - 43) / 6)) + Math.max(0, yd - 49) * 0.12; // 4.3 · anquinhas arredondadas (antes: uma caixa reta)
             if (fit.tier) w += (yd >= fit.tier[0] ? 1 : 0) + (yd >= fit.tier[1] ? 1 : 0);
+            if (fit.sculpt) w = 5.4 + (yd - 43) * 0.62; // trapézio de linhas retas
           }
           const sh = pz.sx + (walk ? -pz.lag[0] * t : 0);
           a = CX - w + sh;
@@ -835,6 +878,10 @@ function spr4(o, view, fr, ok, g) {
           // 4.2 · fenda: a perna aparece por baixo da saia (só onde há perna desenhada)
           // 4.3 · a fenda é uma cunha que abre da coxa até a barra, só na perna da frente (antes era um recorte reto que parecia um buraco, inclusive de costas)
           if (fit.slit && !back && yd >= 51 && y < hem && LMIN[y] < 99 && x - LMIN[y] <= (yd - 51) * 0.5 + 0.4 && (side || rel < 0) && (x >= LMIN[y] ? reg(x, y) == 3 || reg(x, y) == 8 : 1)) continue;
+          // 19.3 · barra assimétrica da escultura, franjas e renda recortadas
+          if (fit.sculpt && y > hem - Math.round((x - a) * (side ? 0.35 : 0.5))) continue;
+          if (fit.fringe && y >= hem - 1 && (x + (walk ? pz.ph : 0)) % (y == hem ? 2 : 3) == 0) continue;
+          if (fit.lace && y == hem && x % 3 == 1) continue;
           let k = rel < -0.5 ? 3 : rel > 0.45 ? 1 : 2;
           if (back) k = rel < -0.5 ? 2 : 1 + (rel < 0.3 ? 1 : 0);
           // dobras do tecido: linhas verticais que abrem até a barra
@@ -851,6 +898,13 @@ function spr4(o, view, fr, ok, g) {
           if (fit.tier && (yd == fit.tier[0] - 1 || yd == fit.tier[1] - 1)) c = x % 2 ? Cl[1] : Cl[0];
           if (fit.tier && (yd == fit.tier[0] || yd == fit.tier[1])) c = Cl[3];
           if (fit.armor && x % 3 == 0) c = Cl[0];
+          if (fit.sculpt) {
+            const d = (x + 0.5 - CX) - (yd - 36) * 0.5;
+            c = Math.abs(d) < 0.5 ? Cl[0] : d > 0 ? SP2[Math.min(4, k)] : fab(x, yd, k);
+          }
+          if (fit.fringe) c = fab(x, yd, (x + (walk ? pz.ph >> 1 : 0)) % 2 ? Math.min(4, k + 1) : Math.max(0, k - 1)), hk(x, yd) < 60 && (c = Cl[4]);
+          if (fit.lace && yd >= 50 && y < hem && (x + yd) % 2 == 0) c = mixc(c, (LMIN[y] < 99 && x >= LMIN[y] && x <= LMAX[y]) ? S[2] : Cl[0], 0.5);
+          if (fit.lace && yd == 50) c = Cl[3];
           if (fit.pan && !side && !back && y < hem - 1 && Math.abs(rel) < 0.22 - (yd - 44) * 0.004 && yd > 44) c = Cl[(x + yd) % 3 ? 3 : 4]; // 4.3 · painel central da saia (frente aberta de época)
           put(x, y, c, 2);
         }
@@ -882,7 +936,7 @@ function spr4(o, view, fr, ok, g) {
     if (fit.belt != null) {
       const y = fit.belt + dy + (fit.belt < 39 ? up : 0);
       for (let x = 0; x < W; x++)
-        if (reg(x, y) == 2) put(x, y, fit.gbelt ? ((x + 1) % 3 ? gold : goldL) : (x + 1) % 3 ? Cl[1] : Cl[3], 2);
+        if (reg(x, y) == 2) put(x, y, fit.studs ? (x % 2 ? "#eef0f6" : KL) : fit.gbelt ? ((x + 1) % 3 ? gold : goldL) : (x + 1) % 3 ? Cl[1] : Cl[3], 2);
       if (!side && !back && fit.gbelt) put(CX - 1 + pz.sx, y, goldL, 2);
     }
     // botões dourados do terno
@@ -921,7 +975,7 @@ function spr4(o, view, fr, ok, g) {
         [22, 28],
       ].forEach(([x, y]) => put(x, y + dy + up, SP2[2], 2));
     // 4.2 · ombros esculturais: pontas que sobem acima da linha do ombro
-    if (pad == 3) {
+    if (pad == 3 || fit.sculpt) {
       const yy = 27 + dy + up;
       if (side) {
         put(13, yy, Cl[3], 2);
@@ -936,6 +990,16 @@ function spr4(o, view, fr, ok, g) {
           put(x0, yy + 1, Cl[2], 2);
         });
     }
+    // 19.3 · gola alta de renda (gótico), tachas nos ombros (punk), plumas na saia do corset
+    if (fit.lace && !side) {
+      const y0 = 27 + hy;
+      for (let x = 13; x <= 18; x++) {
+        put(x, y0, (x + y0) % 2 ? Cl[1] : Cl[0], 7);
+        if (back || x == 13 || x == 18) put(x, y0 - 1, Cl[1], 7);
+      }
+    }
+    if (fit.studs && !side) [[8, 29], [9, 28], [23, 29], [22, 28]].forEach(([x, y]) => put(x, y + dy + up, "#eef0f6", 2));
+    if (fit.corset && !side && !back) [[9, 45], [10, 46], [22, 45], [21, 46]].forEach(([x, y]) => reg(x, y + dy) == 2 && put(x, y + dy, Cl[4], 2));
     // 4.2 · gola rufo (pregueada, de época) em volta do pescoço
     if (pad == 4) {
       const y0 = 27 + hy,
@@ -1007,6 +1071,11 @@ function spr4(o, view, fr, ok, g) {
   // ---- braços ----
   const sleeve = !!fit.sleeve;
   const armPaint = (far) => (x, y, t, lit, hand) => {
+    if (sleeve && !hand && fit.lace) {
+      const kk = lit > 0.3 ? 1 : lit < -0.3 ? 3 : 2;
+      return put(x, y, (x + y) % 2 ? Cl[Math.max(0, kk - 1)] : mixc(S[kk + 1], Cl[1], 0.45), far ? 9 : 2);
+    }
+    if (sleeve && !hand && fit.neon && Math.abs(lit) < 0.3 && t > 0.1) return put(x, y, SP2[far ? 3 : 4], far ? 9 : 2);
     if (sleeve && !hand) {
       const kk = lit > 0.3 ? 1 : lit < -0.3 ? 3 : 2;
       return put(x, y, Cl[far ? Math.max(0, kk - 1) : kk], far ? 9 : 2);
@@ -1197,7 +1266,8 @@ function spr4(o, view, fr, ok, g) {
   // ================= contornos (mesma lógica do 3.0, com as regiões novas) =================
   const DEP = { 0: 0, 1: 1, 9: 1.5, 8: 1.6, 3: 2, 2: 3, 4: 4, 5: 5, 6: 6, 7: 7 },
     OUT = { 1: Hh[0], 6: Hh[0], 5: Hh[0], 2: Cl[0], 9: Cl[0], 3: S[1], 8: S[0], 4: S[1] };
-  const fin = COL.slice();
+  const fin = COL.slice(),
+    c28 = !civ && typeof cabelo28 == "function" ? pal28(V("wc")) : null;
   for (let p = 0; p < N; p++) {
     const r = REG[p];
     if (!r) continue;
@@ -1206,7 +1276,7 @@ function spr4(o, view, fr, ok, g) {
     let e = 0;
     for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
       const q = reg(x + a, y + b);
-      if (q != 0 && DEP[q] < DEP[r]) e = 1;
+      if (q != 0 && DEP[q] < DEP[r] && !(c28 && r == 7)) e = 1; // 21.0: joia e acessório não escurecem na borda de dentro
     }
     if (r == 6 && e && [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([a, b]) => {
       const q = reg(x + a, y + b);
@@ -1214,7 +1284,7 @@ function spr4(o, view, fr, ok, g) {
     }))
       e = 0;
     if (r == 4 && e && [[1, 0], [-1, 0], [0, 1], [0, -1]].every(([a, b]) => reg(x + a, y + b) != 0)) e = 0;
-    if (e) fin[p] = OUT[r] || mixc(COL[p], KL, 0.6);
+    if (e) fin[p] = c28 && (r == 1 || r == 6) ? c28[1] : OUT[r] || mixc(COL[p], KL, 0.6);
   }
   const out = new Uint8ClampedArray(N * 4);
   for (let p = 0; p < N; p++) {

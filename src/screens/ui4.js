@@ -149,6 +149,9 @@ function atlFit() {
       f = ft ? ft.getBoundingClientRect() : null,
       cap = at.querySelector(".atl-cap"),
       c = cap ? cap.getBoundingClientRect() : null;
+    // 12.0: a legenda (tema, categoria, frase) também precisa caber inteira
+    const pai = cap && cap.parentElement;
+    if (pai && k > 3 && (cap.scrollHeight > cap.clientHeight + 2 || pai.scrollHeight > pai.clientHeight + 2 || c.bottom > pai.getBoundingClientRect().bottom + 1)) return true;
     return b.top < h.bottom + 4 || (f && c && c.bottom > f.top + 2) || at.scrollHeight > at.clientHeight + 2 || A.scrollHeight > A.clientHeight + 2;
   };
   while (k > 2 && bad()) at.style.setProperty("--k", --k);

@@ -48,7 +48,9 @@ for (let s = 0; s < N; s++) {
       const pref = cands.filter((c) => /^(maxi|lsyn|fv|untuck|go|finTalk|smkGo|smkNext|judge|werk|over|S\.spec|mini|nxt|asout|crownRes|pgGo|pgMe)/.test(c));
       act = Math.random() < 0.8 && pref.length ? pref[Math.floor(Math.random() * pref.length)] : cands[Math.floor(Math.random() * cands.length)];
       if (act.startsWith("over")) act = "over()";
-    } else if (SCN.startsWith("unt")) act = `ut(${Math.floor(Math.random() * 4)})`;
+      if (act.startsWith("q16Quadro")) act = "q16Quadro();optsClose()"; // 11.0: o quadro pausa o jogo até fechar
+    } else if (SCN == "unt16" && Math.random() < 0.85) act = "(()=>{const L=WD.ents.concat(WD.props).filter(p=>typeof p.use=='function');L[Math.floor(Math.random()*L.length)].use(WD)})()"; // 11.0: conversa nos Bastidores
+    else if (SCN.startsWith("unt")) act = `ut(${Math.floor(Math.random() * 4)})`;
     else if (/werk/.test(SCN)) act = "mini()";
     else {
       const np = E.run("WD?(WD.props||[]).concat(WD.ents||[]).filter(p=>typeof p.use=='function').length:0");

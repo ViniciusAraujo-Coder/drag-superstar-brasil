@@ -57,7 +57,7 @@ function hudTrack() {
   for (let i = 0; i < n; i++) {
     const p = h[i],
       last = i == n - 1;
-    o += `<i class="${p ? "p " + p : ""}${i == S.ep ? " now" : ""}${last ? " fin" : ""}" title="${last ? "Grande Final" : "Episódio " + (i + 1)}${p ? ": " + p : ""}">${last ? "♛" : p ? LB[p].replace("t3", "3") : ""}</i>`;
+    o += `<i class="${p ? "p " + p : ""}${i == S.ep ? " now" : ""}${last ? " fin" : ""}" title="${last ? "Grande Final" : "Episódio " + (i + 1)}${p ? ": " + (LBD[p] || p) : ""}">${last ? "♛" : p ? LBS[p] || "" : ""}</i>`;
   }
   return `<span class=htrk aria-label="progresso da temporada">${o}</span>`;
 }

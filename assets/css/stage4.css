@@ -16,10 +16,3 @@
 .j5-sc-c.lo b { color: #ff9f43; }
 .j5-sc.pop .j5-sc-c b { animation: j5scp 0.4s ease-out; }
 @keyframes j5scp { 0% { transform: scale(1.6); } 100% { transform: none; } }
-@media (max-width: 520px) {
-  .j5-hd { gap: 2px; }
-  .j5-sc { width: 100%; justify-content: space-between; gap: 3px; padding: 2px 4px; }
-  .j5-sc-t { display: none; }
-  .j5-sc-c { min-width: 0; flex: 1; }
-  .j5-sc-q { min-width: 0; max-width: 5.5em; font-size: 14px; }
-}

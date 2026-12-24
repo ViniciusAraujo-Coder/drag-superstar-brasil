@@ -233,23 +233,23 @@ const QLD = {
 // ---------- atividades ----------
 // spots: [x, y, direção] em pixels do cenário; sk = habilidade ligada ao desafio da semana
 const QLA = {
-  espelho: { v: "retocando a make", em: "💄", sp: [[57, 62, 3], [103, 62, 3]], tw: { vaidosa: 3, dramática: 1.5, doce: 1 }, sk: "pas", d: [9, 16], l: ["Contorno aqui, luz ali… perfeita.", "Mais um cílio. Só mais um.", "Esse delineado tá de parabéns.", "Espelho, hoje você me ama."] },
-  manequim: { v: "ajustando o look", em: "🪡", sp: [[40, 107, 2], [72, 107, 1], [216, 91, 2], [248, 91, 1]], tw: { raiz: 2.5, doce: 1.5, vaidosa: 1 }, sk: "cos", d: [10, 18], l: ["Esse alfinete vai segurar… tem que segurar.", "Mais um paetê. Mentira, faltam mil.", "Bainha torta? Agora é tendência.", "Esse tecido tá me odiando."] },
-  arara: { v: "garimpando na arara", em: "👗", sp: [[240, 59, 3], [284, 59, 3]], tw: { vaidosa: 2, caótica: 1.5, misteriosa: 1 }, sk: "pas", d: [8, 14], l: ["Cadê o meu outro sapato?", "Esse vestido não fecha… ainda.", "Vou de dourado. Não, de preto. Não, de dourado.", "Quem pendurou meu corset aqui?"] },
-  ensaio: { v: "ensaiando passos", em: "💃", sp: [[258, 122, 0], [292, 126, 0], [274, 108, 0]], tw: { festeira: 3, dramática: 1, caótica: 1 }, sk: "dan", d: [9, 15], l: ["Cinco, seis, sete, oito!", "Gira, abre, pose… de novo.", "Meu joelho estalou. Ignora.", "Se eu errar esse passo na frente da Madame, eu morro."] },
-  roteiro: { v: "decorando o texto", em: "📜", sp: [[88, 139, 0], [152, 139, 0], [232, 155, 0]], tw: { dramática: 2.5, debochada: 1 }, sk: "atu", d: [9, 15], l: ["\"Eu nunca te amei, Gustavo!\" Tá, mais emoção.", "Decorei a fala, mas esqueci o nome da personagem.", "Será que essa piada é engraçada? Rir sozinha não conta."] },
-  quadro: { v: "espiando o quadro do elenco", em: "📋", sp: [[184, 59, 3]], tw: { debochada: 2, misteriosa: 1 }, d: [6, 10], l: ["Quem mexeu no quadro? Meu nome tava mais em cima.", "Olha só quem tá em alta…", "Quantas vitórias tem a {x} mesmo?"] },
-  lanche: { v: "beliscando petiscos", em: "🍬", sp: [[90, 171, 1], [72, 187, 3]], tw: { raiz: 2, doce: 1.5, caótica: 1.5 }, d: [7, 12], l: ["Brigadeiro é comida de concentração.", "Quem comeu o último pão de queijo vai pagar.", "Só uma uvinha. Duas. Um cacho."] },
-  chorar: { v: "chorando no canto", em: "😢", sp: [[8, 91, 1], [312, 75, 2], [216, 187, 0]], tw: {}, d: [12, 20], l: ["Tô bem. Só caiu um cílio no olho.", "Ninguém olha pra cá, por favor.", "Eu só preciso de cinco minutos…"] },
-  selfie: { v: "tirando selfie", em: "📸", sp: [[120, 155, 0], [200, 155, 0]], tw: { vaidosa: 2, festeira: 2 }, d: [7, 12], l: ["Esse ângulo é crime!", "Uma pro feed, uma pra minha mãe.", "Flash! De novo. Mais uma."] },
-  jogar: { v: "jogando fliperama", em: "🕹️", sp: [[264, 171, 2]], tw: { caótica: 2.5, festeira: 1 }, d: [8, 14], l: ["Recorde! Ninguém viu? Ninguém viu.", "Essa máquina me odeia.", "Só mais uma ficha, juro."] },
-  alongar: { v: "alongando", em: "🧘", sp: [[104, 187, 0], [232, 171, 0]], tw: { festeira: 1, raiz: 1, doce: 1 }, sk: "dan", d: [8, 12], l: ["Alonga, respira, finge que não dói.", "Meu quadril pediu demissão.", "Espacate até a final, nem que eu chore."] },
-  taro: { v: "lendo o tarô", em: "🔮", sp: [[24, 123, 0]], tw: { misteriosa: 4 }, d: [9, 15], l: ["A Torre… alguém cai esta semana.", "A carta da Imperatriz. Gostei.", "As cartas nunca mentem. Só exageram."] },
-  danca: { v: "dançando", em: "🎶", sp: [[258, 122, 0], [292, 126, 0], [274, 108, 0], [184, 139, 0], [120, 139, 0], [216, 155, 0]], tw: {}, d: [8, 12], l: ["Solta o som!", "Ninguém me segura!", "Essa é a minha música!"] },
+  espelho: { v: "retocando a make", em: "💄", sp: [[64, 107, 3], [112, 107, 3]], tw: { vaidosa: 3, dramática: 1.5, doce: 1 }, sk: "pas", d: [9, 16], l: ["Contorno aqui, luz ali… perfeita.", "Mais um cílio. Só mais um.", "Esse delineado tá de parabéns.", "Espelho, hoje você me ama."] },
+  manequim: { v: "ajustando o look", em: "🪡", sp: [[168, 139, 2], [200, 139, 1], [168, 171, 2], [200, 171, 1]], tw: { raiz: 2.5, doce: 1.5, vaidosa: 1 }, sk: "cos", d: [10, 18], l: ["Esse alfinete vai segurar… tem que segurar.", "Mais um paetê. Mentira, faltam mil.", "Bainha torta? Agora é tendência.", "Esse tecido tá me odiando."] },
+  arara: { v: "garimpando na arara", em: "👗", sp: [[344, 91, 3], [392, 91, 3]], tw: { vaidosa: 2, caótica: 1.5, misteriosa: 1 }, sk: "pas", d: [8, 14], l: ["Cadê o meu outro sapato?", "Esse vestido não fecha… ainda.", "Vou de dourado. Não, de preto. Não, de dourado.", "Quem pendurou meu corset aqui?"] },
+  ensaio: { v: "ensaiando passos", em: "💃", sp: [[340, 142, 0], [388, 152, 0], [432, 142, 0]], tw: { festeira: 3, dramática: 1, caótica: 1 }, sk: "dan", d: [9, 15], l: ["Cinco, seis, sete, oito!", "Gira, abre, pose… de novo.", "Meu joelho estalou. Ignora.", "Se eu errar esse passo na frente da Madame, eu morro."] },
+  roteiro: { v: "decorando o texto", em: "📜", sp: [[280, 187, 0], [200, 203, 0], [288, 251, 0]], tw: { dramática: 2.5, debochada: 1 }, sk: "atu", d: [9, 15], l: ["\"Eu nunca te amei, Gustavo!\" Tá, mais emoção.", "Decorei a fala, mas esqueci o nome da personagem.", "Será que essa piada é engraçada? Rir sozinha não conta."] },
+  quadro: { v: "espiando o quadro do elenco", em: "📋", sp: [[188, 91, 3]], tw: { debochada: 2, misteriosa: 1 }, d: [6, 10], l: ["Quem mexeu no quadro? Meu nome tava mais em cima.", "Olha só quem tá em alta…", "Quantas vitórias tem a {x} mesmo?"] },
+  lanche: { v: "beliscando petiscos", em: "🍬", sp: [[136, 219, 1], [120, 235, 3]], tw: { raiz: 2, doce: 1.5, caótica: 1.5 }, d: [7, 12], l: ["Brigadeiro é comida de concentração.", "Quem comeu o último pão de queijo vai pagar.", "Só uma uvinha. Duas. Um cacho."] },
+  chorar: { v: "chorando no canto", em: "😢", sp: [[8, 155, 1], [472, 107, 2], [264, 267, 0]], tw: {}, d: [12, 20], l: ["Tô bem. Só caiu um cílio no olho.", "Ninguém olha pra cá, por favor.", "Eu só preciso de cinco minutos…"] },
+  selfie: { v: "tirando selfie", em: "📸", sp: [[336, 235, 0], [240, 187, 0]], tw: { vaidosa: 2, festeira: 2 }, d: [7, 12], l: ["Esse ângulo é crime!", "Uma pro feed, uma pra minha mãe.", "Flash! De novo. Mais uma."] },
+  jogar: { v: "jogando fliperama", em: "🕹️", sp: [[432, 235, 3]], tw: { caótica: 2.5, festeira: 1 }, d: [8, 14], l: ["Recorde! Ninguém viu? Ninguém viu.", "Essa máquina me odeia.", "Só mais uma ficha, juro."] },
+  alongar: { v: "alongando", em: "🧘", sp: [[280, 219, 0], [168, 251, 0]], tw: { festeira: 1, raiz: 1, doce: 1 }, sk: "dan", d: [8, 12], l: ["Alonga, respira, finge que não dói.", "Meu quadril pediu demissão.", "Espacate até a final, nem que eu chore."] },
+  taro: { v: "lendo o tarô", em: "🔮", sp: [[24, 251, 0]], tw: { misteriosa: 4 }, d: [9, 15], l: ["A Torre… alguém cai esta semana.", "A carta da Imperatriz. Gostei.", "As cartas nunca mentem. Só exageram."] },
+  danca: { v: "dançando", em: "🎶", sp: [[340, 142, 0], [388, 152, 0], [432, 142, 0], [216, 187, 0], [264, 187, 0], [240, 235, 0]], tw: {}, d: [8, 12], l: ["Solta o som!", "Ninguém me segura!", "Essa é a minha música!"] },
   conversa: { v: "conversando", em: "💬", pair: 1, d: [9, 13], l: [] },
   fofoca: { v: "fofocando", em: "🤫", pair: 1, d: [9, 13], l: [] },
 };
-const QLPAIR = [[[88, 139, 2], [114, 139, 1]], [[184, 139, 2], [210, 139, 1]], [[196, 75, 2], [222, 75, 1]], [[40, 139, 2], [66, 139, 1]]];
+const QLPAIR = [[[152, 203, 2], [178, 203, 1]], [[270, 139, 2], [294, 139, 1]], [[200, 107, 2], [226, 107, 1]], [[136, 251, 2], [162, 251, 1]]];
 
 function qlFreeSpot(W, k) {
   const L3 = QLA[k].sp.map((s, n) => [s, k + n]).filter(([s, key]) => QL.occ[key] == null && !W.sol[tOf(W, s[0], s[1])[1] * W.C + tOf(W, s[0], s[1])[0]]);
@@ -1236,7 +1236,6 @@ function qlVisit(W, k, id) {
 function qlWerkCfg(cfg) {
   const t0 = cfg.tick,
     tap0 = cfg.tap;
-  if (cfg.props && !cfg.props.some((p) => p.mural)) cfg.props.push({ mural: 1, x: 208, y: 12, w: 16, h: 26, rr: 20, label: "🏆 Mural da Fama · campeãs anteriores", use: () => typeof muralPlay == "function" && muralPlay() });
   cfg.tick = (W, dt) => {
     if (t0) t0(W, dt);
     try {
@@ -1257,11 +1256,6 @@ function qlWerkCfg(cfg) {
     if (tap0) return tap0(x, y, W);
     if (W.ctrl && W.me) wtap(W, x, y);
   };
-  // objetos novos: caixa de som e mesinha de petiscos (não gastam ações)
-  cfg.props = (cfg.props || []).concat([
-    { x: 304, y: 140, w: 16, h: 20, rr: 12, label: "📻 Caixa de som · animar a Werk Room", use: () => (QL.party > 0 ? wmsg("A festa já está rolando! 🎶") : qlParty(WD)) },
-    { x: 64, y: 156, w: 18, h: 22, rr: 10, label: "🥂 Mesinha de petiscos · beliscar e ouvir fofoca", use: () => qlSnack() },
-  ]);
   // props existentes reagem ao uso (brilho, poeira, cabides balançando)
   cfg.props.forEach((p) => {
     if (p.qlw) return;
@@ -1385,7 +1379,7 @@ function qlSnack() {
   } else wmsg("🍽️ A mesinha ficou vazia… alguém comeu tudo.");
   hudR();
   const e = WD && WD.me;
-  if (e) for (let n = 0; n < 8; n++) WD.parts.push({ x: 73 + R(-4, 4), y: 160, vx: R(-10, 10), vy: R(-20, -8), g: 40, l: 0.7, c: P(["#c8a070", "#ffd24a", "#ff9bd0"]) });
+  if (e) for (let n = 0; n < 8; n++) WD.parts.push({ x: 120 + R(-4, 4), y: 204, vx: R(-10, 10), vy: R(-20, -8), g: 40, l: 0.7, c: P(["#c8a070", "#ffd24a", "#ff9bd0"]) });
 }
 function qlPropFx(W, p) {
   if (!W) return;
@@ -1396,11 +1390,11 @@ function qlPropFx(W, p) {
 }
 // toque em objetos decorativos (vasos, letreiro, globo, espelho)
 const QLDECO = [
-  { k: "vaso1", x: 0, y: 26, w: 16, h: 24 },
-  { k: "vaso2", x: 304, y: 26, w: 16, h: 24 },
-  { k: "neon", x: 226, y: 4, w: 80, h: 20 },
-  { k: "globo", x: 148, y: 2, w: 12, h: 18 },
-  { k: "espelho", x: 13, y: 3, w: 134, h: 30 },
+  { k: "vaso1", x: 0, y: 60, w: 14, h: 36 },
+  { k: "vaso2", x: 466, y: 60, w: 14, h: 36 },
+  { k: "neon", x: 330, y: 3, w: 80, h: 14 },
+  { k: "globo", x: 150, y: 2, w: 12, h: 18 },
+  { k: "espelho", x: 14, y: 14, w: 148, h: 44 },
 ];
 function qlTapDeco(W, x, y) {
   const d = QLDECO.find((o) => x >= o.x && x < o.x + o.w && y >= o.y && y < o.y + o.h);
@@ -1408,299 +1402,13 @@ function qlTapDeco(W, x, y) {
   QL.fx[d.k] = W.t;
   typeof snd == "function" && snd("tick");
   if (d.k.startsWith("vaso")) for (let n = 0; n < 8; n++) W.parts.push({ x: d.x + 8 + R(-5, 5), y: d.y + R(0, 8), vx: R(-16, 16), vy: R(-18, -4), g: 40, l: R(0.6, 1.1), c: P(["#3a9a4a", "#5ac46a", "#2f8a40"]) });
-  if (d.k == "globo") for (let n = 0; n < 16; n++) W.parts.push({ x: 154, y: 12, vx: R(-50, 50), vy: R(-20, 40), l: R(0.4, 0.9), c: P(["#ffffff", "#bfe8ff", "#ffd24a"]) });
+  if (d.k == "globo") for (let n = 0; n < 16; n++) W.parts.push({ x: 156, y: 12, vx: R(-50, 50), vy: R(-20, 40), l: R(0.4, 0.9), c: P(["#ffffff", "#bfe8ff", "#ffd24a"]) });
   // ainda deixa a jogadora andar até lá
-  if (W.ctrl && W.me) wtap(W, x, Math.max(y, 56));
+  if (W.ctrl && W.me) wtap(W, x, Math.max(y, 88));
   return true;
 }
 
-// ---------- desenho: cenário estático extra (uma vez por cena) ----------
-{
-  const bw0 = bgWerk;
-  bgWerk = function (X, W) {
-    bw0.apply(this, arguments);
-    try {
-      if (W && W.cfg && W.cfg.kind == "werk") qlBgWerk(X, W);
-    } catch (err) {
-      console.error(err);
-    }
-  };
-}
-function qlBgWerk(X, W) {
-  // 4.0: sombras de contato e poças de luz agora vêm do cenário (s4BgWerk em stage4.js)
-  // paetês e retalhos espalhados no chão
-  const C3 = ["#ffd24a", "#ff2bd6", "#ffffff", "#3ddc97", "#4a8cff"];
-  for (let n = 0; n < 40; n++) {
-    const x = 70 + ((n * 37) % 160),
-      y = 116 + ((n * 23) % 14);
-    F(X, x, y, 1, 1, C3[n % 5]);
-  }
-  for (let n = 0; n < 14; n++) F(X, 230 + ((n * 29) % 70), 50 + ((n * 7) % 8), 1, 1, C3[(n + 2) % 5]);
-  F(X, 96, 118, 5, 2, "#ff2bd6");
-  F(X, 97, 117, 3, 1, "#ff6fd0");
-  F(X, 186, 117, 4, 3, "#3ddc97");
-  // sapato perdido perto da arara
-  F(X, 300, 54, 5, 2, "#e0103a");
-  F(X, 304, 52, 1, 3, "#e0103a");
-  F(X, 300, 55, 1, 2, "#8a0a20");
-  // caixa de som (canto direito), com sombra e tela de tecido
-  X.save();
-  X.globalAlpha = 0.4;
-  F(X, 302, 160, 18, 2, "#05000c");
-  X.restore();
-  F(X, 304, 139, 15, 21, "#0a0412");
-  F(X, 305, 140, 13, 19, "#2a1a3a");
-  F(X, 305, 140, 13, 1, "#5a4a6a");
-  F(X, 305, 140, 1, 19, "#3a2a4a");
-  [[311, 146, 3], [311, 154, 4]].forEach(([x, y, r]) => {
-    for (let a = 0; a < 24; a++) F(X, Math.round(x + Math.cos(a / 3.82) * r), Math.round(y + Math.sin(a / 3.82) * r), 1, 1, "#6a5a7a");
-    F(X, x - 1, y - 1, 2, 2, "#1a0a26");
-  });
-  W.block(19, 9, 1, 1);
-  qlBoard(X);
-  qlMural(X);
-}
-// placa dourada do Mural da Fama (entre o quadro do elenco e o letreiro): rosto da última campeã
-function qlMural(X) {
-  F(X, 208, 13, 16, 22, "#7a5200");
-  F(X, 209, 14, 14, 20, "#ffd24a");
-  F(X, 210, 15, 12, 18, "#4a0a33");
-  // coroa
-  F(X, 212, 17, 8, 2, "#ffd24a");
-  F(X, 212, 16, 1, 1, "#ffd24a");
-  F(X, 215, 15, 2, 2, "#ffd24a");
-  F(X, 219, 16, 1, 1, "#ffd24a");
-  F(X, 215, 17, 2, 1, "#e0103a");
-  let q = null,
-    n = 0;
-  try {
-    const l = typeof muralList == "function" ? muralList() : [];
-    q = l[0];
-    n = l.length;
-  } catch (e) {}
-  if (q && typeof sprC == "function") {
-    try {
-      X.drawImage(sprC(q, 0, 0, null), 6, 2, 20, 22, 211, 20, 10, 11);
-    } catch (e) {}
-  } else {
-    F(X, 213, 21, 6, 6, "#2a0620");
-    F(X, 212, 27, 8, 4, "#2a0620");
-  }
-  // uma estrelinha por coroa já entregue (até 5)
-  for (let k = 0; k < Math.min(5, n); k++) F(X, 211 + k * 2, 32, 1, 1, "#fff6c0");
-}
-// ---------- WERK ROOM 3.11: quadro do elenco vivo, luz de estúdio e varal de lâmpadas ----------
-// O quadro de cortiça mostra a temporada de verdade: uma foto por queen; quem apagou a luz fica
-// em preto e branco com um X, quem já venceu desafio ganha estrela, a sua foto tem alfinete rosa.
-function qlBoard(X) {
-  if (typeof S == "undefined" || !S || !S.qs || typeof sprC != "function") return;
-  const cast = S.qs.concat(S.elo || []).filter((i, k, a) => Q[i] && a.indexOf(i) == k).sort((a, b) => a - b);
-  if (!cast.length) return;
-  // limpa a cortiça (tira as fotos fixas antigas)
-  F(X, 163, 14, 42, 18, "#b5651d");
-  for (let n = 0; n < 30; n++) F(X, 164 + ((n * 13) % 40), 15 + ((n * 7) % 16), 1, 1, "#9a5418");
-  const cols = Math.ceil(cast.length / 2),
-    cw = Math.floor(42 / cols),
-    pw = Math.max(5, cw - 1),
-    x0 = 163 + Math.floor((42 - cols * cw) / 2) + Math.floor((cw - pw) / 2);
-  cast.forEach((i, k) => {
-    const x = x0 + (k % cols) * cw,
-      y = 15 + Math.floor(k / cols) * 9,
-      out = (S.elo || []).includes(i),
-      won = S.hist && S.hist[i] && S.hist[i].includes("WIN");
-    F(X, x, y, pw, 8, out ? "#bdb6c4" : "#f4eef4");
-    try {
-      const c = sprC(Q[i], 0, 0, null);
-      X.save();
-      if (out) X.filter = "grayscale(1) brightness(.75)";
-      X.drawImage(c, 6, 2, 20, 22, x + 1, y + 1, pw - 2, 6);
-      X.restore();
-    } catch (e) {}
-    if (out) {
-      for (let d = 0; d < 6; d++) {
-        F(X, x + 1 + Math.round((d * (pw - 3)) / 5), y + 1 + d, 1, 1, "#e0103a");
-        F(X, x + pw - 2 - Math.round((d * (pw - 3)) / 5), y + 1 + d, 1, 1, "#e0103a");
-      }
-    }
-    F(X, x + Math.floor(pw / 2), y - 1, 1, 2, i === S.me ? "#ff2bd6" : "#e0103a");
-    if (won && !out) {
-      F(X, x + pw - 2, y + 6, 3, 1, "#ffd24a");
-      F(X, x + pw - 1, y + 5, 1, 3, "#ffd24a");
-    }
-  });
-}
-// vinheta (cantos mais escuros, centro mais vivo) — desenhada uma vez e reaproveitada
-let QL_VIG = null;
-function qlVig() {
-  if (QL_VIG) return QL_VIG;
-  QL_VIG = document.createElement("canvas");
-  QL_VIG.width = 320;
-  QL_VIG.height = 192;
-  const g = QL_VIG.getContext("2d"),
-    r = g.createRadialGradient(160, 110, 60, 160, 110, 210);
-  r.addColorStop(0, "rgba(5,0,12,0)");
-  r.addColorStop(1, "rgba(5,0,12,0.42)");
-  g.fillStyle = r;
-  g.fillRect(0, 0, 320, 192);
-  return QL_VIG;
-}
-// feixes de luz do teto, poças de luz andando pelo piso e o varal de lâmpadas
-function qlLights(X, t, W) {
-  const mo = typeof CFG == "undefined" || CFG.motion !== false,
-    tt = mo ? t : 0;
-  // três refletores de estúdio (balançam devagar)
-  [
-    [150, 144 + Math.sin(tt * 0.35) * 14, 104, "#ffe9f4", 0.085],
-    [276, 280 + Math.sin(tt * 0.5 + 1) * 6, 120, "#ff9bf0", 0.08],
-    [52, 40 + Math.sin(tt * 0.3 + 2) * 10, 150, "#9fd8ff", 0.07],
-  ].forEach(([x0, x1, y1, c, a]) => cone(X, x0, x1, y1, 3, 26, c, a * (0.85 + 0.15 * Math.sin(tt * 1.3 + x0))));
-  // poças coloridas passeando pelo piso
-  glow(X, 160 + Math.cos(tt * 0.21) * 90, 120 + Math.sin(tt * 0.33) * 40, 34, "#ff2bd6", 0.07);
-  glow(X, 160 + Math.cos(tt * 0.17 + 3) * 100, 110 + Math.sin(tt * 0.27 + 1) * 45, 30, "#2fd4c4", 0.06);
-  // varal de lâmpadas pendurado no alto da parede (acende em onda)
-  [
-    [158, 226],
-    [226, 318],
-  ].forEach(([a, b], sp) => {
-    const n = Math.round((b - a) / 7);
-    for (let k = 0; k <= n * 3; k++) {
-      const u = k / (n * 3),
-        x = a + (b - a) * u,
-        y = 1 + Math.sin(u * Math.PI) * 5;
-      F(X, Math.round(x), Math.round(y), 1, 1, "#3a1a4a");
-    }
-    for (let k = 1; k < n; k++) {
-      const u = k / n,
-        x = Math.round(a + (b - a) * u),
-        y = Math.round(2 + Math.sin(u * Math.PI) * 5),
-        c = ["#ff2bd6", "#ffd24a", "#2fd4c4", "#ff7a4d", "#b07aff"][(k + sp * 2) % 5],
-        on = Math.sin(tt * 3 - (k + sp * n) * 0.7) > -0.2;
-      F(X, x, y, 2, 2, on ? c : shd(c, -2));
-      if (on) glow(X, x + 1, y + 1, 5, c, 0.3);
-    }
-  });
-}
-
-
-// ---------- desenho animado (atrás das queens) ----------
-{
-  const fw0 = fxWerk;
-  fxWerk = function (X, t, W) {
-    fw0.apply(this, arguments);
-    try {
-      if (W && W.cfg && W.cfg.kind == "werk") qlFxWerk(X, t, W);
-    } catch (err) {
-      console.error(err);
-    }
-  };
-}
-function qlFxWerk(X, t, W) {
-  const party = QL.party > 0,
-    fx = QL.fx;
-  qlLights(X, t, W);
-  // brilho que atravessa o espelho
-  const sw = (t % 6) / 1.4;
-  if (sw < 1 || (fx.espelho != null && t - fx.espelho < 1)) {
-    const p = fx.espelho != null && t - fx.espelho < 1 ? t - fx.espelho : sw;
-    X.save();
-    X.beginPath();
-    [34, 80, 126].forEach((c) => X.rect(c - 15, 7, 30, 18));
-    X.clip();
-    X.globalAlpha = 0.35;
-    const x0 = 10 + p * 150;
-    for (let y = 7; y < 25; y++) F(X, x0 + (25 - y) * 0.7, y, 4, 1, "#ffffff");
-    X.restore();
-  }
-  // globo espelhado
-  const gx = 154,
-    gy = 11,
-    spin = t * (party ? 6 : 1.5) + (fx.globo != null && t - fx.globo < 2 ? (2 - (t - fx.globo)) * 8 : 0);
-  F(X, gx - 4, gy - 4, 9, 9, "#5a5a70");
-  for (let yy = -4; yy <= 4; yy += 2)
-    for (let xx = -4; xx <= 4; xx += 2) {
-      if (xx * xx + yy * yy > 20) continue;
-      const v = Math.sin(spin + xx * 0.9 + yy * 1.3);
-      F(X, gx + xx, gy + yy, 2, 2, v > 0.6 ? "#ffffff" : v > 0 ? "#c8ccdc" : "#8a8aa0");
-    }
-  if (Math.sin(spin * 1.7) > 0.9) glow(X, gx + 2, gy - 2, 6, "#ffffff", 0.6);
-  // luzes da festa varrendo o chão
-  if (party || (fx.globo != null && t - fx.globo < 2)) {
-    const C4 = ["#ff2bd6", "#2fd4c4", "#ffd24a", "#7b2cff", "#3ddc97"];
-    for (let n = 0; n < 10; n++) {
-      const a = spin * 0.5 + n * 0.63,
-        x = 160 + Math.cos(a) * (60 + (n % 3) * 40),
-        y = 120 + Math.sin(a * 1.3) * 50;
-      glow(X, x, y, 12, C4[n % 5], 0.22);
-      F(X, Math.round(x), Math.round(y), 2, 1, C4[n % 5]);
-    }
-    if (party) {
-      X.save();
-      X.globalAlpha = typeof CFG != "undefined" && !CFG.fx ? 0.04 : 0.05 + 0.03 * Math.sin(t * 4);
-      F(X, 0, 32, 320, 160, C4[Math.floor(t * 2) % 5]);
-      X.restore();
-      // caixa de som pulsando
-      const k = Math.abs(Math.sin(t * 9));
-      glow(X, 311, 150, 10 + k * 8, "#ff2bd6", 0.3);
-      for (let r = 0; r < 2; r++) {
-        const rr = 6 + ((t * 20 + r * 8) % 16);
-        X.save();
-        X.globalAlpha = Math.max(0, 0.5 - rr / 30);
-        X.strokeStyle = "#ffd24a";
-        X.beginPath();
-        X.arc(311, 150, rr, Math.PI * 0.6, Math.PI * 1.4);
-        X.stroke();
-        X.restore();
-      }
-    }
-  }
-  F(X, 316, 157, 1, 1, party ? (Math.floor(t * 6) % 2 ? "#3ddc97" : "#ff2bd6") : "#3ddc97");
-  // holofote no tablado sobre quem ensaia
-  W.ents.forEach((e) => {
-    const a = QL.act[e.id];
-    if (a && a.st == "do" && (a.k == "ensaio" || (a.k == "danca" && e.x > 236))) cone(X, e.x + Math.sin(t) * 6, e.x, e.y, 3, 13, a.k == "danca" ? P(["#ff2bd6", "#2fd4c4", "#ffd24a"]) : "#ffe9f4", 0.12);
-    if (a && a.st == "do" && a.k == "jogar") glow(X, e.x + 10, e.y - 30, 14, "#2fd4c4", 0.18 + 0.1 * Math.sin(t * 9));
-    if (a && a.st == "do" && a.k == "taro") {
-      [[-7, 0, "#e8dcff"], [-2, 2, "#ffd24a"], [3, 0, "#e8dcff"]].forEach(([dx, dy, c]) => {
-        F(X, e.x + dx, e.y + 4 + dy, 4, 5, "#2a0a40");
-        F(X, e.x + dx, e.y + 4 + dy, 3, 4, c);
-      });
-      glow(X, e.x, e.y + 6, 10, "#b07aff", 0.2);
-    }
-  });
-  // poeira de glitter flutuando na luz
-  for (let n = 0; n < 14; n++) {
-    const x = (n * 53 + Math.sin(t * 0.4 + n) * 18 + t * 3) % 320,
-      y = 40 + ((n * 37 + t * (4 + (n % 3))) % 140),
-      a = Math.sin(t * 2.3 + n * 1.7);
-    if (a < 0.2) continue;
-    X.globalAlpha = a * 0.7;
-    F(X, Math.round(x), Math.round(y), 1, 1, ["#ffffff", "#ffd24a", "#ff9bf0"][n % 3]);
-    X.globalAlpha = 1;
-  }
-  // brilhos piscando no tapete e no chão
-  for (let n = 0; n < 9; n++) {
-    const x = 70 + ((n * 61) % 150),
-      y = 66 + ((n * 43) % 60),
-      v = Math.sin(t * 3 + n * 2.1);
-    if (v > 0.85) {
-      F(X, x, y - 1, 1, 3, "#ffffff");
-      F(X, x - 1, y, 3, 1, "#ffffff");
-    }
-  }
-  // cabides balançando quando a arara foi usada
-  const ar = fx.p224;
-  if (ar != null && t - ar < 1.6) {
-    const k = (1.6 - (t - ar)) / 1.6;
-    for (let n = 0; n < 9; n++) {
-      const x = 229 + n * 8 + Math.round(Math.sin(t * 14 + n) * 2 * k);
-      X.globalAlpha = 0.5 * k;
-      F(X, x, 38, 6, 1, "#ffffff");
-      X.globalAlpha = 1;
-    }
-  }
-  // letreiro neon pisca forte ao toque
-  if (fx.neon != null && t - fx.neon < 1) glow(X, 266, 15, 50, "#ff2bd6", 0.4 * (1 - (t - fx.neon)));
-}
+// ---------- desenho da sala: werk15.js ----------
 // ---------- desenho na frente das queens ----------
 function qlTopWerk(X, t, W) {
   W.ents.forEach((e) => {
@@ -1720,26 +1428,7 @@ function qlTopWerk(X, t, W) {
       F(X, x + (e.dir == 1 ? -7 : 4), y - 34, 3, 3, "#ffffff");
     }
   });
-  // poeira na frente (profundidade)
-  for (let n = 0; n < 5; n++) {
-    const x = (n * 71 + t * (6 + n)) % 330 - 5,
-      y = 60 + ((n * 41 + Math.sin(t * 0.7 + n) * 10) % 120),
-      a = 0.25 + 0.2 * Math.sin(t * 1.7 + n);
-    X.globalAlpha = a;
-    F(X, Math.round(x), Math.round(y), 2, 2, ["#ffe9f4", "#ffd24a", "#c9b0ff"][n % 3]);
-  }
-  X.globalAlpha = 1;
-  // 4.0: treliça de luz no teto (primeiro plano)
-  if (typeof s4TopWerk == "function") s4TopWerk(X, t, W);
-  // sombra suave na borda de baixo (primeiro plano)
-  X.save();
-  const g = X.createLinearGradient(0, 178, 0, 192);
-  g.addColorStop(0, "rgba(5,0,12,0)");
-  g.addColorStop(1, "rgba(5,0,12,0.35)");
-  X.fillStyle = g;
-  X.fillRect(0, 178, 320, 14);
-  X.restore();
-  X.drawImage(qlVig(), 0, 0);
+  wkTop(X, t, W);
 }
 
 // ---------- BASTIDORES (lounge): queens vivas mesmo sentadas no lugar ----------

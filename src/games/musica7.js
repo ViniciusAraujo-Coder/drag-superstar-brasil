@@ -7,7 +7,7 @@
 //      → executa (memória, tempo, precisão; o time acompanha). Musical, Escola de Samba e Final.
 //   4. teamsScr: formação dos grupos com funções, destaques, química e consequências (S.mx7.tm).
 //   5. Auditoria dos minis: pose (intensidade), papa (fofoca e sequência), memo (espelho), salto (faixas).
-//   6. Ligações: episódios, MG4S/MG4MX/MG4FIN, SKMAP, GH, gpadFor, demos do cartão.
+//   6. Ligações: episódios, MG4S/MG4MX/MG4FIN, SKMAP, GH, demos do cartão.
 // Contrato: done(p) com p de 0 a 100. Detalhes da nota ficam em S.mx7 (ver RELATORIO.md da frente).
 
 // ---------- 1. utilidades ----------
@@ -37,7 +37,7 @@ function mx7Role() {
   return m && m.roles ? m.roles[S.me] : null;
 }
 
-// tela de preparação: um passo por vez, 3 cartões, ← → e E (ou toque)
+// tela de preparação: um passo por vez, 3 cartões, ← → e E
 function mx7Prep(g, steps, strip, done) {
   mx7PrepKill();
   const gEl = document.getElementById("game");
@@ -214,6 +214,13 @@ const CT7 = {
   // o estilo que cada desafio pede (encaixe 0–1)
   fit: { girl: { pop: 1, pagode: 0.85, balada: 0.5 }, talento: { balada: 0.9, pop: 0.75, pagode: 0.9 }, musical: { balada: 0.95, pop: 0.8, pagode: 0.6 }, final: { balada: 1, pop: 0.85, pagode: 0.7 } },
   lc: ["#9b6fff", "#2fd4c4", "#ff2bd6"],
+  // 9.2: dificuldade. Muda a execução (janela, densidade, obstáculos) e pesa pouco na nota:
+  // quem canta bem no Fácil ainda vence quem canta mal no Difícil.
+  dif: [
+    { k: "facil", ic: "🌱", n: "Fácil", lv: 1, d: "mais tempo para cada nota, sem obstáculos" },
+    { k: "normal", ic: "🎙️", n: "Normal", lv: 2, d: "sequências rápidas no meio da música" },
+    { k: "dificil", ic: "🔥", n: "Difícil", lv: 3, d: "janela curta, saltos de tom e o ritmo acelera" },
+  ],
 };
 GAMES.canto7 = function (o, cb) {
   o = o || {};
@@ -234,8 +241,12 @@ GAMES.canto7 = function (o, cb) {
       ag = g.ch.ag.k,
       b = beat,
       T = o.short ? 14 : o.t || 26;
-    g.W = Math.max(0.07, (0.115 + 0.035 * skL) * (it == "contida" ? 1.25 : it == "explosiva" ? 0.8 : 1));
-    g.mult = it == "contida" ? 0.9 : it == "explosiva" ? 1.15 : 1;
+    const dk = (g.ch.dif && g.ch.dif.k) || "normal",
+      fac = dk == "facil",
+      dif = dk == "dificil";
+    g.dk = dk;
+    g.W = Math.max(0.07, (0.115 + 0.035 * skL) * (it == "contida" ? 1.25 : it == "explosiva" ? 0.8 : 1) * (fac ? 1.35 : dif ? 0.82 : 1));
+    g.mult = (it == "contida" ? 0.9 : it == "explosiva" ? 1.15 : 1) * (fac ? 0.93 : dif ? 1.06 : 1);
     g.pm = (1 + 0.3 * skA) * (it == "explosiva" ? 1.25 : 1) * (role == "voz" ? 1.15 : role == "apoio" ? 0.9 : 1);
     g.drain = (0.16 * (1 + (st == "balada" ? 0.12 : 0) + (ag == "show" ? 0.1 : 0) + (it == "explosiva" ? 0.12 : 0))) / (1 + 0.3 * skD);
     g.fit = CT7.fit[v][st];
@@ -245,8 +256,40 @@ GAMES.canto7 = function (o, cb) {
     let t = 2 * b,
       l = 1,
       cnt = 0,
-      ad = 0;
+      ad = 0,
+      runs = fac ? [] : dif ? [T * 0.28, T * 0.6] : [T * 0.32],
+      fast = 0;
+    // obstáculo "sequência": notas curtas trocando de tom, anunciadas na pauta
+    const run = () => {
+      N.push({ k: "cue", t: t - b * 1.5, txt: "⚡ SEQUÊNCIA!" });
+      const ls = dif ? [0, 2, 1, 2, 0, 1] : [0, 1, 2, 1];
+      ls.forEach((x) => {
+        N.push({ k: "tap", t, l: x, run: 1 });
+        t += b * 0.75;
+      });
+      t += b;
+      l = 1;
+    };
     while (t < climax) {
+      if (runs.length && t >= runs[0]) {
+        runs.shift();
+        run();
+        continue;
+      }
+      // Difícil: um trecho em que o ritmo acelera
+      if (dif && !fast && t >= T * 0.45) {
+        fast = 1;
+        N.push({ k: "cue", t: t - b, txt: "🔥 O RITMO ACELEROU!" });
+        let e = t + T * 0.14;
+        while (t < e) {
+          l = mx7Cl(l + P([-2, -1, 1, 2]), 0, 2);
+          N.push({ k: "tap", t, l });
+          t += b * 0.62;
+        }
+        N.push({ k: "cue", t, txt: "RITMO NORMAL" });
+        t += b;
+        continue;
+      }
       if (!ad && t >= adA) {
         N.push({ k: "ad", t, d: b * 4 });
         t += b * 4.5;
@@ -259,15 +302,15 @@ GAMES.canto7 = function (o, cb) {
         t += b * 2;
         continue;
       }
-      l = mx7Cl(l + P([-1, 0, 1, 1, -1, 0]), 0, 2);
+      l = mx7Cl(l + (fac ? P([0, 0, 1, -1]) : dif ? P([-1, 1, 2, -2, 1, -1]) : P([-1, 0, 1, 1, -1, 0])), 0, 2);
       const hp = st == "balada" ? 0.5 : st == "pop" ? 0.3 : 0.15;
       if (Math.random() < hp) {
         const d = b * (st == "balada" ? P([2, 3]) : st == "pop" ? P([1, 2]) : 1);
         N.push({ k: "hold", t, d, l });
-        t += d + b * (st == "pagode" ? 0.5 : 1);
+        t += d + b * (st == "pagode" ? 0.5 : 1) * (fac ? 1.4 : 1);
       } else {
         N.push({ k: "tap", t, l });
-        t += b * (st == "pagode" ? P([0.5, 0.5, 1, 1.5]) : st == "pop" ? P([1, 1, 0.5, 2]) : P([1, 2]));
+        t += b * (st == "pagode" ? P([0.5, 0.5, 1, 1.5]) : st == "pop" ? P([1, 1, 0.5, 2]) : P([1, 2])) * (fac ? 1.5 : 1);
       }
     }
     if (ag == "seguro") {
@@ -394,20 +437,22 @@ GAMES.canto7 = function (o, cb) {
       ag == "seguro" ? ["final seguro, sem nota alta", -1] : g.hi == "ok" ? ["o agudo arrepiou a bancada", 10] : ["o agudo não saiu", -9],
       [g.fit >= 0.9 ? `${g.ch.st.n.toLowerCase()} combinou com o desafio` : g.fit <= 0.6 ? `${g.ch.st.n.toLowerCase()} destoou do desafio` : "", (g.fit - 0.75) * 30],
       g.adOk >= 4 ? ["ad-libs no tempo, presença de estrela", 5] : g.adBad >= 3 ? ["ad-libs atropelados", -4] : null,
+      g.dk == "dificil" ? [acc >= 0.7 ? "encarou o Difícil e segurou" : "o Difícil cobrou o preço", acc >= 0.7 ? 4 : -2] : g.dk == "facil" ? ["número no Fácil, sem riscos", -1] : null,
     ];
     g.why = mx7Why(L, 3);
     const m = mx7St();
-    m.canto = { st: g.ch.st.k, it: g.ch.it.k, ag, acc: Math.round(acc * 100), cr: g.cr, hi: g.hi, fit: g.fit, pres: Math.round(g.P * 100), p };
+    m.canto = { dif: g.dk, st: g.ch.st.k, it: g.ch.it.k, ag, acc: Math.round(acc * 100), cr: g.cr, hi: g.hi, fit: g.fit, pres: Math.round(g.P * 100), p };
     if (!o.part) Object.assign(m, { k: "canto7", p, why: g.why });
     me.pose = 0;
     gFin(g, p, cb);
   };
   const steps = [
+    { k: "dif", ic: "🎚️", t: "Dificuldade", ops: CT7.dif, def: S.modo == "hist" && S.ep < 2 ? 0 : 1 },
     { k: "st", ic: "🎼", t: "Estilo vocal", ops: CT7.st, def: v == "girl" ? 1 : v == "talento" ? 2 : 0 },
     { k: "it", ic: "🎭", t: "Interpretação", ops: CT7.it },
     { k: "ag", ic: "🎯", t: "O clímax", ops: CT7.ag },
   ];
-  const strip = (ch) => ["st", "it", "ag"].map((k) => `<span class="mx7c${ch[k] ? "" : " vz"}">${ch[k] ? ch[k].ic + " " + ch[k].n : "…"}</span>`).join("");
+  const strip = (ch) => ["dif", "st", "it", "ag"].map((k) => `<span class="mx7c${ch[k] ? "" : " vz"}">${ch[k] ? ch[k].ic + " " + ch[k].n : "…"}</span>`).join("");
   world({
     kind: "game",
     cine: 1,
@@ -482,6 +527,14 @@ GAMES.canto7 = function (o, cb) {
           }
           continue;
         }
+        if (n.k == "cue") {
+          if (!n.j && now >= n.t) {
+            n.j = 1;
+            gFB(g, n.txt, "#ffd24a", 0.9);
+            snd("tick");
+          }
+          continue;
+        }
         if (n.k == "ad") continue;
         if (n.act) {
           if (hd && now < n.t + n.d) {
@@ -538,6 +591,15 @@ GAMES.canto7 = function (o, cb) {
         const a = tx(n.t),
           b2 = tx(n.t + (n.d || 0));
         if (b2 < x0 - 20 || a > x0 + w + 20) continue;
+        if (n.k == "cue") {
+          X.fillStyle = "#ffd24a55";
+          X.fillRect(a - 1, y0, 2, h);
+          X.font = "18px VT323, serif";
+          X.textAlign = "left";
+          X.fillStyle = "#ffd24a";
+          X.fillText(n.txt, a + 4, y0 + 14);
+          continue;
+        }
         if (n.k == "br") {
           X.fillStyle = "#4a8cff30";
           X.fillRect(a, y0, b2 - a, h);
@@ -1075,10 +1137,6 @@ GAMES.coreo7 = function (o, cb) {
 };
 // Musical: depois da coreografia, a parte cantada (curta). Nota final = 60% dança + 40% canto.
 function mx7Musical(p1, why1, cb) {
-  try {
-    const gp = A.querySelector(".gpad");
-    if (gp) gp.outerHTML = mx7PadV();
-  } catch (e) {}
   if (typeof MG4 != "undefined") {
     MG4.ctx = "MUSICAL · PARTE 2";
     MG4.title = "";
@@ -1106,9 +1164,11 @@ const RL7 = {
   humor: { ic: "😂", n: "Humor", st: "hum" },
   cena: { ic: "🎭", n: "Atuação", st: "atu" },
   cap: { ic: "👑", n: "Capitã", st: "cap" },
+  look: { ic: "🧵", n: "Figurino", st: "cos" },
+  pres: { ic: "👠", n: "Presença", st: "pas" },
   apoio: { ic: "✨", n: "Apoio", st: "" },
 };
-const RL7MAP = { lip: "voz", dan: "coreo", hum: "humor", atu: "cena" };
+const RL7MAP = { lip: "voz", dan: "coreo", hum: "humor", atu: "cena", cos: "look", pas: "pres" };
 function mx7RSt(i, r) {
   const s = Q[i].s;
   return r == "cap" ? (s.atu + s.pas) / 2 : r == "apoio" ? 58 : s[RL7[r].st] || 50;
@@ -1120,13 +1180,13 @@ function mx7Roles() {
       .sort((a, b) => w[b] - w[a])
       .map((k) => RL7MAP[k]);
   if (!L.length) L.push("cena");
-  return L.concat(["cap", "apoio"]);
+  return L.concat(["apoio"]); // 11.0: capitã é cargo (S.t16.caps), não função
 }
 // o que cada colega quer fazer (estável no episódio)
 function mx7Pref(i, roles) {
   const h = (((i * 37 + (S.ep || 0) * 11) % 100) + 100) % 100 / 100,
     main = roles.filter((r) => r != "apoio").sort((a, b) => mx7RSt(i, b) - mx7RSt(i, a));
-  return h < 0.28 ? "cap" : h < 0.42 ? roles[0] : main[0];
+  return h < 0.25 ? roles[0] : main[0] || roles[0];
 }
 const mx7Pair = (L, a, b) => (L || []).some((p) => p && p.includes(a) && p.includes(b));
 const mx7Bad = (a, b) => mx7Pair(S.pr, a, b) || (a == S.me && (S.rel[b] || 500) < 200) || (b == S.me && (S.rel[a] || 500) < 200);
@@ -1157,12 +1217,26 @@ function mx7TmEval(m, ro, sh, pref) {
       const a = m[x],
         b = m[y];
       if (mx7Bad(a, b)) {
-        const cap = ro[a] == "cap" ? a : ro[b] == "cap" ? b : -1;
+        const cp = S.t16 && S.t16.caps ? Object.values(S.t16.caps) : [],
+          cap = cp.includes(a) ? a : cp.includes(b) ? b : -1;
         if (cap >= 0) cf.push({ a, b, w: 1.5, t: `🔥 ${mx7Nm(cap == a ? b : a)} não aceita ordens de ${mx7Nm(cap)}` });
         else cf.push({ a, b, w: 0.5, t: `🔥 ${mx7Nm(a)} × ${mx7Nm(b)}: clima tenso` });
       } else if (mx7Good(a, b)) ok.push({ w: 1, t: `🤝 ${mx7Nm(a)} e ${mx7Nm(b)} se ajudam` });
       if ((a == S.me || b == S.me) && (S.rom[a == S.me ? b : a] || 0) >= 70) ok.push({ w: 0.5, t: `💘 química com ${mx7Nm(a == S.me ? b : a)}` });
     }
+  // 16.0 · com outra capitã, cada mudança na divisão dela é uma sugestão sua: ela reage
+  const T7 = MX7.tm;
+  if (T7 && T7.chefe != null && T7.base) {
+    const cf0 = T7.chefe,
+      rc = S.rel[cf0] || 500;
+    m.forEach((i) => {
+      const b0 = T7.base[i];
+      if (!b0 || ro[i] == b0) return;
+      const melhor = mx7RSt(i, ro[i]) >= mx7RSt(i, b0) + 4;
+      if (melhor || rc >= 520) ok.push({ w: melhor ? 0.5 : 0, t: `${mx7Nm(cf0)} topou: ${mx7Nm(i)} em ${RL7[ro[i]].ic}` });
+      else cf.push({ a: cf0, b: S.me, w: 1, t: `${mx7Nm(cf0)} não gostou de mexerem em ${mx7Nm(i)}` });
+    });
+  }
   let sf = 0.45;
   if (m.length > 1) {
     const ab = sh.ab != null ? (Q[sh.ab].s.pas + Q[sh.ab].s.atu) / 200 : 0.3,
@@ -1200,7 +1274,18 @@ teamsScr = function () {
   my.forEach((i) => i != S.me && (pref[i] = mx7Pref(i, roles)));
   const ro = {};
   my.forEach((i) => (ro[i] = i == S.me ? roles[0] : pref[i]));
-  MX7.tm = { g, roles, my, pref, ro, sh: { ab: S.me, cl: S.me } };
+  // 11.0 · quem manda na divisão é a capitã: se não for você, a função que ela te deu pode ser negociada
+  const cap = S.t16 && S.t16.caps && my.includes(S.t16.caps[S.tm[S.me]]) ? S.t16.caps[S.tm[S.me]] : null,
+    chefe = cap != null && cap !== S.me ? cap : null;
+  if (chefe != null) {
+    const liv = mx7AutoRoles(my, roles);
+    Object.assign(ro, liv);
+    pref[S.me] = roles.slice().sort((a, b) => mx7RSt(S.me, b) - mx7RSt(S.me, a))[0];
+  }
+  const br = chefe != null ? my.slice().sort((a, b) => Q[b].s.pas + (b === chefe ? 12 : 0) - Q[a].s.pas - (a === chefe ? 12 : 0)) : null;
+  MX7.tm = { g, roles, my, pref, ro, chefe, msg: "", sh: br ? { ab: br[0], cl: br[1] != null ? br[1] : br[0] } : { ab: S.me, cl: S.me } };
+  MX7.tm.base = Object.assign({}, ro); // 16.0: a divisão inicial (da capitã, ou a sugerida) para desfazer e comparar
+  MX7.tm.sh0 = Object.assign({}, MX7.tm.sh);
   const tc = document.getElementById("tcard"); // o letreiro do episódio não cobre a formação
   if (tc) tc.classList.remove("show");
   mx7TmRender();
@@ -1208,38 +1293,50 @@ teamsScr = function () {
 function mx7TmRender() {
   const T = MX7.tm;
   if (!T) return;
+  // 16.0 · tela enxuta: cada card mostra só o atributo de cada função (no próprio botão); todas as escolhas são clicáveis
   const ev = mx7TmEval(T.my, T.ro, T.sh, T.pref),
-    st = [...new Set(T.roles.map((r) => RL7[r].st).filter((s) => s && s != "cap"))],
-    SI = { lip: "🎤", dan: "💃", hum: "😂", atu: "🎭" },
     solo = T.my.length < 2,
-    fp = Math.round(ev.fit * 100);
+    fp = Math.round(ev.fit * 100),
+    mud = T.my.some((i) => T.ro[i] != T.base[i]) || T.sh.ab !== T.sh0.ab || T.sh.cl !== T.sh0.cl,
+    cap = (i) => (S.t16 && S.t16.caps && S.t16.caps[S.tm[i]] === i ? "👑 " : "");
   const card = (i) =>
-    `<div class="mx7t-q${i == S.me ? " me" : ""}">${av(Q[i], 64)}<div class=mx7t-qb><b>${Q[i].n.split(" ").slice(0, 2).join(" ")}${i == S.me ? " (você)" : ""}</b><span class=mx7t-st>${st.map((s) => `${SI[s]}${Q[i].s[s]}`).join(" ")}</span>${T.pref[i] ? `<small>quer ${RL7[T.pref[i]].ic} · ${rl(i)}</small>` : ""}<div class=mx7t-rl>${T.roles.map((r) => `<button type=button class="${T.ro[i] == r ? "on" : ""}" onclick="mx7TmSet(${i},'${r}')" aria-label="${RL7[r].n}" title="${RL7[r].n}">${RL7[r].ic}</button>`).join("")}</div></div></div>`;
+    `<div class="mx7t-q${i == S.me ? " me" : ""}${T.ro[i] != T.base[i] ? " mud" : ""}">${av(Q[i], 56)}<div class=mx7t-qb><b>${cap(i)}${i == S.me ? "Você" : mx7Nm(i)}</b>${i != S.me && T.pref[i] ? `<small>quer ${RL7[T.pref[i]].ic} ${RL7[T.pref[i]].n}</small>` : "<small>&nbsp;</small>"}<div class=mx7t-rl role=radiogroup aria-label="Função de ${i == S.me ? "você" : mx7Nm(i)}">${T.roles
+      .map((r) => {
+        const v = r == "apoio" ? "" : Math.round(mx7RSt(i, r));
+        return `<button type=button role=radio aria-checked=${T.ro[i] == r} class="${T.ro[i] == r ? "on" : ""}" onclick="mx7TmSet(${i},'${r}')" title="${RL7[r].n}${v ? " · " + v : ""}"><i aria-hidden=true>${RL7[r].ic}</i>${v ? `<em>${v}</em>` : ""}</button>`;
+      })
+      .join("")}</div></div></div>`;
   const lines = ev.cf
     .map((c) => `<li class=no>⚠ ${c.t}</li>`)
     .concat(ev.ok.filter((c) => c.w > 0).map((c) => `<li class=ok>✔ ${c.t}</li>`))
-    .slice(0, 5);
-  const others = Object.values(T.g)
-    .filter((m) => !m.includes(S.me))
-    .map((m) => `<span class=mx7t-o>${m.map((i) => Q[i].n.split(" ")[0]).join(" & ")}</span>`)
-    .join("");
-  A.innerHTML = `<div class=mx7t><h2>👥 ${S.fmt[0].toUpperCase() + S.fmt.slice(1)}: monte o seu grupo</h2><p class=mx7t-lg>${T.roles.map((r) => `<span>${RL7[r].ic} ${RL7[r].n}</span>`).join("")}</p>
+    .slice(0, 3);
+  const tit = T.chefe != null ? `${mx7Nm(T.chefe)} é a capitã` : S.fmt == "duplas" ? "A sua dupla: quem faz o quê?" : "Divida as funções";
+  const sub = T.chefe != null ? "Ela já dividiu. Mude o que quiser: cada mudança é uma sugestão sua, e ela reage." : `A prova pede ${RL7[T.roles[0]].ic} ${RL7[T.roles[0]].n} acima de tudo.`;
+  A.innerHTML = `<div class=mx7t><h2>👥 ${tit}</h2><p class=mx7t-cf>${sub}</p>
 <div class=mx7t-grid><div class=mx7t-my>${T.my.map(card).join("")}</div>
 <div class=mx7t-side>${
     solo
       ? `<p class=sm>Sozinha neste grupo: escolha a sua função.</p>`
-      : `<div class=mx7t-sh><b>⭐ Quem brilha</b>${["ab", "cl"].map((k) => `<div class=mx7t-shr><span>${k == "ab" ? "Abertura" : "Clímax"}</span>${T.my.map((i) => `<button type=button class="${T.sh[k] === i ? "on" : ""}" onclick="mx7TmSh('${k}',${i})">${mx7Nm(i)}</button>`).join("")}</div>`).join("")}</div>`
-  }<div class=mx7t-ev><div class=mx7t-bar><span>Encaixe</span><i style="--v:${fp}%"></i><b>${fp}%</b></div><ul>${lines.join("") || "<li>Sem atritos à vista.</li>"}</ul><div class=mx7t-mod>Previsão do grupo <b class=${ev.mod >= 0 ? "ok" : "no"}>${ev.mod > 0 ? "+" : ""}${ev.mod}</b></div></div></div></div>
-${others ? `<p class=mx7t-oth>Outros grupos: ${others}</p>` : ""}<div class=c><button class=btn onclick="mx7TmGo()">🎬 Começar a prova</button></div></div>`;
+      : `<div class=mx7t-sh><b>⭐ Quem brilha</b>${["ab", "cl"].map((k) => `<div class=mx7t-shr role=radiogroup><span>${k == "ab" ? "Abertura" : "Clímax"}</span>${T.my.map((i) => `<button type=button role=radio aria-checked=${T.sh[k] === i} class="${T.sh[k] === i ? "on" : ""}" onclick="mx7TmSh('${k}',${i})">${i == S.me ? "você" : mx7Nm(i)}</button>`).join("")}</div>`).join("")}</div>`
+  }<div class=mx7t-ev><div class=mx7t-bar><span>Encaixe</span><i style="--v:${fp}%"></i><b class=${ev.mod >= 0 ? "ok" : "no"}>${ev.mod > 0 ? "+" : ""}${ev.mod}</b></div><ul>${lines.join("") || "<li>Sem atritos à vista.</li>"}</ul></div></div></div>
+<div class="c mx7t-act">${mud ? `<button class="btn ghost" onclick="mx7TmDes()">↺ Desfazer</button>` : ""}<button class=btn onclick="mx7TmGo()">✔ Confirmar e começar</button></div></div>`;
 }
 function mx7TmSet(i, r) {
-  if (!MX7.tm) return;
-  MX7.tm.ro[i] = r;
+  const T0 = MX7.tm;
+  if (!T0 || !T0.my.includes(i) || !T0.roles.includes(r) || T0.ro[i] == r) return;
+  T0.ro[i] = r;
   typeof snd == "function" && snd("tick");
   mx7TmRender();
 }
+function mx7TmDes() {
+  const T0 = MX7.tm;
+  if (!T0) return;
+  T0.ro = Object.assign({}, T0.base);
+  T0.sh = Object.assign({}, T0.sh0);
+  mx7TmRender();
+}
 function mx7TmSh(k, i) {
-  if (!MX7.tm) return;
+  if (!MX7.tm || !MX7.tm.my.includes(i)) return;
   MX7.tm.sh[k] = i;
   typeof snd == "function" && snd("tick");
   mx7TmRender();
@@ -1259,6 +1356,11 @@ function mx7TmGo() {
       const f = m.reduce((a, i) => a + mx7RSt(i, r2[i]) / 100, 0) / m.length;
       groups[k] = { fit: +f.toFixed(2), mod: Math.round(mx7Cl((f - 0.6) * 25 - cfn * 2.5, -10, 10)) };
     });
+    if (T.chefe != null && T.base) {
+      const n = T.my.filter((i) => T.ro[i] != T.base[i]).length,
+        neg = ev.cf.filter((c) => c.a === T.chefe && c.b === S.me && /mexerem/.test(c.t)).length;
+      if (n) S.rel[T.chefe] = Math.max(0, Math.min(1000, (S.rel[T.chefe] || 500) + (n - neg) * 6 - neg * 10));
+    }
     S.mx7tm = mx7St().tm = {
       ep: S.ep,
       roles,
@@ -1769,7 +1871,6 @@ Object.assign(MG4S, {
     obj: "Cante na altura certa, sustente as barras, respire no 💨 e brilhe no clímax.",
     r: ["Antes: escolha estilo, interpretação e o risco do clímax.", "↑ ↓ trocam a altura da voz: grave, médio, agudo.", "Aperte nas notas, segure nas barras e solte no 💨 para respirar."],
     k: [["↑ ↓", "altura da voz"], ["E", "cantar (segure nas barras)"]],
-    t: [["▲ ▼", "altura da voz"], ["🎤", "cantar (segure)"]],
     demo: "voz7",
     go: "SOLTA A VOZ!",
     rk: ["Voz de diva", "Segurou a nota", "Desafinou geral"],
@@ -1781,7 +1882,6 @@ Object.assign(MG4S, {
     obj: "Monte a rotina e execute cada passo no tempo.",
     r: ["Antes: escolha os blocos. ★★★ vale mais, mas some da tela.", "No 5-6-7-8, decore os passos do bloco.", "Aperte cada seta no tempo e feche com o destaque."],
     k: [["← ↑ ↓ →", "os passos, no tempo"], ["E", "destaque (no drop: segure e solte)"]],
-    t: [["◀ ▲ ▼ ▶", "os passos, no tempo"], ["★", "destaque"]],
     demo: "coreo7",
     go: "CINCO, SEIS, SETE, OITO!",
     rk: ["Coreografia histórica", "Rotina bem dançada", "Tropeçou na rotina"],
@@ -1792,7 +1892,6 @@ Object.assign(MG4S.pose, {
   obj: "Segure para dar intensidade à pose; no flash, ela precisa estar na faixa verde.",
   r: ["A fotógrafa pede um clima: sutil, fierce ou explosiva.", "Segure para subir a intensidade, solte para baixar.", "As lâmpadas da câmera contam até o flash."],
   k: [["E", "segure: intensidade"]],
-  t: [["📸", "segure: intensidade"]],
   demo: "pose7",
 });
 Object.assign(MG4S.papa, {
@@ -1831,27 +1930,11 @@ Object.assign(SKMAP, {
 {
   const gh0 = GH;
   GH = function (k, o) {
-    const t = TOUCH;
-    if (k == "canto7") return `Escolha estilo, interpretação e clímax. Depois ${t ? "▲ ▼" : "↑ ↓"} trocam a altura da voz e ${t ? "🎤" : "E"} canta: aperte nas notas, segure nas barras e solte no 💨.`;
+    if (k == "canto7") return `Escolha estilo, interpretação e clímax. Depois ${"↑ ↓"} trocam a altura da voz e ${"E"} canta: aperte nas notas, segure nas barras e solte no 💨.`;
     if (k == "coreo7") return `Monte a rotina bloco a bloco (★ fácil, ★★★ vale mais e some da tela). Depois aperte cada seta no tempo e feche com o destaque.`;
-    if (k == "pose") return `Segure ${t ? "📸" : "E"} para subir a intensidade da pose e solte para baixar: no flash, ela tem que estar na faixa verde.`;
+    if (k == "pose") return `Segure ${"E"} para subir a intensidade da pose e solte para baixar: no flash, ela tem que estar na faixa verde.`;
     return gh0.apply(this, arguments);
   };
-}
-// controles de toque no painel
-const mx7PadV = () =>
-  TOUCH
-    ? `<div class=gpad style="grid-template-columns:1fr 1fr 1.4fr"><button type=button onpointerdown="event.preventDefault();gKey('arrowup')">▲</button><button type=button onpointerdown="event.preventDefault();gKey('arrowdown')">▼</button><button type=button onpointerdown="event.preventDefault();KEY.mx7h=1;gKey('mx7p')" onpointerup="delete KEY.mx7h" onpointerleave="delete KEY.mx7h" onpointercancel="delete KEY.mx7h">🎤</button></div>`
-    : "";
-const mx7PadHold = (lb) =>
-  TOUCH ? `<div class=gpad style=grid-template-columns:1fr><button type=button onpointerdown="event.preventDefault();KEY.mx7h=1" onpointerup="delete KEY.mx7h" onpointerleave="delete KEY.mx7h" onpointercancel="delete KEY.mx7h">${lb}</button></div>` : "";
-const mx7PadC = () =>
-  TOUCH
-    ? `<div class=gpad style="grid-template-columns:repeat(5,1fr)">${[0, 1, 2, 3].map((l) => `<button type=button onpointerdown="event.preventDefault();gKey('${["arrowleft", "arrowup", "arrowdown", "arrowright"][l]}')">${AR[l]}</button>`).join("")}<button type=button onpointerdown="event.preventDefault();KEY.mx7h=1;gKey('mx7p')" onpointerup="delete KEY.mx7h" onpointerleave="delete KEY.mx7h" onpointercancel="delete KEY.mx7h">★</button></div>`
-    : "";
-{
-  const gp0 = gpadFor;
-  gpadFor = (k, o) => (k == "canto7" ? mx7PadV() : k == "coreo7" ? mx7PadC() : k == "pose" ? mx7PadHold("📸 segurar") : gp0(k, o));
 }
 // demonstrações do cartão (168×96)
 Object.assign(M4DEMO, {

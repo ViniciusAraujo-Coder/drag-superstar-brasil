@@ -68,7 +68,9 @@
     app.prepend(el("arc-mq", `<i>${ic}</i><span>${nm.join(" ")}</span><i>${ic}</i>`));
     me = el("arc-me", "<canvas width=32 height=64></canvas>");
     mgb.before(me);
-    app.append(el("arc-dk", "🕹️<span>FLIPERAMA DA WERK ROOM</span><b></b><b></b><b></b>"));
+    // 10.0: a ordem do jogo fica na mesa do gabinete durante a partida inteira
+    const sp = typeof MG4A != "undefined" && MG4A[k];
+    app.append(el("arc-dk", `🕹️<span>${sp ? sp.obj : "FLIPERAMA DA WERK ROOM"}</span><b></b><b></b><b></b>`));
     me.hidden = !(S && S.qs && Q[S.me]);
     pose(20);
   };

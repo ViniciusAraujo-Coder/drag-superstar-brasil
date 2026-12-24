@@ -45,6 +45,8 @@ function scParts() {
         ["🤝", "Clima com o elenco", c.syn * P, "média das amizades, menos as rivalidades abertas", "syn"],
         ["💞", "Romance", c.cpl * P, "um romance firme (paquera 70+) dá confiança"],
         ["🛡️", "Alianças ativas", c.al * P, "cada aliada ainda na competição ajuda um pouco"],
+        ["👥", "Resultado da equipe", (c.eq || 0) * P, c.eqT || "a nota coletiva puxa todas, para cima ou para baixo"],
+        ["🌟", "Sua contribuição", (c.ct || 0) * P, c.ctT || "o que você fez dentro da equipe"],
         ["🧩", "Critérios da prova", (c.crit || 0) * P, c.critT || "um critério muito fraco pesa; ser regular em tudo ajuda"],
         ["📏", "Limite de vantagens", (c.cap || 0) * P, "ensaio, energia e clima ajudam, mas não ganham a prova sozinhos"],
         ["🧨", "Sabotagem sofrida", c.sbm * P, "alguém mexeu nas suas coisas", "sab"],
@@ -122,7 +124,7 @@ function scPlace() {
     t = (i) => S.res[i].t,
     me = t(S.me),
     tag = S.res[S.me].p || "";
-  const out = [`Você ficou em <b>${pos + 1}º de ${n}</b>${tag ? ` · <span class="pill ${tag}">${tag}</span>` : ""}`];
+  const out = [`Você ficou em <b>${pos + 1}º de ${n}</b>${tag ? ` · <span class="pill ${tag}">${LB[tag] || tag}</span>` : ""}`];
   if (ce().f && pos >= 2) out.push(`Faltaram <b>${(t(o[1]) - me).toFixed(1).replace(".", ",")}</b> pontos para o Top 2`);
   else if (!ce().f && pos > 0) out.push(`Faltaram <b>${(t(o[0]) - me).toFixed(1).replace(".", ",")}</b> pontos para a 1ª colocada`);
   // limite do Bottom: as duas últimas vão ao lip sync (fora da final)

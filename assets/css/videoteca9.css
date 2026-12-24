@@ -100,20 +100,7 @@
 .vt-pw i { width: 12px; height: 12px; border-radius: 50%; background: #ff2d3f; box-shadow: 0 0 14px #ff2d3f; animation: vt-dot 1.8s steps(2) infinite; }
 .vt-off p { position: relative; margin: 0; font-size: 19px; color: #9a8fb4; }
 
-/* ---------- encarte da reprise e etiqueta na escolha da queen ---------- */
-#game[data-mode="full"] #app:has(> .vt-bk) { width: min(1000px, calc(100% - 16px)); padding: 22px; }
-.vt-bk { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 26px; align-items: start; font-family: VT323, monospace; }
-.vt-bk p { margin: 0; }
-.vt-bk-c canvas { display: block; width: 100%; image-rendering: pixelated; box-shadow: 0 0 40px -8px var(--a); }
-.vt-bk h2.vt-bk-n { margin: 4px 0 14px; padding: 0; background: none; box-shadow: none; text-align: left; font: 32px/1 VT323, monospace; color: var(--a); text-shadow: none; }
-.vt-bk ol { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; margin: 0; padding: 0; list-style: none; }
-.vt-bk li { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.vt-bk li .px { width: 48px; height: 48px; margin: 0; border: 0; flex: none; }
-.vt-bk li.win .px { box-shadow: 0 0 0 3px #ffd24a; }
-.vt-bk li b { display: block; font-size: 22px; line-height: 1.05; font-weight: 400; }
-.vt-bk li em { font-style: normal; color: #ffd24a; }
-.vt-bk li small { font-size: 18px; color: #cdb8ec; }
-.vt-bk-b { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+/* ---------- etiqueta na escolha da queen ---------- */
 .vt-tag { padding: 4px 14px; font: 20px/1.1 VT323, monospace; color: #fff; background: #0b0214; border-left: 5px solid var(--a); }
 
 /* ---------- telas menores ---------- */
@@ -128,30 +115,6 @@
   .vt-faces { margin-top: 8px; }
   .vt-act { margin-top: 10px; }
   .vt-act .btn.big { padding: 12px; }
-}
-@media (max-width: 760px) {
-  .vt-sc { padding: 12px 12px calc(8px + env(safe-area-inset-bottom, 0px)); gap: 4px; background: linear-gradient(180deg, #000b 0, #0003 20% 42%, #000d 62%); }
-  .vt-top { flex-direction: column; align-items: flex-start; gap: 8px; padding-right: 0; }
-  .vt-logo canvas { height: 46px; }
-  .vt-tabs { flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
-  .vt-tabs button { flex: none; padding: 7px 10px 8px; font-size: 20px; }
-  .vt-main { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(230px, 1fr) auto; gap: 6px; }
-  .vt-info { height: 40vh; }
-  .vt-name canvas { zoom: 2; }
-  .vt h1.vt-name { margin: 6px 0 8px; }
-  .vt-sub { font-size: 21px; }
-  .vt-info .vt-txt { font-size: 18px; line-height: 1.12; margin-top: 4px; }
-  .vt-faces { margin-top: 8px; gap: 4px; }
-  .vt-faces .px { width: 28px; height: 28px; }
-  .vt-act { margin-top: 10px; gap: 8px; }
-  .vt-act .btn.big { padding: 13px; }
-  .vt-keys { gap: 0 14px; }
-  .vt-k { font-size: 18px; min-height: 34px; }
-  .vt-k.off { margin-left: 0; }
-  .vt-osd { top: 118px; right: 16px; font-size: 32px; }
-  .vt-bk { grid-template-columns: 1fr; }
-  .vt-bk-c { width: 180px; margin: 0 auto; }
-  .vt-bk ol { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   .vt-row, .vt-it, .vt-bx { transition: none; }

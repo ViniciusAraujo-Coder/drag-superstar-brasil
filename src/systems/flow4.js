@@ -50,7 +50,7 @@ function flowEnd(w, l) {
         return null;
       }
     })(),
-    msg = S.spec && me != null && !S.qs.includes(me) && w !== me ? `Você assistiu ao fim da temporada. ${Q[me].n} terminou em ${place}º lugar.` : w === me ? "<b>Você venceu a temporada!</b> Seu nome já está no Mural da Fama." : me === l ? "Você foi <b>vice-campeã</b>. Que final!" : me === t ? "Você ficou em <b>3º lugar</b>. Que temporada!" : place ? `Você terminou em <b>${place}º lugar</b>.` : "",
+    msg = S.spec && me != null && !S.qs.includes(me) && w !== me ? `Você assistiu ao fim da temporada. ${Q[me].n} terminou em ${place}º lugar.` : w === me ? "<b>Você venceu a temporada!</b> Lance a temporada para o seu nome ir ao Mural da Fama." : me === l ? "Você foi <b>vice-campeã</b>. Que final!" : me === t ? "Você ficou em <b>3º lugar</b>. Que temporada!" : place ? `Você terminou em <b>${place}º lugar</b>.` : "",
     slot = (i, k, big) => (i == null || !Q[i] ? "" : `<div class="fe-pl fe-p${k}${i === me ? " fe-me" : ""}">${big ? '<div class=fe-cr aria-hidden="true">👑</div>' : ""}${av(Q[i], big ? 132 : 84, 1)}<b>${Q[i].n}</b><span>${k == 1 ? crownT : k + "º lugar"}</span></div>`);
   A.innerHTML = `<div class=fe><div class=fe-k>${snLbl()}${tm ? " · " + tm : ""}</div><h2 class=fe-h>Fim de temporada</h2><div class=fe-pod>${slot(l, 2)}${slot(w, 1, 1)}${slot(t, 3)}</div><p class=fe-msg>${msg}</p><div class="c fe-bt"><button class=btn onclick=pick()>💋 Nova temporada</button><button class="btn ghost" onclick=allst()>⭐ Montar All Stars</button></div><details class=fe-more><summary>📜 Prêmios e ranking completo</summary>${awd()}${tbl()}</details></div>`;
   try {
@@ -67,7 +67,7 @@ function flowEnd(w, l) {
 .fl-tx h3{margin:2px 0 4px;color:#fff;font-size:clamp(20px,3vw,26px)}
 .fl-k{font:9px/1.6 'Press Start 2P','VT323',monospace;color:#ff2d55;letter-spacing:1px}
 .fl-tx .bye{margin-top:6px}
-@media(max-width:520px){.fl-elim{flex-direction:column;text-align:center}}
+
 .fe{text-align:center}
 .fe-k{font:9px/1.6 'Press Start 2P','VT323',monospace;color:#ffd24a;opacity:.9;letter-spacing:1px}
 .fe-h{margin:6px 0 10px}
@@ -107,7 +107,7 @@ function flowEnd(w, l) {
 // pela ordem em que aparecem no Hall da Fama, dentro do próprio formato.
 function snOld(as) {
   const seen = {};
-  hofl().forEach((x) => { if (!!x.as == !!as && x.sl == null) seen[x.ss || 0] = 1; });
+  hofl().forEach((x) => { if (!!x.as == !!as && x.sl == null && !x.inc) seen[x.ss || 0] = 1; });
   return Object.keys(seen).map(Number).sort((a, b) => a - b);
 }
 // 8.0 · o número novo é o menor que ninguém usa no mesmo formato: nem o Hall da Fama nem os saves guardados
@@ -142,12 +142,14 @@ function snN(x) {
   x = x || S;
   if (!x) return 1;
   if (x.sl != null) return x.sl;
+  if (x.inc) return null; // 15.0: ficou sem final, não tem número
+  if (x === S ? S.pid != null : x.prod != null) return null; // gravada, esperando ir ao ar
   if (x === S && S) {
     // save antigo sem sl: procura a própria temporada no Hall da Fama
     const e = hofl().find((h) => h.ss == S.sn && !!h.as == !!S.as && h.sl != null);
     if (e) return (S.sl = e.sl);
-    // 8.0: save antigo que ainda não está no Hall: ganha agora um número livre (e fica com ele)
-    if (S.qs && !S.mm) return (S.sl = snPeek(S.as, typeof CUR != "undefined" ? CUR : 0));
+    // 14.0: temporada que ainda não foi ao ar não tem número (producao19.js)
+    if (S.qs && !S.mm) return null;
   }
   const ss = x.ss != null ? x.ss : x.sn,
     i = snOld(x.as).indexOf(ss || 0);
@@ -162,25 +164,112 @@ function snFix() {
     [false, true].forEach((as) => {
       const mine = h.filter((x) => !!x.as == as),
         taken = new Set(mine.filter((x) => x.sl != null).map((x) => +x.sl)),
-        old = [...new Set(mine.filter((x) => x.sl == null).map((x) => x.ss || 0))].sort((a, b) => a - b);
+        old = [...new Set(mine.filter((x) => x.sl == null && !x.inc).map((x) => x.ss || 0))].sort((a, b) => a - b);
       old.forEach((ss, i) => {
         let n = taken.has(i + 1) ? 1 : i + 1;
         while (taken.has(n)) n++;
         taken.add(n);
-        mine.forEach((x) => { if ((x.ss || 0) == ss && x.sl == null) { x.sl = n; ch = 1; } });
+        mine.forEach((x) => { if ((x.ss || 0) == ss && x.sl == null && !x.inc) { x.sl = n; ch = 1; } });
       });
     });
     if (ch) localStorage.setItem("dsb_hof", JSON.stringify(h));
   } catch (e) {}
 }
 snFix();
-const snLbl = (x) => ((x || S) && (x || S).as ? "All Stars " : "Temporada ") + snN(x);
-const snTag = (x) => ((x || S) && (x || S).as ? "AS" : "T") + snN(x);
+// 15.0 · ARRUMAR O ARQUIVO (roda uma vez por aparelho, marca dsb_hofv=15)
+// Os números antigos ficaram com buracos (Temporada 26 numa lista de 5). Aqui o Hall da Fama é renumerado na
+// ordem em que as temporadas foram gravadas (S.sn), cada formato com a sua contagem: Temporada 1, 2, 3…
+// e All Stars 1, 2… Só ganha número a temporada que tem campeã. A que ficou sem final (você saiu e não
+// assistiu o resto) continua guardada, sem número, marcada com inc=1: aparece como "Fita sem final".
+// Nada é apagado. Os mesmos números novos vão para as produções (dsb_prod), a audiência (dsb_fran) e os saves.
+function snArruma(forca) {
+  try {
+    if (!forca && localStorage.getItem("dsb_hofv") == "15") return null;
+    const h = hofl(),
+      mapa = {},
+      velho = {},
+      win = (x) => (x.pl || "").includes("Venc"),
+      fmt = (as) => (as ? "a" : "c");
+    let mx = { c: 0, a: 0 };
+    [false, true].forEach((as) => {
+      const ss = [...new Set(h.filter((x) => !!x.as == as).map((x) => x.ss || 0))].sort((a, b) => a - b);
+      let n = 0;
+      ss.forEach((s) => {
+        const L = h.filter((x) => !!x.as == as && (x.ss || 0) == s),
+          ok = L.some(win) && !L.some((x) => x.prod != null && x.sl == null);
+        if (ok) mapa[fmt(as) + s] = ++n;
+        L.forEach((x) => {
+          if (ok) {
+            if (x.sl != null) velho[fmt(as) + x.sl] = velho[fmt(as) + x.sl] || n;
+            x.sl = n;
+            delete x.inc;
+          } else if (x.prod == null) {
+            x.sl = null;
+            x.inc = 1;
+          }
+        });
+      });
+      mx[fmt(as)] = n;
+    });
+    localStorage.setItem("dsb_hof", JSON.stringify(h));
+    const novo = (as, sn) => mapa[fmt(as) + sn];
+    // produções lançadas e registros de audiência
+    let M = null;
+    try { M = JSON.parse(localStorage.getItem("dsb_prod")); } catch (e) {}
+    const porId = {};
+    if (M && M.p) {
+      M.p.forEach((p) => {
+        if (p.sl != null) {
+          const n = novo(p.as, p.sn);
+          if (n) p.sl = n;
+          porId[p.id] = p.sl;
+        }
+      });
+      M.off = { c: mx.c, a: mx.a };
+      localStorage.setItem("dsb_prod", JSON.stringify(M));
+    }
+    let F = null;
+    try { F = JSON.parse(localStorage.getItem("dsb_fran")); } catch (e) {}
+    if (F && F.t) {
+      F.t.forEach((t) => { t.sl = porId[t.prod] != null ? porId[t.prod] : velho[fmt(t.as) + t.sl] || t.sl; });
+      localStorage.setItem("dsb_fran", JSON.stringify(F));
+    }
+    // jogos salvos
+    for (let k = 1; k <= 3; k++) {
+      const d = load(k);
+      if (!d || !d.S || d.S.mm) continue;
+      const n = novo(d.S.as, d.S.sn);
+      if (d.S.sl != null || n) {
+        d.S.sl = n || null;
+        const pre = d.S.a19 && d.S.a19.pre;
+        if (pre && velho[fmt(pre.as) + pre.sl]) pre.sl = velho[fmt(pre.as) + pre.sl];
+        localStorage.setItem(SKY(k), JSON.stringify(d));
+      }
+    }
+    ["dsb_snr", "dsb_sna"].forEach((k, i) => localStorage.setItem(k, i ? mx.a : mx.c));
+    localStorage.setItem("dsb_hofv", "15");
+    return { mapa, mx };
+  } catch (e) {
+    console.error("[snArruma]", e);
+    return null;
+  }
+}
+snArruma();
+const snLbl = (x) => {
+  const n = snN(x);
+  if (n == null && x && x.inc) return (x.as ? "All Stars · " : "") + "Fita sem final";
+  return n == null ? (typeof f19Rot == "function" ? f19Rot(x || S) : "Temporada inédita") :((x || S) && (x || S).as ? "All Stars " : "Temporada ") + n;
+};
+const snTag = (x) => {
+  const n = snN(x);
+  if (n == null && x && x.inc) return "—";
+  return n == null ? "REC" : ((x || S) && (x || S).as ? "AS" : "T") + n;
+};
 {
   const st0 = start;
   start = function () {
     const r = st0.apply(this, arguments);
-    try { if (S && S.sl == null) { S.sl = snNext(S.as); save(); } } catch (e) {}
+    // 14.0: o número oficial só vem no lançamento (producao19.js)
     return r;
   };
   const hf0 = hof;

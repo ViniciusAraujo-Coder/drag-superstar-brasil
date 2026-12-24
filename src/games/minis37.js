@@ -58,11 +58,6 @@ function m37harm(c1, c2) {
 const m37sparks = (W, x, y, n, cols) => {
   for (let i = 0; i < n; i++) W.parts.push({ x: x + R(-10, 10), y: y - R(0, 40), vx: R(-26, 26), vy: R(-36, -6), g: 46, c: P(cols), l: R(0.5, 1.1), k: 1 });
 };
-// botões de toque que seguram a tecla E disparam o onKey (equilíbrio + poses)
-const m37pad = () =>
-  TOUCH
-    ? `<div class=gpad>${[["arrowleft", "◀"], ["arrowup", "▲"], ["arrowdown", "▼"], ["arrowright", "▶"]].map(([k, t]) => `<button type=button onpointerdown="event.preventDefault();gHold('${k}',1);gKey('${k}')" onpointerup="gHold('${k}')" onpointerleave="gHold('${k}')" onpointercancel="gHold('${k}')">${t}</button>`).join("")}</div>`
-    : "";
 // cut-in no estilo do gCut, mas com a roupa da entidade (o2). Devolve false quando termina.
 function m37cut(X, c, e, dt) {
   c.a += dt;
@@ -484,20 +479,32 @@ function gFio(o, cb) {
     PZN = ["Mão na cintura", "Vitória", "Vogue", "Cabelo"];
   const startPose = () => {
     const m = MK[g.mk];
-    g.ph = "pose";
+    // 9.2: chegou na marca → PREPARA (a seta aparece, 0,8 s) → o anel fecha até o alvo → aperte quando encostar.
+    // A nota vem da precisão no alvo, não de reagir na hora; a janela encolhe um pouco a cada marca.
+    g.ph = "ready";
     g.l = Math.floor(Math.random() * 4);
-    g.pw = (1.5 - (S.dif || 0) * 0.08) * (1 + sk * 0.3);
-    g.pt = g.pw;
+    g.pw = Math.max(0.95, (1.7 - g.mk * 0.1 - (S.dif || 0) * 0.06) * (1 + sk * 0.3));
+    g.pc = g.pw * 0.62;
+    g.pe = 0;
+    g.pt = 0.8;
+    g.early = 0;
     me.mov = 0;
     me.pose = 0;
     me.dir = 0;
     if (m.fin) camZoom(1.15, me.x, me.y - 30, g.pw);
   };
   const doPose = (l) => {
+    if (g.ph == "ready") {
+      if (!g.early) gFB(g, "ESPERA O ANEL!", "#ff9f43", 0.6);
+      g.early = 1;
+      return;
+    }
     if (g.ph != "pose") return;
     const m = MK[g.mk],
       ok = l == g.l,
-      v = ok ? Math.round(55 + 45 * (g.pt / g.pw)) : 15;
+      er = Math.abs(g.pe - g.pc) / g.pc,
+      v = ok ? Math.round(Math.max(35, 100 - er * 110)) : 15;
+    g.pq = !ok ? "" : er < 0.15 ? "NO ALVO! " : g.pe < g.pc ? "CEDO · " : "TARDE · ";
     g.poses.push(v);
     me.sfr = PZ[l];
     me.dir = l == 0 ? 1 : l == 3 ? 2 : 0;
@@ -506,7 +513,7 @@ function gFio(o, cb) {
     WD.flash = 0.22;
     snd(ok ? "hit" : "miss");
     if (ok) confetti(WD, 14, me.x - 30, me.x + 30, me.y - 70);
-    gFB(g, !ok ? "POSE TORTA!" : v > 85 ? P(["📸 ICÔNICA!", "📸 CAPA!", "📸 QUE POSE!"]) : "📸 Boa pose!", ok ? "#ffd24a" : "#ff9f43", 0.8);
+    gFB(g, !ok ? "SETA ERRADA: POSE TORTA!" : g.pq + (v > 85 ? P(["📸 ICÔNICA!", "📸 CAPA!", "📸 QUE POSE!"]) : "📸 Boa pose!"), ok ? "#ffd24a" : "#ff9f43", 0.8);
     if (m.fin && ok) {
       gCut("POSE FINAL!", "#ff2bd6", S.me, PZ[l]);
       camZoom(1.3, me.x, me.y - 30, 1.4);
@@ -583,7 +590,7 @@ function gFio(o, cb) {
     },
     top: (X, t, W) => {
       // leque de equilíbrio nas mãos: inclina com o balanço
-      if (g.ph == "walk" || g.ph == "pose") {
+      if (g.ph == "walk" || g.ph == "pose" || g.ph == "ready") {
         const cy = me.y - 33,
           cx = me.x;
         for (let k = -15; k <= 15; k++) {
@@ -600,11 +607,11 @@ function gFio(o, cb) {
     hint: "",
     onKey: (k, e) => {
       const l = GK[k];
-      if (l != null && g.ph == "pose" && g.tt >= 0 && !(e && e.repeat)) doPose(l);
+      if (l != null && (g.ph == "pose" || g.ph == "ready") && g.tt >= 0 && !(e && e.repeat)) doPose(l);
       return 0;
     },
     tap: (x, y) => {
-      if (g.ph == "pose") {
+      if (g.ph == "pose" || g.ph == "ready") {
         const dx = x - me.x,
           dy = y - (me.y - 26);
         return doPose(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 0 : 3) : dy < 0 ? 1 : 2);
@@ -687,11 +694,19 @@ function gFio(o, cb) {
           g.y = m.y;
           startPose();
         }
-      } else if (g.ph == "pose") {
+      } else if (g.ph == "ready") {
         g.pt -= dt;
         g.b *= 1 - dt * 3;
         me.x = 160 + g.b * 24;
         if (g.pt <= 0) {
+          g.ph = "pose";
+          snd("tick");
+        }
+      } else if (g.ph == "pose") {
+        g.pe += dt;
+        g.b *= 1 - dt * 3;
+        me.x = 160 + g.b * 24;
+        if (g.pe >= g.pw) {
           g.poses.push(0);
           gFB(g, "PERDEU A POSE!", "#ff9f43", 0.8);
           snd("miss");
@@ -750,21 +765,47 @@ function gFio(o, cb) {
           bl = g.gs == "blow" || Math.sin(performance.now() / 70) > 0;
         if (bl) txtC(X, s > 0 ? "💨 VENTO ➜" : "⬅ VENTO 💨", v.cw / 2 + s * Math.min(260, v.cw * 0.3), v.mid - 40, g.gs == "warn" ? "#ffd24a" : "#ffffff", 26);
       }
-      if (g.ph == "pose") {
+      // durante o desfile: que lado apertar para voltar ao centro
+      if (g.ph == "walk" && g.tt >= 0 && Math.abs(g.b) > 0.3) {
         const [x, y2] = SP(me.x, me.y - 30),
-          r = 26 + (g.pt / g.pw) * 70;
-        X.lineWidth = 6;
+          s = g.b > 0 ? -1 : 1,
+          bl = Math.sin(performance.now() / 90) > 0 || Math.abs(g.b) < 0.6;
+        if (bl) txtC(X, s < 0 ? "◀" : "▶", x + s * 64, y2, Math.abs(g.b) > 0.6 ? "#ff2d55" : "#ffd24a", 34);
+      }
+      if (g.ph == "ready" || g.ph == "pose") {
+        const [x, y2] = SP(me.x, me.y - 30),
+          R0 = 30,
+          r = g.ph == "ready" ? R0 + 74 : Math.max(8, R0 + 74 * (1 - g.pe / g.pc)),
+          near = g.ph == "pose" && Math.abs(g.pe - g.pc) / g.pc < 0.15;
+        // o alvo fixo
+        X.lineWidth = 4;
         X.strokeStyle = "#12031c";
         X.beginPath();
-        X.arc(x, y2, r, 0, 6.283);
+        X.arc(x, y2, R0, 0, 6.283);
         X.stroke();
-        X.lineWidth = 3;
-        X.strokeStyle = g.pt / g.pw > 0.5 ? "#3ddc97" : "#ffd24a";
+        X.lineWidth = 2;
+        X.strokeStyle = near ? "#3ddc97" : "#ffffff";
+        X.setLineDash([6, 5]);
         X.beginPath();
-        X.arc(x, y2, r, 0, 6.283);
+        X.arc(x, y2, R0, 0, 6.283);
         X.stroke();
-        txtC(X, AR[g.l], x + 70, y2 - 10, "#ffd24a", 44);
-        txtC(X, PZN[g.l], x + 70, y2 + 16, "#ffffff", 18);
+        X.setLineDash([]);
+        // o anel que fecha
+        if (g.ph == "pose") {
+          X.lineWidth = 6;
+          X.strokeStyle = "#12031c";
+          X.beginPath();
+          X.arc(x, y2, r, 0, 6.283);
+          X.stroke();
+          X.lineWidth = 3;
+          X.strokeStyle = near ? "#3ddc97" : "#ffd24a";
+          X.beginPath();
+          X.arc(x, y2, r, 0, 6.283);
+          X.stroke();
+        }
+        const pulse = g.ph == "ready" ? 1 + Math.abs(Math.sin(performance.now() / 120)) * 0.15 : 1;
+        txtC(X, AR[g.l], x + 84, y2 - 6, "#ffd24a", Math.round(44 * pulse));
+        txtC(X, PZN[g.l], x + 84, y2 + 26, "#c9b0ff", 16);
       }
       m37float(X, SP, g.fl, dt);
       gOver(X, g);
@@ -854,6 +895,14 @@ function imHint(hot) {
   }
   return Math.random() < 0.5 ? "" : "Difícil ler essa cena… confie no seu instinto.";
 }
+// 12.0: apresentação e reação esperam a jogadora. Nada de resultado que some sozinho
+function g17Tempo(g, dt) {
+  if (g.ph !== g.ph17) (g.ph17 = g.ph), (g.rd = 0);
+  g.rd += dt;
+}
+function g17Segue(g) {
+  if (/^(setup|react|end|tell)$/.test(g.ph) && g.pt > 1 && g.rd > (g.ph == "react" ? 1.4 : 0.8)) g.pt = 0;
+}
 function gImpro(o, cb) {
   const sk = skf("atu"),
     scn = IMPS[o.sc != null ? o.sc : Math.floor(Math.random() * (IMPS.length - 1))] || IMPS[0],
@@ -867,7 +916,7 @@ function gImpro(o, cb) {
   const beatOf = () => scn.b[g.k];
   const setup = () => {
     g.ph = "setup";
-    g.pt = 3.4;
+    g.pt = 90;
     say("host", "Improviso! Valendo!", 1);
   };
   const beat = () => {
@@ -903,8 +952,10 @@ function gImpro(o, cb) {
     g.ph = "pick";
     g.hot = g.ev && g.k == g.evk ? "vir" : b.hot;
     g.at = 0;
-    g.lim = (6.5 - (S.dif || 0) * 0.4) * (1 + sk * 0.3);
-    g.cards = IMTN.map((tn, k) => ({ x: 40 + k * 80, y: 138, w: 76, h: 50, tn, ic: IMTX[tn][0], lb: IMTX[tn][1], t: b.o[tn], col: IMTX[tn][2] }));
+    // 10.0: tempo para LER as quatro respostas; a primeira rodada é ainda mais calma
+    g.lim = (9 - (S.dif || 0)) * (1 + sk * 0.3) * (g.k == 0 ? 2 : 1.4);
+    // 12.0: ordem sorteada e cartas iguais. O que decide é o que a frase diz, não a cor dela
+    g.cards = IMTN.slice().sort(() => Math.random() - 0.5).map((tn, k) => ({ x: 40 + k * 80, y: 138, w: 76, h: 50, tn, t: b.o[tn], col: "#b98cff" }));
     // 3.8: a resposta não é revelada. Quem tem Atuação/Humor alto "lê" a cena (dica sutil, que pode cobrir duas
     // leituras); com atributos baixos, a leitura é vaga ou nem aparece. A dica só surge depois de um instante:
     // responder antes dela vale o bônus de rapidez.
@@ -914,26 +965,15 @@ function gImpro(o, cb) {
   const choose = (i) => {
     if (g.ph != "pick" || i < 0 || i > 3) return 1;
     const b = beatOf(),
-      tn = IMTN[i],
+      tn = g.cards[i].tn,
       ev = g.ev && g.k == g.evk,
       hot = ev ? "vir" : b.hot;
-    let da = { sim: 6, vir: 9, dra: 6, neg: -4 }[tn],
+    // 12.0: coerência com a cena, atributos, personalidade, tempo e repetição (provas17.js)
+    const R7 = p17Resp({ tn, hot, at: g.at, last: g.last }),
+      tags = [R7.why];
+    let da = Math.round((R7.v - 36) * 0.4),
       dp = { sim: 1, vir: 0, dra: 0, neg: -1 }[tn];
-    const tags = [];
-    if (tn == hot) {
-      da += 12;
-      tags.push("deixa certa!");
-    }
-    if (g.at < 1.8) {
-      da += 4;
-      g.quick++;
-      tags.push("na lata!");
-    }
-    if (tn == g.last) {
-      da -= 7;
-      tags.push("repetiu…");
-    }
-    if (ev) da += tn == "neg" ? -8 : 4;
+    if (g.at >= 1.2 && g.at < 4) g.quick++;
     if (tn == "vir" && g.pm >= 1) dp += 1;
     if (tn == "neg" && g.last == "neg") dp -= 1;
     g.pm = m37cl(g.pm + dp, -3, 3);
@@ -980,7 +1020,7 @@ function gImpro(o, cb) {
     gFB(g, (da >= 15 ? "👏 " : da >= 4 ? "" : "😬 ") + (tags.length ? tags.join(" · ") : da >= 4 ? "Segue a cena…" : "Climão…"), da >= 15 ? "#ffd24a" : da >= 4 ? "#ffffff" : "#ff9f43", 1.3);
     camZoom(1.1 + g.k * 0.07, 163, 100, 2.6);
     g.ph = "react";
-    g.pt = 2.9;
+    g.pt = 90;
     return 1;
   };
   const ending = () => {
@@ -994,7 +1034,7 @@ function gImpro(o, cb) {
     else E = ["FIM DA CENA", "Uma cena… correta. Dava pra ousar mais.", "#ffffff", "mid"];
     g.end = E;
     g.ph = "end";
-    g.pt = 4.2;
+    g.pt = 90;
     me.emo = null;
     pa.emo = null;
     me.sfr = 0;
@@ -1066,17 +1106,19 @@ function gImpro(o, cb) {
     ents: [host, me, pa],
     hint: "",
     onKey: (k) => {
-      if (g.ph != "pick") return GK[k] != null || /^[1-4]$/.test(k) ? 1 : 0;
+      if (g.ph != "pick") return (k == "e" || k == " " || k == "enter") && g17Segue(g), GK[k] != null || /^[1-4]$/.test(k) ? 1 : 0;
       const m = { arrowleft: 0, a: 0, 1: 0, arrowup: 1, w: 1, 2: 1, arrowdown: 2, s: 2, 3: 2, arrowright: 3, d: 3, 4: 3 }[k];
       return m == null ? 0 : choose(m);
     },
     tap: (x, y) => {
       if (g.cards) choose(hitCard(g.cards, x, y));
+      else g17Segue(g);
     },
     tick: (W, dt) => {
       if (gTick(g, dt)) return;
       g.ad += (g.aud - g.ad) * Math.min(1, dt * 3);
       if (g.tt < 0) return;
+      g17Tempo(g, dt);
       if (g.ph == "") setup();
       if (me.jy > 0) me.jy = Math.max(0, me.jy - dt * 22);
       if (pa.jy > 0) pa.jy = Math.max(0, pa.jy - dt * 22);
@@ -1101,7 +1143,7 @@ function gImpro(o, cb) {
           snd("miss");
           say("pa", "…oi? Alguém?", 1);
           g.ph = "react";
-          g.pt = 2.2;
+          g.pt = 90;
         }
       } else if (g.ph == "react") {
         g.pt -= dt;
@@ -1200,15 +1242,15 @@ function gImpro(o, cb) {
           const [sx, sy] = SP(c.x - c.w / 2, c.y),
             w = c.w * u,
             h = c.h * u,
-            fs = Math.max(14, Math.min(18, Math.round(u * 4.6)));
+            fs = Math.max(16, Math.min(26, Math.round(u * 7.4)));
           X.fillStyle = "#12031c";
           X.fillRect(sx - 3, sy - 3, w + 6, h + 6);
           X.fillStyle = c.col;
           X.fillRect(sx, sy, w, h);
           X.fillStyle = "#1d0630";
           X.fillRect(sx + 3, sy + 3, w - 6, h - 6);
-          txtC(X, `${TOUCH ? "" : AR[k] + " "}${c.ic} ${c.lb}`, sx + w / 2, sy + fs + 6, c.col, fs + 2);
-          wrapC(X, c.t, sx + w / 2, sy + fs * 2 + 14, w - 12, fs, "#ffffff");
+          txtC(X, AR[k], sx + w / 2, sy + fs + 4, c.col, fs + 2);
+          wrapC(X, c.t, sx + w / 2, sy + fs * (2) + 12, w - 12, fs, "#ffffff");
         });
       }
       m37float(X, SP, g.fl, dt);
@@ -1231,20 +1273,14 @@ Object.assign(GCTL, { look: "← → prova a peça · E confirma", fio: "← →
 {
   const GH37 = GH;
   GH = function (k, o) {
-    const t = TOUCH;
     return (
       {
-        look: `A cada rodada a arara mostra 4 peças: ${t ? "toque para provar e toque de novo para confirmar" : "← → provam a peça na sua queen e E confirma"}. Escolha as que combinam com o <b>tema</b> (cor da roupa, estampa, peruca e acessório) antes do tempo. No fim, prenda o alfinete no centro da barra para o caimento. Peruca em cor análoga ou complementar à roupa dá bônus.`,
-        fio: `Sua queen desfila sozinha sobre o fio dourado: ${t ? "segure ◀ ▶" : "segure ← →"} para não cair com o vento 💨, os flashes 📸 e as poças 💦. Nas marcas ✖, faça a pose pedida ${t ? "(botões ou toque na direção)" : "com a seta"} antes do círculo fechar!`,
-        impro: `A parceira improvisa e você reage: ${t ? "toque no cartão" : "use as setas (ou 1–4)"} — <b>Sim, e…</b>, <b>Virada!</b>, <b>Drama</b> ou <b>Bloqueia</b>. Leia a deixa, responda rápido e não repita. Cada escolha muda a parceira, a plateia e o final da cena!`,
+        look: `A cada rodada a arara mostra 4 peças: ${"← → provam a peça na sua queen e E confirma"}. Escolha as que combinam com o <b>tema</b> (cor da roupa, estampa, peruca e acessório) antes do tempo. No fim, prenda o alfinete no centro da barra para o caimento. Peruca em cor análoga ou complementar à roupa dá bônus.`,
+        fio: `Sua queen desfila sozinha sobre o fio dourado: ${"segure ← →"} para não cair com o vento 💨, os flashes 📸 e as poças 💦. Nas marcas ✖, faça a pose pedida ${"com a seta"} antes do círculo fechar!`,
+        impro: `A parceira improvisa e você reage: ${"use as setas (ou 1–4)"} para responder. Aceite o que ela trouxe, some alguma coisa e não repita o recurso. Cada escolha muda a parceira, a plateia e o final da cena!`,
       }[k] || GH37(k, o)
     );
   };
-}
-// avatar.js redefiniu gpadFor e perdeu os botões do canto/memo/papa: devolve e acrescenta os novos
-{
-  const gp37 = gpadFor;
-  gpadFor = (k, o) => (k == "canto" ? gpadV() : k == "memo" || k == "papa" ? gpad() : k == "fio" ? m37pad() : k == "look" || k == "impro" ? "" : gp37(k, o));
 }
 // episódios: menos papa/piada/choro repetidos, mais variedade de mecânica
 {

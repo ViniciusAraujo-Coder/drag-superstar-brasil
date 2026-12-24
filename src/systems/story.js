@@ -1101,16 +1101,6 @@ function syRunRec() {
       if (l) (S.lkM = S.lkM || []).push({ fit: l[4], risk: l[2], at: String(l[0]).startsWith("✂️") });
     } catch (e) {}
     const r = lk0.apply(this, arguments);
-    // repetir o mesmo nível de risco três vezes seguidas cansa as juradas (a dica avisa antes)
-    try {
-      const R3 = (S.rwy || []).slice(-2).flatMap((x) => x.risk.slice(-1)).concat((S.lkM || []).slice(-1).map((x) => x.risk));
-      const done = !(S.lkc || []).length; // no baile, só depois do terceiro look
-      if (done && S.lkv != null && R3.length >= 3 && R3.every((x) => x === R3[0]) && S.syRep !== S.ep) {
-        S.syRep = S.ep;
-        S.lkv = Math.max(0, S.lkv - 4);
-        lg(-1, `🥱 As juradas comentam: é o terceiro look ${SYRK[R3[0]]} seguido (−4 no look).`);
-      }
-    } catch (e) {}
     return r;
   };
   const lo0 = look;
@@ -1131,9 +1121,9 @@ function syRunRec() {
 function syAdvice() {
   const q = Q[S.me],
     x = (q.s.pas + q.s.cos) / 2,
-    K = [0.25, 0.35, 0.5],
-    ev = [61, 61.5, 57.5].map((b, k) => b + (x - 60) * K[k]),
-    rg = [[50, 72], [35, 88], [15, 100]].map(([a, b], k) => [Math.round(a + (x - 60) * K[k]), Math.round(b + (x - 60) * K[k])]),
+    L4 = S.l4 || [],
+    fr = (k) => (L4.filter((l) => l[2] == k).sort((a, b) => b[4] - a[4])[0] || [0, {}, k, 0, [0.62, 0.9, 0.85][k]]),
+    ev = [0, 1, 2].map((k) => m17Esp(k, x, fr(k)[4], fr(k)[1])),
     best = ev.indexOf(Math.max(...ev)),
     H = (S.rwy || []).slice(-3),
     th = S.lth || ce().run,
@@ -1142,16 +1132,16 @@ function syAdvice() {
   const last2 = H.slice(-2);
   if (last2.length == 2 && last2.every((h) => h.r < h.avg - 3)) {
     const why = [];
-    if (last2.some((h) => h.fit != null && h.fit < 0.55)) why.push("você vestiu looks fora do tema (o Curinga tira até 12 pontos)");
+    if (last2.some((h) => h.fit != null && h.fit < 0.55)) why.push("você vestiu looks fora do tema");
     if (last2.some((h) => h.risk.includes(2)) && x < 60) why.push(`o 🔥 com a sua média ${Math.round(x)} vira loteria`);
     if (last2.some((h) => h.pose < 0)) why.push("a pose final ficou longe do ✖");
     if (last2.every((h) => !h.glam)) why.push("você não passou na penteadeira (Glam soma direto na passarela)");
     tips.push(`📉 Suas duas últimas passarelas ficaram abaixo da média do elenco (${Math.round(last2[1].r)} × ${Math.round(last2[1].avg)}).${why.length ? " Provável motivo: " + why.slice(0, 2).join("; ") + "." : ""}`);
-  } else if (last2.length == 2 && last2.every((h) => h.rank <= 2)) tips.push("🏆 Duas passarelas seguidas no topo. Para manter: fique 🎯 no tema e varie o risco, as juradas já esperam muito de você.");
-  const R3 = H.flatMap((h) => h.risk.slice(-1));
-  if (R3.length >= 2 && R3.slice(-2).every((r) => r === R3[R3.length - 1])) tips.push(`🔁 Você vestiu dois looks ${SYRK[R3[R3.length - 1]]} seguidos. Um terceiro igual cansa as juradas (−4): hora de inovar.`);
-  // 2) estratégia de risco com a SUA média
-  tips.push(`🎲 ${SYRK.map((n, k) => `${k == best ? "<b>" : ""}${n} ~${Math.round(ev[k])}${k == best ? "</b>" : ""}`).join(" · ")} · 🎯 tema até +18`);
+  } else if (last2.length == 2 && last2.every((h) => h.rank <= 2)) tips.push("🏆 Duas passarelas seguidas no topo. Para manter: fique 🎯 no tema e mude de categoria, as juradas já esperam muito de você.");
+  const cr = m17Hist(S.me).slice(-1)[0];
+  if (cr) tips.push(`🔁 Na última passarela você foi de ${M17C[cr.c][1].toLowerCase()}. Repetir a categoria tira pontos; estrear outra dá.`);
+  // 2) qual risco combina com o SEU talento, nos looks de hoje
+  tips.push(["🛡️ Hoje o seguro é o que mais te protege: capriche no resto.", "⚖️ Com o seu talento, o equilíbrio rende mais do que o susto.", "🔥 Você tem mão para ousar hoje. Só não saia do tema."][best]);
   // 3) atributo/identidade e tema
   if (q.s.cos >= 75 && S.atLook && S.atLook.ep == S.ep) tips.push(`✂️ Sua Costura (${q.s.cos}) brilhou no ateliê: a sua criação está nos manequins${S.atLook.fit ? ` e vale como ${S.atLook.fit >= 0.85 ? "🎯 totalmente no tema" : "👍 dentro do tema"}` : ""}.`);
   else if (q.s.pas >= 80 && q.s.cos < 60) tips.push(`💃 Sua Passarela (${q.s.pas}) é a sua assinatura e segura um look simples; a pose final no ✖ vale até ±6.`);
@@ -1218,12 +1208,13 @@ function syWeek() {
   st.insertAdjacentHTML(
     "beforeend",
     // resumo em uma olhada: colocação + o que ajudou/pesou + 1 dica; o detalhe fica recolhido
-    `<div class="pan pop syrep"><b>📋 Sua semana</b> ${tag ? `<span class="pill ${tag}">${tag}</span>` : ""} <span class=sm>${pos}º de ${o.length} · temporada ${r1}º${r1 < r0 ? ` <span style=color:#3ddc97>▲${r0 - r1}</span>` : r1 > r0 ? ` <span style=color:#ff2d55>▼${r1 - r0}</span>` : ""}</span>
+    // 15.1: uma linha só; o resto abre no clique
+    `<details class="pan pop syrep"><summary><b>📋 Sua semana</b> ${tag ? `<span class="pill ${tag}">${LB[tag] || tag}</span>` : ""} <span class=sm>${pos}º de ${o.length} · temporada ${r1}º${r1 < r0 ? ` <span style=color:#3ddc97>▲${r0 - r1}</span>` : r1 > r0 ? ` <span style=color:#ff2d55>▼${r1 - r0}</span>` : ""}</span></summary>
 <div class=chips style="justify-content:flex-start;margin-top:4px">${good.map((r) => `<span class=chip style=background:#3ddc97>${r[0]} ${r[1]} +${r[2].toFixed(1)}</span>`).join("")}${bad.map((r) => `<span class=chip style=background:#ff9f43>${r[0]} ${r[1]} ${r[2].toFixed(1)}</span>`).join("")}</div>
-${tip ? `<p class=sm>🎯 ${tip}</p>` : ""}<details><summary class=sm>Mais detalhes</summary><div class=syg>
+${tip ? `<p class=sm>🎯 ${tip}</p>` : ""}<div class=syg>
 <div><h4>🎓 Seus atributos</h4>${att.map((t) => `<p class=sm>${t}</p>`).join("")}</div>
 <div><h4>📣 Público e elenco</h4><p class=sm>Fama ${f1}${f0 != null ? ` (${f1 - f0 >= 0 ? "+" : ""}${f1 - f0})` : ""} · ${fr}º no termômetro</p><p class=sm>🤝 ${al} aliada${al == 1 ? "" : "s"} · 🔥 ${rv} desafeto${rv == 1 ? "" : "s"}</p>${reac}</div>
-</div></details></div>`,
+</div></details>`,
   );
 }
 
@@ -1274,13 +1265,8 @@ function syGPlan() {
       return C[0] || null;
     };
     const o = {};
-    if (x && bad(x[0], null)) {
-      const c = pick(SYCAT.x, x[0], m && m[0], []) || pick(SYCAT.m, x[0], m && m[0], []);
-      if (c) {
-        o.xk = c.k;
-        x = c.k;
-      }
-    }
+    // 15.1: a prova principal NUNCA troca de jogo: o jogo é feito para ela (nome, briefing, dicas e júri
+    // falam dele). Antes o rodízio trocava, e a "Design Challenge" virava maquiagem. Só a mini gira.
     if (m && bad(m[0], x && x[0])) {
       const c = pick(SYCAT.m, m[0], x && x[0], []);
       if (c) {
@@ -1306,8 +1292,7 @@ function syGApply() {
   const o = S.gPlan && S.gPlan[S.ep],
     e = EPOOL[S.epi[S.ep]];
   if (!o || !e) return;
-  if (o.mk) e.mk = o.mk;
-  if (o.xk) e.xk = o.xk;
+  if (o.mk) e.mk = o.mk; // o.xk de saves antigos é ignorado: a prova principal não troca de jogo
   if (o.mi) e.mi = o.mi;
 }
 {
@@ -1392,11 +1377,11 @@ lipGame = function (opp, title, hdr, n, cb) {
   const m = lipPick(),
     help = {
       danca: GH("danca") + skTxt("danca"),
-      canto: `<b>Dublagem:</b> ${TOUCH ? "segure ▲ subir / ▼ descer" : "segure ▲/▼ (ou W/S)"} para manter o microfone na linha dourada da letra.`,
+      canto: `<b>Dublagem:</b> ${"segure ▲/▼ (ou W/S)"} para manter o microfone na linha dourada da letra.`,
       tips: `<b>Domine a Plateia:</b> ande até o setor que está pedindo e faça o gesto que ele quer (▲, ▼ ou E).`,
-      memo: `<b>Espelho:</b> a coreógrafa mostra os passos; repita a sequência inteira ${TOUCH ? "tocando nas direções" : "com as setas"}.`,
+      memo: `<b>Espelho:</b> a coreógrafa mostra os passos; repita a sequência inteira ${"com as setas"}.`,
     }[m];
-  A.innerHTML = `<div class=dhd>💋 ${hdr}</div><p class=sm>Contra ${Q[opp].n}. ${help}<br>⭐ Aqui conta a sua habilidade de <b>Lip Sync</b> (${Q[S.me].s.lip}).</p>${m == "danca" || m == "memo" ? gpad() : m == "canto" ? gpadV() : gpadFor("tips")}`;
+  A.innerHTML = `<div class=dhd>💋 ${hdr}</div><p class=sm>Contra ${Q[opp].n}. ${help}<br>⭐ Aqui conta a sua habilidade de <b>Lip Sync</b> (${Q[S.me].s.lip}).</p>`;
   // o jogo é chamado direto (fora de GAMES): avisa ao motor qual jogo é, senão o "Como jogar", a categoria e a câmera ficam com o jogo anterior
   const go = (f, o) => {
     try { GFX.k = m; GFX.o = o; } catch (e) {}
@@ -1534,8 +1519,6 @@ Object.assign(MUSK, { mini: "prep", unt: "unt", ftalk: "finale", recap: "cine", 
     return k == "atelie" ? "atelie38:" + ((o && o.v) || "") : tk0(k, o);
   };
   ["lixo", "ball", "cozinha", "marca", ""].forEach((v) => (GTUT_V["atelie38:" + v] = GTUT.atelie));
-  const gp0 = gpadFor;
-  gpadFor = (k, o) => (k == "atelie" && TOUCH ? gpadV() : gp0(k, o));
 }
 
 // ---------- estilos ----------

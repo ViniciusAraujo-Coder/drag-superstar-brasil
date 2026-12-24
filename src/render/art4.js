@@ -19,7 +19,7 @@ function head5(o, view, ok) {
   const COL = base.COL.slice(),
     REG = Uint8Array.from(base.REG);
   try {
-    hairPaint4(o, view, COL, REG, W, H);
+    if (o.civ || typeof cabelo28 != "function") hairPaint4(o, view, COL, REG, W, H); // 21.0: queens já vêm pintadas de cabelo28.js
   } catch (e) {
     console.error("cabelo 4.0", e);
     return base;
@@ -37,7 +37,8 @@ function hairPaint4(o, view, COL, REG, W, H) {
     side = view == 1,
     back = view == 3;
   const ws = I("ws"),
-    wt = ws == 10 || ws == 3 ? 1 : I("wt"),
+    H27 = typeof HAIR27 == "number" ? HAIR27 : 99, // 19.3: as perucas novas têm desenho próprio; a textura crespa só vale nos cachos gigantes
+    wt = ws == 10 || ws == 3 || ws == H27 + 3 ? 1 : ws >= H27 ? (I("wt") == 2 ? 2 : 0) : I("wt"),
     hc = OP.wc[1][I("wc")],
     sk = OP.k[1][I("k")];
   const curly = [2, 3, 10, 15].includes(ws) || wt == 1,
@@ -72,7 +73,7 @@ function hairPaint4(o, view, COL, REG, W, H) {
   // (antes o volume de trás era espremido até a borda do quadro e virava uma placa de 12 px atrás da cabeça)
   if (side) {
     const XB = 19,
-      big = curly || [2, 3, 10, 15, 5].includes(ws),
+      big = curly || [2, 3, 10, 15, 5, H27].includes(ws),
       EH = big ? 8 : 5;
     const ext = (y) => {
       let m = -1;

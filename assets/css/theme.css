@@ -186,11 +186,6 @@ h2 {
     background: var(--pk);
   }
 }
-@media (max-width: 700px) {
-  .htrk {
-    display: none;
-  }
-}
 
 /* ---------- abertura ---------- */
 #game[data-mode="title"] #app {
@@ -718,15 +713,6 @@ button.chm.on {
 .crw p {
   margin: 4px 0;
 }
-@media (max-width: 520px) {
-  .crw {
-    flex-direction: column;
-    text-align: center;
-  }
-  .crw h1 {
-    text-align: center;
-  }
-}
 
 /* ---------- barra inferior ---------- */
 #bar {
@@ -904,14 +890,6 @@ button.chm.on {
 .sc-open {
   margin-left: 8px;
 }
-@media (max-width: 560px) {
-  .sc-top {
-    flex-direction: column;
-  }
-  .sc-row {
-    grid-template-columns: 22px 1fr 60px 46px;
-  }
-}
 
 /* ================= TRAJETÓRIAS (4.0): o caminho de cada queen até a final =================
    Uma luz por episódio. Ouro = venceu, rosa = top, ponto discreto = salva, lilás = quase,
@@ -956,12 +934,12 @@ button.chm.on {
 .tl-n.todo::before { background: repeating-linear-gradient(90deg, #5a2a80 0 4px, #0000 4px 8px); }
 .tl-n > b { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; width: 22px; height: 22px; font: 18px/1 VT323, monospace; color: #fff; background: #3a2a52; border: 2px solid #000; }
 .tl-n.win > b { width: 26px; height: 26px; background: linear-gradient(#ffe27a, #ffd24a 50%, #e8a91a); color: #14031f; font-size: 15px; box-shadow: none; }
-.tl-n.top > b { background: #ff2bd6; color: #fff; font-size: 14px; }
-.tl-n.safe > b { width: 12px; height: 12px; background: #8a7aa8; }
-.tl-n.low > b { width: 18px; height: 18px; background: #b9a4ff; color: #14031f; font-size: 12px; }
-.tl-n.btm > b { background: #ff2d55; font-size: 13px; box-shadow: none; }
-.tl-n.out > b { background: #000; color: #ff2d55; border-color: #ff2d55; font-size: 15px; }
-.tl-n.brz > b { background: #c98a4a; color: #14031f; font-size: 11px; width: 26px; }
+.tl-n.top > b { background: #2f8fd4; color: #fff; font-size: 14px; }
+.tl-n.safe > b { width: 12px; height: 12px; background: #5a4f6a; color: #f0e8ff; }
+.tl-n.low > b { width: 18px; height: 18px; background: #c06a1a; color: #fff; font-size: 12px; }
+.tl-n.btm > b { background: #c8213f; font-size: 13px; box-shadow: none; }
+.tl-n.out > b { background: #2a2230; color: #8a7a9a; border-color: #8a7a9a; font-size: 15px; }
+.tl-n.brz > b { background: #2f8fd4; color: #fff; font-size: 11px; width: 26px; }
 .tl-n.none > b { width: 10px; height: 10px; background: transparent; border: 2px dashed #5a2a80; }
 .tl-n.todo > b { width: 10px; height: 10px; background: #14031f; border: 2px solid #5a2a80; }
 .tl-n.off > b { width: 6px; height: 6px; background: #2a1440; border: 0; }
@@ -977,6 +955,8 @@ button.chm.on {
 .tl-track.big .tl-n.win > b { width: 30px; height: 30px; font-size: 17px; }
 .tl-track.big .tl-n.safe > b { width: 14px; height: 14px; margin: 6px 0; }
 .tl-track.big .tl-n.low > b { width: 20px; height: 20px; margin: 3px 0; }
+/* 14.5: no cartão grande cada semana mostra a palavra (VIT, ALTA, OK, BAIXA, RISCO, FORA) */
+.tl-track.big .tl-n:not(.todo):not(.none):not(.off) > b { width: auto; min-width: 36px; height: 20px; margin: 3px 0; padding: 0 4px; border-radius: 3px; font-size: 13px; }
 .tl-track.big .tl-n.todo > b, .tl-track.big .tl-n.none > b { width: 12px; height: 12px; margin: 7px 0; }
 .tl-track.big .tl-n.off > b { margin: 10px 0; }
 .tl-track.big .tl-n > small { margin-top: auto; font-size: 14px; color: #8f7cad; line-height: 1; }
@@ -1031,20 +1011,6 @@ button.chm.on {
 .tl-leg .tl-n::before { display: none; }
 .tl-leg .tl-n > b { width: 18px; height: 18px; font-size: 12px; box-shadow: none; }
 .tl-leg .tl-n.safe > b { width: 10px; height: 10px; }
-@media (max-width: 760px) {
-  .tl-wrap { grid-template-columns: minmax(0, 1fr); gap: 10px; }
-  .tl-side { position: static; order: -1; }
-  .tl-row0 { grid-template-columns: 32px minmax(0, 1fr); gap: 6px; padding: 0 6px 4px 6px; }
-  .tl-row0 > span { visibility: hidden; }
-  .tl-q { grid-template-columns: 32px minmax(0, 1fr); gap: 6px; padding: 4px; }
-  .tl-q .tl-nm { display: none; }
-  .tl-n > b { width: 18px; height: 18px; font-size: 11px; }
-  .tl-n.win > b { width: 22px; height: 22px; font-size: 13px; }
-  .tl-n.safe > b { width: 10px; height: 10px; }
-  .tl-n.low > b { width: 15px; height: 15px; }
-  .tl-track.big .tl-n > b { width: 22px; height: 22px; font-size: 13px; }
-  .tl-track.big .tl-n.win > b { width: 26px; height: 26px; }
-}
 
 /* ================= A PERGUNTA DA MADAME (3.9) ================= */
 .pg-q{border-color:#ff2d55;box-shadow: 3px 3px 0 #000, inset 0 0 0 2px #8a1030}
@@ -1058,7 +1024,7 @@ button.chm.on {
 #pgl:empty{display:none}
 
 /* CENAS CINEMATOGRÁFICAS (3.10) */
-#game.cine #app,#game.cine #hud,#game.cine #whint,#game.cine #tctl,#game.cine #tcard,#game.cine #m{visibility:hidden}
+#game.cine #app,#game.cine #hud,#game.cine #whint,#game.cine #tcard,#game.cine #m{visibility:hidden}
 #game.cine #bar{opacity:.35;pointer-events:none}
 #cinebar{position:absolute;z-index:30;right:max(12px,env(safe-area-inset-right,0px));bottom:calc(var(--barh,60px) + 8px);display:flex;align-items:center;gap:8px;background:#0b0214d8;border:2px solid #000;box-shadow: 0 0 0 2px var(--gd,#ff2bd6);padding:4px 8px}
 #cinebar[hidden]{display:none}

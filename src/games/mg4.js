@@ -11,40 +11,40 @@
 
 // ---------- 1. fichas dos jogos ----------
 // ic ícone · n nome · cat categoria (GCAT) · obj objetivo (1 linha) · r regras (só na 1ª vez)
-// k controles no teclado [[teclas, ação]] · t controles no toque · demo animação · go grito de largada
+// k controles no teclado [[teclas, ação]] · demo animação · go grito de largada
 // rk títulos do resultado [alto, médio, baixo]
 const MG4S = {
-  danca: { ic: "🎵", n: "Dança no Ritmo", cat: "ritmo", obj: "Aperte a seta quando ela encostar na linha dourada.", r: ["As setas descem pelas 4 trilhas no ritmo da música.", "Quanto mais perto da linha, mais pontos.", "Acertos seguidos viram combo."], k: [["← ↑ ↓ →", "a seta da trilha"]], t: [["◀ ▲ ▼ ▶", "no tempo"]], demo: "setas", go: "SOLTA O SOM!", rk: ["Rainha do Ritmo", "No compasso", "Dois pés esquerdos"] },
-  canto: { ic: "🎤", n: "Cante Afinada", cat: "ritmo", obj: "Mantenha o microfone dentro da faixa verde da melodia.", r: ["A linha dourada é a melodia: ela sobe e desce.", "Segure para mover o microfone.", "Ficar muito tempo no tom vale brilho extra."], k: [["↑ ↓", "segure para subir ou descer"]], t: [["▲ ▼", "segure para subir ou descer"]], demo: "melodia", go: "SOLTA A VOZ!", rk: ["Afinadíssima", "Quase no tom", "Desafinou geral"] },
-  memo: { ic: "🪞", n: "Coreografia Espelho", cat: "memoria", obj: "Repita os passos da coreógrafa na mesma ordem.", r: ["Ela mostra os passos, um de cada vez.", "Depois é a sua vez: repita tudo.", "Cada rodada fica mais longa."], k: [["← ↑ ↓ →", "repetir os passos"]], t: [["◀ ▲ ▼ ▶", "repetir os passos"]], demo: "espelho", go: "CINCO, SEIS, SETE, OITO!", rk: ["Memória de elefanta", "Pegou o jeito", "Esqueceu o passo"] },
-  papa: { ic: "📷", n: "Paparazzi", cat: "reflexo", obj: "Vire para a câmera que pisca antes do clique.", r: ["Quatro câmeras cercam você.", "A que vai disparar pisca em vermelho.", "Virar rápido rende foto melhor."], k: [["← ↑ ↓ →", "virar para a câmera"]], t: [["◀ ▲ ▼ ▶", "virar para a câmera"]], demo: "cameras", go: "SORRIA!", rk: ["Capa de revista", "Foto boa", "Saiu tremida"] },
-  pose: { ic: "📸", n: "Foto Relâmpago", cat: "reflexo", obj: "Faça a pose pedida quando o círculo fechar.", r: ["Um círculo fecha em volta de você.", "A seta mostra a pose pedida.", "Acerte no instante do clique."], k: [["← ↑ ↓ →", "a pose pedida"]], t: [["toque", "na direção da pose"]], demo: "anel", go: "CLICK!", rk: ["Musa do flash", "Fotogênica", "Olhos fechados"] },
-  salto: { ic: "👠", n: "Corrida do Salto 15", cat: "habilidade", obj: "Pule os obstáculos e pegue as estrelas no ar.", r: ["Sua queen corre sozinha.", "Segure o pulo para ir mais alto.", "Aperte antes de pousar para emendar outro pulo."], k: [["↑ / E", "pular (segure = mais alto)"]], t: [["toque", "pular (segure = mais alto)"]], demo: "corrida", go: "CORRE!", rk: ["Salto de ouro", "Chegou inteira", "Beijou o chão"] },
-  luz: { ic: "💡", n: "Ensaio de Luz", cat: "habilidade", obj: "Fique dentro do holofote e pose no flash.", r: ["O holofote passeia pelo palco.", "A fotógrafa conta 3, 2, 1…", "Pose no POSE!, dentro da luz."], k: [["← ↑ ↓ →", "andar na luz"], ["E", "pose no flash"]], t: [["toque no chão", "andar"], ["toque na queen", "pose"]], demo: "holofote", go: "LUZ!", rk: ["Nasceu pra luz", "Meia-luz", "Ficou no escuro"] },
-  fio: { ic: "⚖️", n: "Passarela no Fio", cat: "habilidade", obj: "Equilibre-se no fio e pose nas marcas.", r: ["Ela desfila sozinha sobre o fio dourado.", "Vento, flashes e poças tiram o equilíbrio.", "Nas marcas, faça a pose pedida."], k: [["← →", "segure para equilibrar"], ["setas", "pose nas marcas"]], t: [["◀ ▶", "segure para equilibrar"]], demo: "fio", go: "EQUILIBRA!", rk: ["Equilíbrio de seda", "Balançou, mas não caiu", "Caiu do fio"] },
-  atelie: { ic: "✂️", n: "Ateliê", cat: "criacao", obj: "Crie o look por etapas: molde, material, cor, corte, costura e acabamento.", r: ["Cada escolha conta: tema, combinação e custo.", "O orçamento é curto: material nobre custa caro.", "Corte em cima da linha e costure nos pontos."], k: [["← →", "escolher"], ["E", "confirmar · costurar"], ["↑ ↓", "segure: tesoura"]], t: [["toque", "escolher · costurar"], ["▲ ▼", "segure: tesoura"]], demo: "costura", vk: "atelie41", go: "AGULHA NA MÃO!", rk: ["Alta-costura", "Costura honesta", "Linha embolada"] },
-  make: { ic: "💄", n: "Maquiagem", cat: "criacao", obj: "Pincele quando o pincel passar no círculo verde.", r: ["O pincel passeia pelo rosto.", "Cada toque no lugar certo vale ponto.", "Fora do círculo, borra."], k: [["E", "pincelar"]], t: [["toque", "pincelar"]], demo: "pincel", go: "PINCEL NA MÃO!", rk: ["Pele de porcelana", "Make honesta", "Borrou tudo"] },
-  look: { ic: "👗", n: "Look Relâmpago", cat: "criacao", obj: "Monte o look do tema peça por peça, contra o relógio.", r: ["A cada rodada a arara mostra 4 opções: a peça aparece em você na hora.", "Combine com o tema e com as cores que já escolheu.", "No fim, prenda o alfinete no centro para o caimento."], k: [["← →", "provar a peça"], ["E", "confirmar / alfinete"]], t: [["toque na peça", "provar; toque de novo para confirmar"]], demo: "arara", go: "VAMOS VESTIR!", rk: ["Look do ano", "Look correto", "Look duvidoso"] },
-  novela: { ic: "🎬", n: "Novela das 9", cat: "atuacao", obj: "Reaja com a emoção pedida antes do tempo acabar.", r: ["A colega solta a fala bombástica.", "A diretora pede uma emoção.", "Reaja rápido e certo."], k: [["← ↑ ↓ →", "fúria · choque · choro · tapa"]], t: [["toque", "na emoção"]], demo: "emocao", go: "AÇÃO!", rk: ["Vilã das nove", "Atriz de apoio", "Canastrona"] },
-  cena: { ic: "🎬", n: "Cena de Novela", cat: "atuacao", obj: "Chegue na marca ✚ e reaja à fala com a emoção certa.", r: ["Corra até a marcação no chão.", "A parceira diz a fala.", "Escolha a emoção que combina com ela."], k: [["← ↑ ↓ →", "andar"], ["← ↑ ↓ →", "escolher a emoção"]], t: [["toque no chão", "andar"], ["toque no cartão", "emoção"]], demo: "cena", go: "AÇÃO!", rk: ["Digna de prêmio", "Segurou a cena", "Canastrona"] },
-  piada: { ic: "🎙️", n: "Piada no Tempo", cat: "atuacao", obj: "Escolha a piada e solte com o marcador na zona verde.", r: ["Segura é fácil; pesada vale mais.", "O marcador vai e volta.", "Solte dentro da zona verde."], k: [["← ↑ →", "segura · afiada · pesada"], ["E", "soltar"]], t: [["toque", "escolher e soltar"]], demo: "piada", go: "SOLTA A PIADA!", rk: ["Lendária", "Arrancou risadas", "Só grilos"] },
-  talk: { ic: "🛋️", n: "Sofá da Tina", cat: "decisao", obj: "Leia o humor da Tina e responda no tom certo.", r: ["Antes da pergunta, veja como ela está.", "O humor dela diz qual tom funciona.", "Repetir o mesmo tom cansa."], k: [["← ↑ ↓ →", "escolher a resposta"]], t: [["toque", "na resposta"]], demo: "sofa", go: "NO AR!", rk: ["Dona do sofá", "Conversa boa", "Climão total"] },
-  impro: { ic: "🎭", n: "Improviso", cat: "decisao", obj: "Leia a deixa da parceira e reaja rápido.", r: ["A parceira improvisa uma deixa.", "Responda antes do tempo acabar.", "Não repita a mesma reação."], k: [["← ↑ ↓ →", "Sim, e… · Virada · Drama · Bloqueia"]], t: [["toque", "no cartão"]], demo: "sofa", go: "IMPROVISA!", rk: ["Gênio do improviso", "Segurou a cena", "Travou"] },
-  stand: { ic: "😂", n: "Domine a Plateia", cat: "decisao", obj: "Vá até o setor que pede e entregue o número certo.", r: ["Cada setor mostra o que quer agora.", "A paciência deles acaba: seja rápida.", "Chato em pé? Corte com a tecla pedida."], k: [["← →", "andar até o setor"], ["↑", "deboche"], ["↓", "fofura"], ["E", "caras e bocas"]], t: [["◀ ▶", "andar"], ["▲ ▼ E", "o número pedido"]], demo: "plateia", go: "MICROFONE ABERTO!", rk: ["Plateia no chão", "Algumas risadas", "Vaias"] },
-  tips: { ic: "💃", n: "Plateia em Êxtase", cat: "decisao", obj: "Vá até o setor que pede e entregue o gesto certo.", r: ["Cada setor pede um gesto.", "A paciência deles acaba: seja rápida.", "Chato em pé? Corte com a tecla pedida."], k: [["← →", "andar até o setor"], ["↑", "cabelo"], ["↓", "death drop"], ["E", "tcharam"]], t: [["◀ ▶", "andar"], ["▲ ▼ E", "o gesto pedido"]], demo: "plateia", go: "DUBLA!", rk: ["Plateia em êxtase", "Animou a galera", "Plateia fria"] },
+  danca: { ic: "🎵", n: "Dança no Ritmo", cat: "ritmo", obj: "Aperte a seta quando ela encostar na linha dourada.", r: ["As setas descem pelas 4 trilhas no ritmo da música.", "Quanto mais perto da linha, mais pontos.", "Acertos seguidos viram combo."], k: [["← ↑ ↓ →", "a seta da trilha"]], demo: "setas", go: "SOLTA O SOM!", rk: ["Rainha do Ritmo", "No compasso", "Dois pés esquerdos"] },
+  canto: { ic: "🎤", n: "Cante Afinada", cat: "ritmo", obj: "Mantenha o microfone dentro da faixa verde da melodia.", r: ["A linha dourada é a melodia: ela sobe e desce.", "Segure para mover o microfone.", "Ficar muito tempo no tom vale brilho extra."], k: [["↑ ↓", "segure para subir ou descer"]], demo: "melodia", go: "SOLTA A VOZ!", rk: ["Afinadíssima", "Quase no tom", "Desafinou geral"] },
+  memo: { ic: "🪞", n: "Coreografia Espelho", cat: "memoria", obj: "Repita os passos da coreógrafa na mesma ordem.", r: ["Ela mostra os passos, um de cada vez.", "Depois é a sua vez: repita tudo.", "Cada rodada fica mais longa."], k: [["← ↑ ↓ →", "repetir os passos"]], demo: "espelho", go: "CINCO, SEIS, SETE, OITO!", rk: ["Memória de elefanta", "Pegou o jeito", "Esqueceu o passo"] },
+  papa: { ic: "📷", n: "Paparazzi", cat: "reflexo", obj: "Vire para a câmera que pisca antes do clique.", r: ["Quatro câmeras cercam você.", "A que vai disparar pisca em vermelho.", "Virar rápido rende foto melhor."], k: [["← ↑ ↓ →", "virar para a câmera"]], demo: "cameras", go: "SORRIA!", rk: ["Capa de revista", "Foto boa", "Saiu tremida"] },
+  pose: { ic: "📸", n: "Foto Relâmpago", cat: "reflexo", obj: "Faça a pose pedida quando o círculo fechar.", r: ["Um círculo fecha em volta de você.", "A seta mostra a pose pedida.", "Acerte no instante do clique."], k: [["← ↑ ↓ →", "a pose pedida"]], demo: "anel", go: "CLICK!", rk: ["Musa do flash", "Fotogênica", "Olhos fechados"] },
+  salto: { ic: "👠", n: "Corrida do Salto 15", cat: "habilidade", obj: "Pule os obstáculos e pegue as estrelas no ar.", r: ["Sua queen corre sozinha.", "Segure o pulo para ir mais alto.", "Aperte antes de pousar para emendar outro pulo."], k: [["↑ / E", "pular (segure = mais alto)"]], demo: "corrida", go: "CORRE!", rk: ["Salto de ouro", "Chegou inteira", "Beijou o chão"] },
+  luz: { ic: "💡", n: "Ensaio de Luz", cat: "habilidade", obj: "Fique dentro do holofote e pose no flash.", r: ["O holofote passeia pelo palco.", "A fotógrafa conta 3, 2, 1…", "Pose no POSE!, dentro da luz."], k: [["← ↑ ↓ →", "andar na luz"], ["E", "pose no flash"]], demo: "holofote", go: "LUZ!", rk: ["Nasceu pra luz", "Meia-luz", "Ficou no escuro"] },
+  fio: { ic: "⚖️", n: "Passarela no Fio", cat: "habilidade", obj: "Equilibre-se no fio e pose nas marcas.", r: ["Ela desfila sozinha sobre o fio dourado.", "Vento, flashes e poças tiram o equilíbrio.", "Na marca, a seta aparece: aperte quando o anel encostar no alvo."], k: [["← →", "segure para equilibrar"], ["← ↑ ↓ →", "a seta pedida, no alvo"]], demo: "fio", go: "EQUILIBRA!", rk: ["Equilíbrio de seda", "Balançou, mas não caiu", "Caiu do fio"] },
+  atelie: { ic: "✂️", n: "Ateliê", cat: "criacao", obj: "Crie o look por etapas: molde, material, cor, corte, costura e acabamento.", r: ["Cada escolha conta: tema, combinação e custo.", "O orçamento é curto: material nobre custa caro.", "Corte em cima da linha e costure nos pontos."], k: [["← →", "escolher"], ["E", "confirmar · costurar"], ["↑ ↓", "segure: tesoura"]], demo: "costura", vk: "atelie41", go: "AGULHA NA MÃO!", rk: ["Alta-costura", "Costura honesta", "Linha embolada"] },
+  make: { ic: "💄", n: "Maquiagem", cat: "criacao", obj: "Pincele quando o pincel passar no círculo verde.", r: ["O pincel passeia pelo rosto.", "Cada toque no lugar certo vale ponto.", "Fora do círculo, borra."], k: [["E", "pincelar"]], demo: "pincel", go: "PINCEL NA MÃO!", rk: ["Pele de porcelana", "Make honesta", "Borrou tudo"] },
+  look: { ic: "👗", n: "Look Relâmpago", cat: "criacao", obj: "Monte o look do tema peça por peça, contra o relógio.", r: ["A cada rodada a arara mostra 4 opções: a peça aparece em você na hora.", "Combine com o tema e com as cores que já escolheu.", "No fim, prenda o alfinete no centro para o caimento."], k: [["← →", "provar a peça"], ["E", "confirmar / alfinete"]], demo: "arara", go: "VAMOS VESTIR!", rk: ["Look do ano", "Look correto", "Look duvidoso"] },
+  novela: { ic: "🎬", n: "Novela das 9", cat: "atuacao", obj: "Reaja com a emoção pedida antes do tempo acabar.", r: ["A colega solta a fala bombástica.", "A diretora pede uma emoção.", "Reaja rápido e certo."], k: [["← ↑ ↓ →", "fúria · choque · choro · tapa"]], demo: "emocao", go: "AÇÃO!", rk: ["Vilã das nove", "Atriz de apoio", "Canastrona"] },
+  cena: { ic: "🎬", n: "Cena de Novela", cat: "atuacao", obj: "Chegue na marca ✚ e reaja à fala com a emoção certa.", r: ["Corra até a marcação no chão.", "A parceira diz a fala.", "Escolha a emoção que combina com ela."], k: [["← ↑ ↓ →", "andar"], ["← ↑ ↓ →", "escolher a emoção"]], demo: "cena", go: "AÇÃO!", rk: ["Digna de prêmio", "Segurou a cena", "Canastrona"] },
+  piada: { ic: "🎙️", n: "Piada no Tempo", cat: "atuacao", obj: "Escolha a piada e solte com o marcador na zona verde.", r: ["Segura é fácil; pesada vale mais.", "O marcador vai e volta.", "Solte dentro da zona verde."], k: [["← ↑ →", "segura · afiada · pesada"], ["E", "soltar"]], demo: "piada", go: "SOLTA A PIADA!", rk: ["Lendária", "Arrancou risadas", "Só grilos"] },
+  talk: { ic: "🛋️", n: "Sofá da Tina", cat: "decisao", obj: "Repare no humor da Tina e responda à altura.", r: ["Antes da pergunta, olhe como ela está.", "Uma boa resposta depende de quem pergunta.", "Repetir o mesmo recurso cansa."], k: [["← ↑ ↓ →", "escolher a resposta"]], demo: "sofa", go: "NO AR!", rk: ["Dona do sofá", "Conversa boa", "Climão total"] },
+  impro: { ic: "🎭", n: "Improviso", cat: "decisao", obj: "Continue a cena que a parceira começou.", r: ["Escute a deixa inteira.", "Some algo à ideia dela.", "O mesmo recurso duas vezes perde a graça."], k: [["← ↑ ↓ →", "escolher a resposta"]], demo: "sofa", go: "IMPROVISA!", rk: ["Gênio do improviso", "Segurou a cena", "Travou"] },
+  stand: { ic: "😂", n: "Domine a Plateia", cat: "decisao", obj: "Vá até o setor que pede e entregue o número certo.", r: ["Cada setor mostra o que quer agora.", "A paciência deles acaba: seja rápida.", "Chato em pé? Corte com a tecla pedida."], k: [["← →", "andar até o setor"], ["↑", "deboche"], ["↓", "fofura"], ["E", "caras e bocas"]], demo: "plateia", go: "MICROFONE ABERTO!", rk: ["Plateia no chão", "Algumas risadas", "Vaias"] },
+  tips: { ic: "💃", n: "Plateia em Êxtase", cat: "decisao", obj: "Vá até o setor que pede e entregue o gesto certo.", r: ["Cada setor pede um gesto.", "A paciência deles acaba: seja rápida.", "Chato em pé? Corte com a tecla pedida."], k: [["← →", "andar até o setor"], ["↑", "cabelo"], ["↓", "death drop"], ["E", "tcharam"]], demo: "plateia", go: "DUBLA!", rk: ["Plateia em êxtase", "Animou a galera", "Plateia fria"] },
 };
 // variantes: só o que muda. own:1 = mecânica diferente (ganha a demonstração completa na 1ª vez)
 const MG4SV = {
   "danca:lip": { n: "Lip Sync: Ritmo", obj: "Dance no tempo melhor que a sua rival.", go: "DUBLA!" },
   "canto:lip": { n: "Lip Sync: Dublagem", obj: "Siga a letra: microfone sempre na faixa verde.", go: "DUBLA!" },
   "memo:lip": { n: "Lip Sync: Espelho", obj: "Copie a coreografia inteira, sem errar o passo.", go: "DUBLA!" },
-  "novela:mash": { own: 1, vk: "novela:mash41", ic: "😭", n: "Choro de Novela", cat: "atuacao", obj: "Segure o choro na zona verde: nem seco, nem canastrão.", r: ["O choro seca sozinho: cada toque aumenta.", "A zona verde se move: acompanhe.", "Passou do limite vermelho? Canastrona!"], k: [["E", "chorar (toque a toque)"]], t: [["toque", "chorar (toque a toque)"]], demo: "choro", go: "CHORA!", rk: ["Choro de Oscar", "Lágrima honesta", "Canastrona"] },
+  "novela:mash": { own: 1, vk: "novela:mash41", ic: "😭", n: "Choro de Novela", cat: "atuacao", obj: "Segure o choro na zona verde: nem seco, nem canastrão.", r: ["O choro seca sozinho: cada toque aumenta.", "A zona verde se move: acompanhe.", "Passou do limite vermelho? Canastrona!"], k: [["E", "chorar (toque a toque)"]], demo: "choro", go: "CHORA!", rk: ["Choro de Oscar", "Lágrima honesta", "Canastrona"] },
   "make:blind": { own: 1, ic: "🙈", n: "Maquiagem às Cegas", obj: "De olhos vendados: sinta o ritmo e pincele no círculo.", r: ["O pincel some de vez em quando.", "Guarde o ritmo da volta.", "Pincele quando ele passar no círculo."], go: "VENDA NOS OLHOS!" },
   "make:fam": { n: "Maquiagem em Família", obj: "Monte a sua convidada: pincele no círculo verde." },
   "cena:terror": { own: 1, ic: "🧟", n: "Filme de Terror", obj: "Chegue na marca fugindo do zumbi e reaja certo.", r: ["Um zumbi persegue você pelo set.", "Encostar nele é susto (e ponto a menos).", "Na marca, reaja com a emoção certa."], go: "CORRE!", rk: ["Rainha do grito", "Sobreviveu", "Virou lanche do zumbi"] },
   // a cozinha e a marca continuam com a mecânica antiga (correr e juntar): regras e demonstração próprias
-  "atelie:cozinha": { own: 1, ic: "🍳", n: "Cozinha da Diva", obj: "Junte ingredientes, corte e monte cada prato.", r: ["Pegue os melhores ingredientes antes das rivais.", "Guie a faca em cima da linha.", "Monte quando a agulha passar nos pontos."], k: [["← ↑ ↓ →", "andar e pegar"], ["↑ ↓", "faca"], ["E", "montar"]], t: [["toque", "andar e montar"], ["▲ ▼", "faca"]], demo: "coleta", go: "FOGO NO FOGÃO!", rk: ["Chef estrelada", "Prato honesto", "Queimou o arroz"] },
-  "atelie:marca": { own: 1, ic: "🧴", n: "Drag Cosméticos", obj: "Junte frascos e rótulos, corte e monte o produto.", r: ["Pegue os melhores frascos antes das rivais.", "Guie a tesoura em cima da linha.", "Monte quando a agulha passar nos pontos."], k: [["← ↑ ↓ →", "andar e pegar"], ["↑ ↓", "tesoura"], ["E", "montar"]], t: [["toque", "andar e montar"], ["▲ ▼", "tesoura"]], demo: "coleta", go: "LANÇA A MARCA!", rk: ["Marca de sucesso", "Vendeu bem", "Encalhou"] },
+  "atelie:cozinha": { own: 1, ic: "🍳", n: "Cozinha da Diva", obj: "Junte ingredientes, corte e monte cada prato.", r: ["Pegue os melhores ingredientes antes das rivais.", "Guie a faca em cima da linha.", "Monte quando a agulha passar nos pontos."], k: [["← ↑ ↓ →", "andar e pegar"], ["↑ ↓", "faca"], ["E", "montar"]], demo: "coleta", go: "FOGO NO FOGÃO!", rk: ["Chef estrelada", "Prato honesto", "Queimou o arroz"] },
+  "atelie:marca": { own: 1, ic: "🧴", n: "Drag Cosméticos", obj: "Junte frascos e rótulos, corte e monte o produto.", r: ["Pegue os melhores frascos antes das rivais.", "Guie a tesoura em cima da linha.", "Monte quando a agulha passar nos pontos."], k: [["← ↑ ↓ →", "andar e pegar"], ["↑ ↓", "tesoura"], ["E", "montar"]], demo: "coleta", go: "LANÇA A MARCA!", rk: ["Marca de sucesso", "Vendeu bem", "Encalhou"] },
   "atelie:ball": { n: "Ateliê do Baile" },
   "atelie:lixo": { n: "Lixo de Luxo", obj: "Transforme sucata em look: molde, material, cor, corte, costura e acabamento." },
   "talk:carta": { n: "Conquiste o Brasil", obj: "Fale ao Brasil do seu jeito: o tom que combina com você rende mais.", r: ["Não há resposta certa: conta o quanto o tom combina com a sua personalidade, os seus talentos e a sua trajetória.", "Repetir o mesmo tom cansa; responder rápido soa espontâneo."] },
@@ -116,7 +116,7 @@ function mg4Show(sp, op) {
   const gEl = document.getElementById("game");
   if (!gEl) return op.onGo && op.onGo();
   const cat = (typeof GCAT != "undefined" && GCAT[sp.cat]) || ["JOGO", "#ff2bd6"],
-    ks = TOUCH && sp.t ? sp.t : sp.k || [],
+    ks = sp.k || [],
     full = !!op.full,
     sk = !op.arcade && typeof SKMAP != "undefined" && SKMAP[sp.key] ? SKMAP[sp.key] : null;
   let skh = "";
@@ -136,7 +136,7 @@ ${op.sub ? `<p class=mg4i-sub>${mg4Esc(op.sub)}</p>` : ""}
 ${full ? `<div class=mg4i-body>${op.arcade ? `<div class=mg4i-big aria-hidden=true>${sp.ic}</div>` : `<canvas class=mg4i-demo width=168 height=96></canvas>`}<ol class=mg4i-rules>${(sp.r || []).map((r) => `<li>${mg4Esc(r)}</li>`).join("")}</ol></div>` : ""}
 <div class=mg4i-keys>${ks.map(([a, b], i) => `<span class=mg4k data-i=${i}><kbd>${mg4Esc(a)}</kbd>${mg4Esc(b)}</span>`).join("")}</div>
 <div class=mg4i-foot>${skh}${full || !sp.r ? "" : `<button type=button class="btn sm ghost mg4i-more">Ver regras</button>`}<button type=button class="btn mg4i-go">▶ Começar</button></div>
-<small class=mg4i-hint>${TOUCH ? "toque em Começar" : "E · espaço · Enter"}</small></div>`;
+<small class=mg4i-hint>${"E · espaço · Enter"}</small></div>`;
   gEl.appendChild(el);
   const tc = document.getElementById("tcard"); // a cartela do episódio não fica por cima do cartão
   if (tc) tc.classList.remove("show");
@@ -748,8 +748,8 @@ gfxTutStart = function (g) {
   g._go = sp.go;
   g._sp = sp;
   g._rk = sp.vkey + (o.lip ? ":lip" : "");
-  // 8.0: o cartão completo (regras, demonstração e teclas) aparece sempre, não só na 1ª vez
-  const full = true;
+  // 9.1: o cartão completo (regras e demonstração) só na 1ª vez de cada jogo; depois, objetivo e teclas
+  const full = !mg4Seen()[sp.vkey];
   g._tut = sp;
   g._ok = 0;
   g._tw = 0;
@@ -803,7 +803,7 @@ gfxTutDraw = function (X, g, v) {
   mround = function () {
     try {
       const e = ce();
-      MG4.ctx = e.f ? "GRANDE FINAL" : "MAXI CHALLENGE · " + e.t;
+      MG4.ctx = e.f ? "GRANDE FINAL" : "MAXI CHALLENGE · " + e.t + (typeof eq16Selo == "function" ? eq16Selo() : "");
       MG4.title = "";
     } catch (e) {}
     return mr0.apply(this, arguments);
@@ -828,7 +828,7 @@ const MG4STRIP = [
   [/^Acerte o batom em movimento! /, ""],
   [/^Espere ficar VERDE e clique!$/, "…"],
   [/^Encontre os pares! /, ""],
-  [/^Conte os itens que aparecerem!$/, "👀"],
+  [/^Conte os itens que aparecerem!$/, "Olhe bem…"],
   [/ · pare na zona dourada \(Espaço ou botão\)$/, ""],
   [/ · use as $/, ""],
   [/^setas do teclado$/, ""],
@@ -863,7 +863,7 @@ function mg4Strip(root) {
     MG4.ctx = "";
     const k = "arc:" + g;
     mg4Show(sp, {
-      full: true,
+      full: !seen[k],
       arcade: 1,
       ctx,
       onGo: () => {
@@ -1138,8 +1138,8 @@ function mg4Solve(epi, lim) {
     const x0 = xkOf(e),
       m0 = mkOf(e),
       xo = [{ k: x0, c: 0 }];
-    for (const t in MG4MX)
-      if (t != x0[0] && GAMES[t] && !MG4NOPROVA.has(t)) MG4MX[t].forEach((k, j) => xo.push({ k, c: (mg4Fam(t) == mg4Fam(x0[0]) ? 6 : 12) + j * 0.2 + jit() }));
+    // 15.1: a prova principal fica com o jogo dela. Trocar fazia a "Design Challenge" virar maquiagem, com
+    // nome, briefing, dicas e júri falando de roupa. Só as minis entram no rodízio.
     const mo = [{ k: m0, mi: e.mi, c: 0 }];
     for (const t in M)
       if (t != m0[0]) {
@@ -1154,7 +1154,7 @@ function mg4Solve(epi, lim) {
     const fm = mkOf(F),
       fx = xkOf(F);
     slots.push({ ep: "f", w: "m", o: [{ k: fm, c: 0 }].concat(MG4FIN.mk.map(([k, c]) => ({ k, c }))) });
-    slots.push({ ep: "f", w: "x", o: [{ k: fx, c: 0 }].concat(MG4FIN.xk.map(([k, c]) => ({ k, c }))) });
+    slots.push({ ep: "f", w: "x", o: [{ k: fx, c: 0 }] });
   }
   // a final primeiro (poucas opções), depois as maxis (caras de trocar), depois as minis
   const ord = (z) => (z.ep == "f" ? 0 : z.w == "x" ? 1 : 2);
@@ -1214,6 +1214,18 @@ function mg4Solve(epi, lim) {
 syGPlan = function () {
   if (!S || !S.epi || S.gPlan) return;
   syGRestore();
+  // duas provas seguidas com o mesmo jogo principal: troca a ordem com uma prova mais adiante (nunca a 1ª)
+  try {
+    const g = (k) => (EPOOL[S.epi[k]] ? (xkOf(EPOOL[S.epi[k]]) || [])[0] : null);
+    for (let ep = 1; ep < S.epi.length; ep++) {
+      if (g(ep) == null || g(ep) !== g(ep - 1)) continue;
+      for (let j = ep + 1; j < S.epi.length; j++)
+        if (g(j) !== g(ep - 1) && g(j + 1) !== g(ep) && (j - 1 === ep || g(j - 1) !== g(ep))) {
+          [S.epi[ep], S.epi[j]] = [S.epi[j], S.epi[ep]];
+          break;
+        }
+    }
+  } catch (e) {}
   const key = S.epi.join(",");
   let r = mg4Solve(S.epi, 40000);
   if (MG4.sol && MG4.sol.key == key && MG4.sol.r.cost < r.cost) r = MG4.sol.r;
@@ -1233,8 +1245,7 @@ syGApply = function () {
     e = fin ? EP[7] : EPOOL[S.epi[S.ep]];
   if (!o || !e) return;
   if (o.mk) e.mk = o.mk;
-  if (o.xk) e.xk = o.xk;
-  if (o.mi) e.mi = o.mi;
+  if (o.mi) e.mi = o.mi; // o.xk de saves antigos não vale mais: a prova principal não troca de jogo
 };
 {
   const pe4 = pickEps;
@@ -1698,7 +1709,7 @@ function at4Game(o, cb) {
       b.addEventListener("pointerleave", off);
       b.addEventListener("pointercancel", off);
     });
-    // no toque, arrastar o dedo na mesa leva a tesoura até a altura do dedo
+    // arrastar o mouse na mesa leva a tesoura até a altura do cursor
     const cv = work.querySelector(".at-cv"),
       drag = (ev) => {
         if (!g.cut || g.st != 3 || (ev.type == "pointermove" && !ev.buttons && ev.pointerType == "mouse")) return;
@@ -2289,11 +2300,6 @@ gChoro = function (o, cb) {
     if (k == "atelie" && !(o && (o.v == "cozinha" || o.v == "marca"))) return "Monte o look por etapas: molde, material (com orçamento), cor, corte, costura e acabamento. Cada escolha conta para a nota.";
     if (k == "novela" && o && o.mash) return "Mantenha o choro dentro da zona verde: ele seca sozinho e cada toque aumenta. Passou do limite vermelho, vira canastrona.";
     return gh0.apply(this, arguments);
-  };
-  const gp0 = gpadFor;
-  gpadFor = function (k, o) {
-    if (k == "atelie" && !(o && (o.v == "cozinha" || o.v == "marca"))) return ""; // a bancada tem os próprios botões
-    return gp0.apply(this, arguments);
   };
   try {
     SKMAP.atelie[1] = "a tesoura e a agulha ficam com mais folga";

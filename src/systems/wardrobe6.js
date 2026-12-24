@@ -42,7 +42,7 @@ const WD6 = {
 };
 // peças de cabeça que pedem cabelo mais baixo (chapéus) e cabelos muito altos
 const WD_HAT = [7, 11, 12, 13, 14],
-  WD_TALL = [2, 3, 5, 15];
+  WD_TALL = [2, 3, 5, 15, 4, 6, 13, 14, 17, 23, 24, 25, 27];
 const WD_W = { ft: 0.26, op: 0.16, oc: 0.2, ac: 0.1, sh: 0.06, ws: 0.06, wc: 0.04, nl: 0.03, er: 0.03, nk: 0.02, cw: 0.04 };
 const WD_K = ["ft", "op", "oc", "sh", "nl", "ws", "wc", "ac", "gf", "er", "nk", "cw", "et", "ec", "lc", "mk"];
 
@@ -180,7 +180,9 @@ function wdBuild(i, th, opt) {
     // peruca: às vezes a de sempre (identidade), senão a do tema
     o.ws = rnd() < 0.3 && !wdBad(T, "ws", b.ws | 0) ? b.ws | 0 : pick("ws", N("ws"));
     o.wc = rnd() < 0.45 && !(WD6[T] && WD6[T].wc0 && !WD6[T].wc0.includes(b.wc | 0)) ? b.wc | 0 : pick("wc", N("wc"));
-    o.ac = rnd() < (opt.bold ? 0.9 : 0.72) ? pick("ac", N("ac")) : 0;
+    o.ac = rnd() < (opt.bold ? 0.75 : 0.5) ? pick("ac", N("ac")) : 0;
+    // 21.0: chapéu é exceção, não uniforme: na maioria das vezes dá lugar a outra peça do tema
+    if (WD_HAT.includes(o.ac) && rnd() < 0.7) o.ac = pk([0].concat(wdL(T, "ac").filter((v) => !WD_HAT.includes(v))));
     o.gf = wdL(T, "gf").some((v) => v) && rnd() < 0.3 ? pick("gf", N("gf")) : 0;
     o.er = rnd() < 0.5 && b.er ? b.er | 0 : pick("er", N("er")); // brincos: a assinatura
     o.nk = pick("nk", N("nk"));
@@ -241,6 +243,10 @@ function wdDress() {
     });
   if (S.lk && S.me != null) (S.wdH[S.me] = S.wdH[S.me] || []).push(wdSig(S.lk));
   S.wd = { ep: S.ep, sn: S.sn, lk, nm, th: base };
+  // 14.6: a última roupa de cada uma na temporada (vai para o Hall da Fama: é com ela que a queen aparece lá)
+  S.ul = S.ul || {};
+  Object.assign(S.ul, lk);
+  if (S.lk && S.me != null) S.ul[S.me] = { ...S.lk };
 }
 // o look que a queen veste agora (null = o de sempre)
 function wdCur(q) {

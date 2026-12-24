@@ -67,7 +67,7 @@ function serve() {
 }
 
 // botões que tiram o robô da temporada ou apagam dados
-const AVOID = /^(🎵|🔊|🔇|⚙️|Menu)$|Zerar|Sair|menu principal|Excluir|Apagar|Madame|Configura|músicas|Como jogar|Conquistas|Hall da Fama|Copiar|tela cheia|Cancelar|Desligar|Trocar elenco|Voltar ao título|Voltar ao menu/i;
+const AVOID = /^(🎵|🔊|🔇|⚙️|Menu)$|Zerar|Sair|menu principal|Excluir|Apagar|Madame|Configura|músicas|Como jogar|Conquistas|Hall da Fama|Copiar|tela cheia|Cancelar|Desligar|Trocar elenco|Voltar ao título|Voltar ao menu|Laboratório|Outras provas|Jogar de novo/i; // 17.1: o laboratório tem robô próprio
 
 (async () => {
   const exe = findChrome();
@@ -119,11 +119,34 @@ const AVOID = /^(🎵|🔊|🔇|⚙️|Menu)$|Zerar|Sair|menu principal|Excluir|
         const all = [...document.querySelectorAll("#game button,#game [onclick],#game [onmousedown],#game [style*=\"cursor:pointer\"]")].filter(vis).filter((e) => !AV.test(e.innerText) && !e.closest("#tctl") && !e.closest("#hud"));
         let bs = all.filter((e) => !e.closest("#bar"));
         if (!bs.length && Math.random() < 0.03) bs = all;
+        // apresentações, aulas e cenas por cima do jogo: só elas respondem enquanto estão abertas
+        let ov = null;
+        try {
+          ov = T15.ov;
+          if (!ov && T15.d) T15.d.key("e");
+        } catch (e) {}
+        // quebra-cabeça: joga no teclado (o relógio só corre depois da primeira peça)
+        if (!ov && document.querySelector(".jg") && Math.random() < 0.95) bs = [];
+        if (ov && ov.querySelector(".g9ft-ring, canvas")) {
+          // foto e ensaio: esperar o momento, como uma pessoa faria
+          bs = [];
+          if (Math.random() < 0.1) T15.ovKey("e");
+        } else if (ov) {
+          bs =
+          bs = all.filter((e) => ov.contains(e));
+          if (!bs.length || Math.random() < 0.6) {
+            try {
+              if (Math.random() < 0.4) T15.ovKey("arrowright");
+              T15.ovKey("e");
+            } catch (e) {}
+            bs = [];
+          }
+        }
         let S_ = null;
         try {
           S_ = S ? { ep: S.ep, qs: S.qs.length, win: S.win, ap: S.ap } : null;
         } catch (e) {}
-        const info = { mode: document.querySelector("#game").dataset.mode, txt: (document.querySelector("#app").innerText || "").slice(0, 70).replace(/\s+/g, " "), S: S_, n: bs.length };
+        const info = { mode: document.querySelector("#game").dataset.mode, txt: (document.querySelector("#app").innerText || "").slice(0, 70).replace(/\s+/g, " "), S: S_, n: bs.length, ov: !!ov, rel: ((document.querySelector(".jg-time i") || {}).style || {}).transform || "" };
         if (bs.length) {
           const e = bs[Math.floor(Math.random() * bs.length)];
           info.click = e.innerText.slice(0, 30).replace(/\s+/g, " ");
@@ -140,7 +163,7 @@ const AVOID = /^(🎵|🔊|🔇|⚙️|Menu)$|Zerar|Sair|menu principal|Excluir|
       }, AVOID.source)
       .catch((e) => ({ err: String(e) }));
 
-    if (!st.n) {
+    if (!st.n && !st.ov) {
       // sem botões: anda até algo interativo do cenário ou aperta teclas de minijogo
       const walked = await pg
         .evaluate(() => {
@@ -187,7 +210,7 @@ const AVOID = /^(🎵|🔊|🔇|⚙️|Menu)$|Zerar|Sair|menu principal|Excluir|
       console.log(`*** temporada ${seasons} terminou`);
     }
     if (st.S) hadWin = won;
-    const sig = JSON.stringify([st.mode, st.txt, st.S && st.S.ep]);
+    const sig = JSON.stringify([st.mode, st.txt, st.S && st.S.ep, st.rel]);
     stuck = sig === last ? stuck + 1 : 0;
     last = sig;
     if (stuck === 500) {

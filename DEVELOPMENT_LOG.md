@@ -4,6 +4,843 @@ Formato: o mais recente primeiro. Cada versão diz **o que mudou, por quê e com
 
 ---
 
+## 21.0.0 · Cabelos e acessórios glamurosos (2026-12-24)
+
+- A pedido (cabelos feios ou que não combinavam entre rosto e corpo, chapéus demais), as 28 perucas e os 19 acessórios foram redesenhados em `src/render/cabelo28.js`. O mesmo desenho serve ao retrato e ao boneco, de frente, de lado e de costas. Corpo, altura e rosto não mudaram.
+- Sorteio do elenco (`elenco28`): peruca não repete, no máximo 4 em 10 com algo na cabeça, acessório não repete, no máximo 1 chapéu e nunca sobre penteado preso. Os looks da semana também usam menos chapéu.
+- De costas, o cabelo longo cobre os braços em vez de deixar listras de pele. Joias e acessórios não ganham mais borda escura por dentro.
+- Corrigido: ao andar, o cabelo comprido abria uma linha na cintura e o cinto ou o véu vazava por ela.
+- Figurantes continuam com o cabelo antigo.
+- Verificado: galerias das 28 perucas e dos acessórios, poses e elenco em imagem; 400 elencos sorteados (máximo de 1 chapéu, nenhuma peruca repetida); check, simulações clássica (4) e All Stars (3) sem travas nem erros, invariante, camarim, franquia, fluxos de coroação e eliminação; robô de QA por 90 s sem erro de JavaScript (não completou uma temporada nesse tempo).
+
+## 20.3.0 · Perucas e figurinos novos de volta, no corpo original (2026-12-24)
+
+- A pedido, voltaram as 10 perucas (Blowout anos 80, Wolf cut, Bob geométrico, Cachos gigantes, Bicolor, Torre escultural, Chamas, Cristais, Jardim, Rabos gigantes) e os 6 figurinos (Corset burlesco, Escultura avant-garde, Punk de tachas, Cyber neon, Gótico de renda, Franjas de cabaré) que saíram na 20.2.
+- Só as peças: corpo, altura, rosto e make continuam os da 18.1. Lista, perucas e preferências por assinatura e tema ficam em `src/render/pecas27.js`; o molde das roupas, em `body.js`.
+- Cerca de 1 em cada 4 queens do elenco novo usa uma peça nova, de preferência da própria assinatura.
+- Corrigido: no boneco, a Bicolor saía de uma cor só e as flores, os anéis da torre, os cristais e os elásticos não apareciam (`enfeite27`); no retrato, o contorno escurecia as flores.
+- Verificado: 720 imagens (retrato e boneco) com peças antigas idênticas às da 20.2; galerias das peças novas de frente, de lado e de costas; check, simulações clássica e All Stars, invariante, camarim, franquia e fluxos de coroação e eliminação.
+
+## 20.2.0 · Volta ao visual da 18.1 (2026-12-24)
+
+- A pedido, o visual voltou a ser o da 18.1 (assinatura estética de make e roupas): saíram a boneca glam 64×128, os retratos novos, os 4 corpos e as 3 alturas, as 10 perucas e os 6 figurinos novos e a boneca de moda grande (versões 19.0 a 20.1).
+- Ficam: a assinatura estética da 18.1 (14 estilos de make, paleta e moda por estilo) e os nomes do elenco que lembravam queens reais já trocados (Celeste Cristal, Brisa Vulcão; Celeste, Brisa e Iolanda no sorteio).
+- Saves com peças que deixaram de existir continuam abrindo (o índice dá a volta na lista).
+- Verificado: check, simulações (clássica e All Stars) sem travas nem erros, invariante, flowtest da coroa, franquia, camarim.
+
+## 20.1.0 · Refinamento visual completo: rostos, maquiagens, cabelos, acessórios e figurinos (2026-12-23)
+
+- Retratos novos tirados da própria boneca: mesmo rosto, olhos, sobrancelha e boca do corpo inteiro, com expressões feliz, triste e surpresa; o enquadramento desce quando a peça é alta (cartola, torre, cocar).
+- 16 estilos de maquiagem com construção diferente (sobrancelha, sombra, gatinho, cílio de baixo, blush e boca): glamour clássico, editorial P&B, palhaça glam, boneca pop, vintage, burlesca, avant-garde, soft glam, teatral, cyber, punk, gótica, futurista, cartoon, miss e o novo "Colorida maximalista". O contorno é só sombra, nunca linha. Formatos de rosto (redondo, quadrado, coração, longo, diamante) mudam o desenho sem esticar.
+- As 28 perucas ganharam silhueta própria: lisa longa, bob, volumosa, afro, coque com grampo, colmeia com fita, moicano, pixie com franja varrida, tranças com contas, chanel, cachos, rabo lateral sobre o ombro, ondas Hollywood com risca lateral, rabo alto, maria-chiquinha, mega volume, Cleópatra com tiara, space buns, blowout, wolf cut, bob geométrico assimétrico, cachos gigantes em espiral, bicolor, torre com aros dourados, chamas, cristais, jardim com flores e rabos gigantes. Franjas (reta, lateral, cortininha, topete) e mechas agora aparecem.
+- Todos os 19 acessórios desenhados maiores e assentados no topo da peruca: coroa, tiara, flor, laço, faixa, estrelas, cartola, orelhas de gato, cocar de plumas, guirlanda, pamela, boina, turbante, chapéu de palha, viseira, véu, chifres, cesta de frutas e resplendor. Óculos (redondo, gatinho, quadrado, escuro), brincos com peso (pino, argola, gota, candelabro) e colares (corrente com pingente, pérolas em duas voltas, gargantilha com joia).
+- Figurinos com silhueta e detalhe próprios: laço no evasê, sereia com babados, pantalona larga, cropped com calça, terno e fraque com camisa, lapela, gravata e cauda, capa com gola alta, maiô com faixa de miss, vestido coluna, balonê, babados em camadas, armadura com placas douradas, vestido de época com anquinha e renda, corset com saiote e leque de plumas, escultura com barra em zigue-zague, punk com cinto de tachas, cyber com néon, gótico de renda com pontas e gola alta, franjas de cabaré. Ombreiras, mangas bufantes, ombros esculturais, gola rufo e boá de plumas.
+- Assinaturas: nova assinatura "Carnaval de cores" e acessórios marca registrada por estilo (véu e chifres na gótica, viseira na futurista, resplendor na miss e na teatral...). Peças novas e óculos ficaram menos repetidos no elenco.
+- Verificado: check, simulações (clássica e All Stars) sem travas nem erros, invariante, flowtests coroa/eliminação, camarim, franquia, robô de QA; galerias de perucas, acessórios, figurinos (frente e costas), poses, elenco e criadora em imagem.
+
+## 20.0.0 · Bonecas glam no estilo da referência (2026-12-23)
+
+- Boneca nova do jogo inteiro (glam28.js), no estilo da galeria de referência: cabeça e cabelo grandes, sobrancelha alta, delineado gatinho com olho escuro, boca cheia; corpo com busto, cintura e quadril; luvas longas, botas de cano alto com plataforma, cinta-liga, arrastão, corset com laço, vestido longo com fenda e cauda, vestido de baile, mini com babado.
+- Cabelos por família: cachos volumosos, longos lisos e ondulados, coque e colmeia, space buns, maria-chiquinhas longas, chanel, curtos.
+- Funciona em todas as poses e visões: parada (pose de diva com mão no rosto e na cintura), andando (frente e de lado em 3/4), sentada, pulando, acenando, de costas e as poses de passarela. Os 4 corpos e as 3 alturas continuam valendo.
+- O desenho tem o dobro de pixels (64×128) mas ocupa o mesmo lugar na tela: o canvas se apresenta como 32×64 e o drawImage entende a escala. Civis continuam com o boneco antigo, ampliado.
+- Verificado: check, simulações (clássica e All Stars) sem travas nem erros, invariante, flowtests coroa/eliminação, camarim, franquia, robô de QA sem erros de JavaScript; criadora, guarda-roupa e passarela em imagem; ~3,5 ms por boneca.
+
+## 19.3.0 · Bonecas mais bonitas sem sair do tamanho do jogo (2026-12-23)
+
+- Rosto do boneco do jogo com a assinatura de make do retrato: cada estilo (Editorial, Palhaça glam, Boneca pop, Vintage, Burlesca, Avant-garde, Soft glam, Teatral, Cyber, Punk, Gótica, Futurista, Cartoon, Miss) muda sobrancelha, pálpebra, delineado, blush e boca. Boca mais cheia, sem a "gota" no meio.
+- Volumosa com forma: busto cheio, dobra sob o busto, cintura e quadril largo e redondo, com sombras. Atlética ganhou cintura leve e abdômen; pele à mostra tem clavícula, vão do busto e umbigo.
+- As 6 roupas novas têm molde próprio no boneco: corset com laço cruzado e barbatanas, escultura em blocos com barra assimétrica e ombros pontudos, punk com tachas e cinto de rebites, cyber com linhas neon e botas, gótico de renda (gola, mangas e barra recortada), franjas que balançam ao andar.
+- Altura sutil: Baixa e Alta têm 2 px a menos ou a mais na coxa (o resto do corpo não estica).
+- Cabelos e roupas novos aparecem de verdade no elenco (inclusive o elenco inicial); perucas novas sem a textura crespa por cima no boneco (só os cachos gigantes); Chamas virou penteado de fogueira (antes parecia chifre); flores do Jardim maiores.
+- Nomes do elenco fixo: Valentina Cristal → Celeste Cristal, Bianca Vulcão → Brisa Vulcão.
+- Verificado: check, simulações (clássica e All Stars) sem travas nem erros, invariante, flowtests coroa/eliminação, camarim, franquia, robô de QA sem erros de JavaScript; imagens a 1366 da criadora, elenco e corpos.
+
+## 19.2.0 · De volta ao boneco do jogo, com corpos bem diferentes (2026-12-23)
+
+- A criadora, o painel do elenco e o guarda-roupa voltaram a mostrar o boneco do jogo (a boneca grande saiu das telas, a estética fica a mesma em tudo).
+- Corpos redesenhados em pixels inteiros: o contorno ficou liso (antes as larguras quebradas faziam "dentes").
+- Silhuetas exageradas para reconhecer de longe: Esguia (fininha), Curvilínea (ampulheta), Atlética (ombros largos) e Volumosa (cheia), com braços e coxas acompanhando o corpo.
+- Continuam valendo: perucas novas (no boneco e no retrato), corpo e altura na criadora, figurinos novos (no boneco aparecem como a peça antiga mais parecida).
+
+## 19.1.0 · Curvas no jogo e boneca menos esticada (2026-12-23)
+
+- O boneco do jogo (o que anda, desfila e aparece nas cenas) agora tem os 4 corpos: Esguia, Curvilínea (cintura fina, busto e quadril cheios), Atlética e Volumosa. Coxas acompanham o corpo; de perfil o busto e o quadril aparecem; sombra na cintura e brilho no quadril.
+- Elenco novo sorteia mais curvilíneas; queens antigas sem corpo escolhido ganham um corpo fixo pelo visual.
+- Boneca de corpo inteiro com pernas mais curtas (112×250) e silhueta de ampulheta mais marcada; a coxa nasce da largura do quadril (sem degrau).
+
+## 19.0.0 · Boneca de moda: corpo inteiro no padrão do rosto (2026-12-23)
+
+- Nova boneca de corpo inteiro (112×280) desenhada na mesma escala do retrato: a cabeça é a do retrato, pixel por pixel, então rosto, make e pele combinam com o corpo.
+- Corpo novo: pescoço, ombros, busto, cintura, quadril, braços com mãos (unhas na cor da boca), pernas com joelho e panturrilha, pose de passarela (mão na cintura, perna cruzada) e salto fino.
+- 4 corpos (Esguia, Curvilínea, Atlética, Volumosa) e 3 alturas (Baixa, Média, Alta), escolhíveis na aba Rosto da criadora.
+- Camadas na ordem: capa/leque/cauda · cabelo de trás · pernas e meias · sapatos e botas · tronco · roupa de baixo · figurino · corset e detalhes · braços, mangas e luvas · ombros · gola · cabeça · cabelo que passa do retrato · brilhos.
+- Os 20 figurinos ganharam acabamento: corset com barbatanas e amarração, saias com dobras, barra recortada e anágua, fenda, cauda no chão, luvas longas, pedrarias no decote e na cintura, lapelas e botões, armadura em placas, babados em camadas, capa com forro e gola alta.
+- 6 figurinos novos: Corset burlesco (com leque de plumas), Escultura avant-garde (ombros esculturais e disco), Punk de tachas, Cyber neon, Gótico de renda (gola vitoriana) e Franjas de cabaré.
+- 10 perucas novas: Blowout anos 80, Wolf cut, Bob geométrico, Cachos gigantes, Bicolor, Torre escultural, Chamas, Cristais, Jardim (com flores) e Rabos gigantes. Na boneca, torres, chamas e cristais sobem além da moldura do retrato, e cachos e rabos descem pelo corpo.
+- As assinaturas estéticas (18.1) agora também puxam os cabelos e figurinos novos; os temas da passarela incluem os figurinos novos.
+- A boneca aparece na criadora, no painel do elenco e no guarda-roupa (vista de frente). O boneco pequeno do mundo continua para andar e animar.
+- Nomes do sorteio que lembravam queens reais foram trocados (Celeste, Brisa, Iolanda).
+
+## 18.1.0 · Assinatura estética das queens (2026-12-23)
+
+- Cada queen tem uma **assinatura de make** entre 14 estilos (Editorial P&B, Palhaça glam, Boneca pop, Glamour vintage, Burlesca, Avant-garde, Soft glam, Teatral, Cyber, Punk, Gótica, Futurista, Cartoon, Miss) e uma **força** (Leve, Marcante, Extrema).
+- O estilo muda a construção do rosto no retrato: formato da sobrancelha (ou nenhuma), delineado, sombra, cílios, blush e boca. A anatomia (pele, formato do rosto, nariz, íris) não muda, e o contorno continua sem ser desenhado.
+- Cada estilo traz paleta, perucas, cores, roupas, estampas e acessórios preferidos, mais uma moda preferida (ex.: Gótico, Camp, Futurismo).
+- Elenco novo: cada queen recebe um estilo diferente, escolhido pela personalidade, com níveis de elaboração variados (Simples, Comercial, Conceitual, Experimental). Queens antigas do Hall ganham só o estilo de make.
+- Guarda-roupa: a make da assinatura acompanha todos os looks quando cabe no tema; perucas e cores marcantes voltam com frequência. As experimentais às vezes teimam na própria estética.
+- Passarela: identidade com tema dá um bônus pequeno; identidade fora do tema ou visual sem identidade dá crítica. Novos comentários dos jurados.
+- Evolução: quem vence assume mais o estilo; duas semanas no Bottom fazem a queen repensar um pedaço do visual (vai para a crônica).
+- Criadora: "Assinatura de make" e "Força da make" na aba Rosto, com miniaturas, botão "Vestir o estilo completo" e 🎲 que sorteia um estilo coerente.
+
+## 18.0.0 · Grande atualização, parte 1: rosto, galeria, cenários e Sala de Roteiro (2026-12-23)
+
+Pedido do usuário: grande atualização (personalidade, entretenimento e profundidade). Esta versão faz as prioridades 1, 2, 3 e 5; a 4 (dinâmicas próprias de roast/improviso/atuação) e as 6 a 8 (personalidades, relações, histórias) ficam para as próximas.
+
+**1. Maquiagem**
+- O contorno não é mais desenhado no rosto (os riscos sumiram). A etapa de ligar os pontos continua e vale na nota.
+- Os retratos dos conceitos ficavam esticados (imagem de 76 px numa moldura de 64 px): agora a moldura é quadrada e a imagem mantém a proporção.
+
+**2. Galeria de provas**
+- O Laboratório virou "Galeria de provas", com categorias à esquerda: Atuação, Comédia e Roast, Improviso, Costura e criação, Design e maquiagem, Dança e performance, Musical, Imitação de famosas, Desafios em grupo, Especiais e final (com contagem). Em "Todas", a lista vem separada por categoria. Os filtros Principais/Minis/Final continuam.
+- Nomes originais: "Imitação de famosas" e "Musical" (sem nomes de programa de TV).
+
+**3. Cenários temáticos** (sets26.js)
+- O set genérico (sala de azulejo com placa) ganhou quatro lugares: ateliê de costura, estúdio de beleza, set de novela (sala falsa com o estúdio escuro nos lados) e estúdio de foto. O tema sai do título da prova; sem tema, o set antigo continua.
+
+**5. Sala de Roteiro** (roteiro26.js, substitui a fita de encaixe)
+- Cada peça tem um tom fixo, força e custo. Tons vizinhos combinam (✓), brigam (✕), são neutros (–) ou repetem (↻).
+- A plateia quer um tom (visível) e detesta outro (escondido). Sem medidor ao vivo: 3 ensaios (2 no All Stars) revelam as junções, o tom detestado e a reação (😍 🙂 😐 😬).
+- O que se descobre vai para o Caderno 📒 e fica guardado entre partidas. Gravar uma fita já ensaiada rende mais. Verba mais curta. Nota com curva (o "quase" vale menos).
+- Mesmo contrato do jgMesa: comédia, imitação, roast, veneno, comercial, cozinha, marca e terror continuam iguais depois da montagem. A fita antiga fica como jgMesa21.
+
+**Testes:** check OK; sim clássico 4 e All Stars 3 (travadas 0, erros {}); invariante OK; flowtests OK (só o aviso de CORS da fonte); QA sem erros de JS; franquia OK; camarim OK; Sala de Roteiro jogada do começo ao fim em roast, imitação e terror (1280, 1366, 1920); galeria e cenários conferidos na tela.
+
+## 17.9.0 · Make: camarim refeito com proporções fixas (2026-12-23)
+
+Pedido do usuário: proporções ruins, tamanho quebrado, cores que não combinam, estética relaxada.
+
+**Proporções fixas**
+- O camarim agora é um palco de tamanho fixo (1040×540) que escala inteiro para caber na tela (`A7PALCO` + ResizeObserver). Espelho, painel e bancada mantêm sempre a mesma proporção em 1280, 1366 e 1920.
+- Espelho (rosto 360 px) e painel da etapa com a mesma altura, lado a lado; bancada embaixo de ponta a ponta do conjunto; teclas numa linha discreta no fim.
+
+**Estética**
+- Sai o cartão creme com alfinete, a bancada rosa e a cadeira: tudo no roxo escuro + dourado do resto do jogo.
+- Painel da etapa escuro com filete dourado em cima; bancada laqueada com um compartimento por etapa (aceso = agora, ✔ = feito). A lista de etapas do topo some na make (a bancada já mostra).
+- Contorno: o painel mostra uma demo do anel fechando sobre o ponto.
+
+**Correção**
+- O clique no espelho converte a posição pela escala do camarim (antes usava offsetX).
+
+**Testes:** check OK; sim clássico 4 e All Stars 3 (travadas 0, erros {}); invariante OK; flowtests OK (só o aviso de CORS da fonte); QA sem erros de JS; franquia OK; camarim OK; tutorial OK; robô do contorno com a escala (no tempo 1,00 · cedo 0,00); telas conferidas em 1280, 1366, 1920 e na Transformação.
+
+## 17.8.0 · Make: contorno de ligar os pontos e camarim reorganizado (2026-12-23)
+
+Pedido do usuário: o rosto ficou enorme, as opções apertadas, texto demais, teclas emboladas com as opções e o contorno ainda ruim. Escolheu (pergunta com mockups): contorno de ligar os pontos e layout espelho médio à esquerda + opções grandes à direita.
+
+**Contorno: ligar os pontos (`a7Liga`)**
+- Cada traço (maçã do rosto; nariz no conceito médio; mandíbula no difícil) tem 3 pontos que aparecem um de cada vez.
+- Um anel vai fechando sobre o ponto: clique em cima dele quando o anel encostar (fica verde). Cedo, tarde ou longe = o traço treme; sem clique o ponto passa e conta zero.
+- Cada clique puxa o traço até ali; o rosto pinta a linha espelhada nos dois lados. E no teclado vale só o tempo.
+- A cliente balança um pouco na cadeira (mais nos conceitos difíceis).
+
+**Layout**
+- Espelho médio à esquerda (~40%), cartão de opções grande à direita, centralizado, sem rotação.
+- Uma frase curta por etapa (textos de olhos, delineado e cílios encurtados).
+- Teclas numa faixa discreta separada na base da tela (`.a7-teclas`), longe das opções; o quadro global de controles some durante a make.
+- Cartela de base: comparação (pescoço | base) à esquerda das amostras, sem texto extra.
+
+**Textos**
+- Tutorial: passo "Contorno: ligue os pontos" (① → ⭕ → clique). Cartão: "Contorno: clique em cada ponto quando o anel encostar."
+
+**Testes:** check OK; sim clássico 4 e All Stars 3 (travadas 0, erros {}); invariante OK; flowtests coroa/eliminação OK (só o aviso de CORS da fonte); QA sem erros de JS (segue a pausa de ~60 s já conhecida); franquia OK; camarim OK; robô do contorno (bom 0,84 · cedo 0,29 · nada 0); layout conferido em 1280, 1366 e 1920.
+
+## 17.7.0 · Make em tela cheia no camarim e contorno de pintar a área (2026-12-23)
+
+Pedido do usuário: o contorno continuava estranho; a tela ficou bugada; não gostou da disposição. Escolheu (pergunta com opções): camarim em tela cheia e contorno de pintar a área.
+
+**O bug da tela**
+- O cartão do ateliê tem altura fixa de no máximo 500 px (mg4.css). Com a penteadeira da 17.6 o espelho estourava a caixa: bancada e cadeira cortadas, e em monitor grande tudo virava uma janelinha de 1040×500 no meio.
+
+**Camarim em tela cheia (só a make; mx7.css, atelie7.js)**
+- A prova ocupa a área inteira do jogo: parede do camarim com luz atrás do espelho.
+- Espelho com lâmpadas (agora nos quatro lados) cresce com a tela: 340 px em 1280×720, 388 px em 1366×768, 700 px em 1920×1080.
+- O cartão da etapa fica preso na parede à direita (papel creme com alfinete): instruções, cartela da base, escolhas e ficha.
+- Bancada de ponta a ponta com um item por etapa (o atual sobe, brilha e mostra o nome) e a cadeira de veludo bem na frente do espelho.
+- A cartela da base foi rearrumada para caber no cartão (comparação em cima, amostras embaixo).
+
+**Contorno: pintar a área (a7Rub, no lugar do traço)**
+- Uma área acende no rosto (maçã do rosto; nariz nos conceitos médios; mandíbula nos difíceis) com contorno pontilhado pulsando e o nome.
+- Segure o clique e esfregue: só pinta enquanto o pincel encostado se mexe. A barrinha no pincel enche e tem a faixa verde (na medida); ✔ Pronto passa para a próxima área.
+- Pouco = fraco; demais = pesado (fica mais escuro no rosto); fora da área = borrão no rosto e perde nota. O outro lado copia ao vivo.
+- Teclado: setas movem, segurar E esfrega, toque rápido no E = pronto. O balanço da cadeira no contorno ficou na metade.
+- Cores do contorno mais fortes para aparecerem também em pele escura.
+
+**Verificação**
+- Robô de pintura: na medida 0,98; fraco (barrinha pela metade) 0,64; pesado 0,30; 0 erros.
+- Telas em 1280×720, 1366×768 e 1920×1080 sem corte; make completa e maquiagem curta da Transformação jogadas, 0 erros; cartela da base acerta "MESMO TOM DA PELE!"; tutorial da make com o passo novo.
+- sim clássica 4 e All Stars 3 (stuck 0, errors {}), invariante OK, franquia OK, camarim OK, flowtests crown/elim OK (só o aviso de CORS da fonte), QA sem erros de JavaScript (uma parada de ~60 s na cena de abertura, a mesma da 17.5; não é da make).
+
+---
+
+## 17.6.0 · Make na penteadeira, contorno traçado com o pincel e prova mais difícil (2026-12-23)
+
+Pedido do usuário: o contorno estava esquisito; a prova estava fácil demais; e o quadro ficava feio em tela pequena (rostinho no canto esquerdo e um painel enorme só com instruções). Sugestão dele: algo bonito, como se ela estivesse sentada na cadeira olhando para o espelho, com as coisas em volta.
+
+**Penteadeira (atelie7.js a7Penteadeira, mx7.css)**
+- O rosto agora é o reflexo num espelho de camarim com moldura dourada e lâmpadas acesas (piscando de leve), vidro com reflexo, papel de parede atrás.
+- Embaixo, a bancada com um item por etapa (📒 conceito, 🧴 base, 🎨 sombra, 🖌️ contorno, ✒️ delineador, 🪶 cílios, 💄 batom): o item da etapa atual sobe e brilha; os feitos ficam coloridos. Na frente, o encosto da cadeira de veludo.
+- O rosto aparece mais de perto no espelho (zoom), o tamanho acompanha a altura da tela, e as escolhas feitas (conceito, sombra, batom) viram plaquinhas no alto do espelho.
+- O painel da direita virou uma bandeja com instrução curta e visual de cada etapa (contorno, olhos, delineado, cílios).
+- Vale também para a maquiagem curta da Transformação em Dupla (mk7Face).
+
+**Contorno novo (a7Trace)**
+- Saiu o pincel minúsculo andando sozinho com ↑ ↓.
+- Agora: segure o clique e arraste o pincel do ● verde até o ✚ pelo pontilhado dourado; o rastro fica verde, amarelo ou vermelho conforme a precisão, e o outro lado do rosto copia sozinho, ao vivo.
+- Maçã do rosto sempre; nariz nos conceitos médios; mandíbula nos difíceis. Teclado: setas movem o pincel e segurar E encosta.
+- Nota por traço = precisão × quanto do caminho foi percorrido; começar longe do ● avisa "Comece no ●".
+
+**Mais difícil**
+- A cliente se mexe na cadeira: no contorno, no delineado, nos cílios e no brilho o reflexo balança e os alvos andam junto. Balança mais nos conceitos difíceis e na dificuldade alta, menos com talento em maquiagem.
+- Folga geral menor (KF 0,88 + 0,3·habilidade em vez de 1 + 0,3·habilidade); base com amostras mais parecidas, 11 s e tolerância menor; esfumado com faixa menor; delineado e cílios com alvo menor.
+
+**Tutorial e textos**
+- TUT25.make7: novos passos "Contorno: trace com o pincel" e "Ela se mexe na cadeira!". Regras e teclas do cartão atualizadas (mouse: clicar · arrastar o pincel).
+
+**Verificação**
+- Robô de contorno: traço fiel 0,96; tremido de ±6 px 0,89; tremido de ±12 px cai para "ok"; 0 erros.
+- Make completa jogada pelo robô (conceito → acabamento → ficha) e maquiagem curta da Transformação: telas revisadas, 0 erros. Tutorial da make abre pelo teclado e o jogo começa depois.
+- sim clássica 4 e All Stars 3 (stuck 0, errors {}), invariante OK, franquia OK, camarim OK, flowtests crown/elim OK (só o aviso de CORS da fonte), QA sem erros de JavaScript (uma parada de ~60 s no Comercial de TV, onde o robô não sabe montar a fita; não é da make).
+
+---
+
+## 17.5.0 · Tutorial em partes em todos os desafios, cartela de base na make e demos novas (2026-12-23)
+
+Pedido do usuário: atualizar as demos dos cartões da comédia e da novela; adorou o tutorial em partes e quer o mesmo em todos os desafios, completando os que já existem; e a parte da base na maquiagem (subir seta para achar o tom) ficou confusa e estranha.
+
+**Tutorial em partes em todos os desafios (src/systems/tut25.js, novo)**
+- TUT25 traz 1 a 3 passos com desenho para cada desafio (dança, canto, espelho, paparazzi, pose, salto, luz, fio, ateliê, maquiagem, look, novela, cena, piada, sofá, improviso, plateia, transformação, costura, make, novela das 9, número vocal, coreografia, cinema), no mesmo visual do tutorial da Ilha de Edição (ed21Coach).
+- Abre na primeira vez de cada desafio, logo depois do "Começar" do cartão: gfxTutGo é embrulhado e só libera o jogo quando o tutorial fecha. Cartões fora do palco (Transformação em Dupla) ganham o tutorial antes do onGo.
+- Enquanto está aberto, um marcador escondido no #m faz wblk() valer e todo jogo pausa; o atalho de teclas do cartão (gamefx.js) deixa as teclas para o tutorial.
+- Botão "📖 Tutorial" no cartão de introdução para rever quando quiser.
+- Humor e terror continuam com os tutoriais por parte que já tinham (H7TUT e a fita).
+
+**Make de Conceito: cartela de base (atelie7.js, mx7.css)**
+- Saiu o ajuste com ← → (claro/escuro) e ↑ ↓ (dourado/rosado) segurando seta.
+- Agora: cartela de 15 amostras (colunas: mais clara → mais escura; linhas: mais rosada · meio-termo · mais dourada). Clicar testa a amostra no rosto na hora; um quadro dividido mostra pescoço | base lado a lado ("a linha do meio sumiu? acertou!"); ✔ Aplicar (ou E). Setas e E continuam funcionando, uma amostra por toque.
+- A posição do tom certo na cartela é sorteada, sem amostras repetidas nas pontas da escala; com mais habilidade as amostras ficam mais distintas. Tempo 14 s; a nota e as frases continuam as mesmas.
+
+**Demos dos cartões (humor7.js)**
+- Comédia: em vez da barra de risada, a plateia de carinhas (gargalhando → sorrindo, a hora de falar) e o anel da pausa fechando no dourado.
+- Novela e terror: em vez da barra de segurar, cartas de emoção e depois as 3 cartas de intensidade (contida · firme · explosiva). A Novela das 9 de decorar (atuacao22) já não tinha barra.
+
+**Verificação**
+- Robô de tutoriais (__coachTest) em 27 desafios: todos abrem o tutorial certo pelo teclado, depois o jogo começa (contagem rodando); humor e terror sem tutorial extra; botão 📖 presente; 0 erros.
+- Cartela de base jogada: 15 amostras, clique testa no rosto, setas andam, amostra certa = "MESMO TOM DA PELE!"; telas revisadas (pele clara, média e escura).
+- sim clássica 4 e All Stars 3 (stuck 0, errors {}), invariante OK, franquia OK, camarim OK, flowtests crown/elim OK (só o aviso de CORS da fonte), QA sem erros de JavaScript (a 1ª rodada travou numa cena de abertura; a 2ª passou normal).
+
+---
+
+## 17.4.0 · Tutorial em passos e peças sem estrela (2026-12-23)
+
+Pedido do usuário: não entendeu a dinâmica depois das peças; quer o tutorial bem explicado. Não gostou da estrela (coringa) nas peças: não ficou intuitivo.
+
+**Tutorial (ed21Coach em edicao21.js; H7TUT e h7Coach em humor7.js)**
+- Cartão em passos por cima do jogo, com desenho, ◀ Voltar / Próximo ▶ / Pular, bolinhas de progresso e teclado (E, setas, Esc). Aparece na primeira vez de cada parte (guardado em dsb_tut17); o jogo e o relógio param enquanto está aberto.
+- Fita (5 passos): monte a fita · encaixe certo e torto (desenho com ✓ e ✕) · moedas e força (peça de exemplo com legenda) · o pedido da emissora e a Audiência · Gravar e o que vem depois. Botão ❓ Como funciona na fita para rever quando quiser.
+- Segunda parte: Hora do palco + Leia a plateia (🤣 espere → 😄 fale → 😒🥱 demorou); Interrupção da plateia; A pausa da piada final (anel animado mostrando o momento verde); Gravando a cena (emoção); Agora, a intensidade (Contida / Firme / Explosiva, com exemplos); Fuja do zumbi.
+- Frase fixa durante a jogada: "Aperte 🎤 quando a plateia… 😄", "Aperte 💥 quando o anel…", "Qual intensidade a fala pede?".
+- Robôs (navigator.webdriver) pulam os tutoriais; o teste os força com window.__coachTest.
+
+**Peças sem estrela**
+- Saiu o encaixe coringa ★: só os 4 formatos (triângulo, bolinha, onda, quadrado).
+
+**Verificação**
+- Robô com tutoriais: roast (9 cartões, até a pausa) 72 e terror (8 cartões, até a fuga) 50; 0 erros; telas revisadas.
+- sim clássica 4 e All Stars 3 (stuck 0, errors {}), invariante OK, franquia OK, camarim OK, flowtests crown/elim OK (só o aviso de CORS da fonte), QA sem erros de JavaScript.
+
+---
+
+## 17.3.0 · Fita VHS por desafio, custo e atributo pelo talento, melhor fita imprevisível e fim das barras (2026-12-23)
+
+Pedido do usuário: a edição melhorou muito; agora deixar a tela mais bonita, com cara de VHS e TV e no visual de cada desafio; cada peça com custo e atributos de acordo com a habilidade; algo mais aleatório e não linear (não uma sequência bonitinha que ele já sabe, mas a melhor fita para aquela situação); e trocar as segundas partes de segurar na barra (ele escolheu: as duas).
+
+**Ilha de Edição (edicao21.js, edicao21.css)**
+- Visual de videocassete: ● REC piscando, timecode ▶ 00:00:00, tarja da emissora, linhas de varredura, faixa de tracking passando, carretéis nas pontas da fita, ■ STOP no fechamento.
+- Cores e fundo de cada desafio (ED21T): terror verde (sessão da meia-noite), novela rosa, roast laranja (fogo), veneno verde-ácido, comercial ciano, cozinha xadrez amarelo, marca rosa glam, imitação roxo e dourado.
+- Cada peça mostra o custo em moedas 🪙 (ou "grátis") e um atributo da prova com força ●●●○ (humor, impacto, drama; no terror, medo). Os dois saem do talento (Humor na comédia, Atuação na cena): queen forte paga menos e tira mais força de cada peça; queen fraca, o contrário.
+- A verba é curta e aparece em moedas; peça que estoura a verba treme e avisa "Sem verba!".
+- Imprevisível: os encaixes são sorteados (com ★ coringa às vezes) e não existe uma fileira desenhada de propósito. A cada rodada a emissora pede um atributo (vale o dobro), às vezes com verba cortada ou patrocínio. A melhor fita é a de maior audiência naquela situação (encaixes + força ponderada + coerência), calculada testando todas as combinações dentro da verba; às vezes um encaixe torto vale por uma peça fortíssima. Sempre existe pelo menos uma fita inteira que cabe na verba.
+- IBOPE ao vivo, sem número, mostra quanto falta para a melhor fita ("★ melhor fita!"). Nota = 20 + 80 × (audiência / melhor possível).
+
+**Fim das barras (humor7.js, mx7.css)**
+- Terror e novela: depois da emoção, a intensidade é escolhida lendo a fala: 🤫 Contida, 😤 Firme ou 🤯 Explosiva. Exata = na medida; um passo = exagerou ou faltou entrega; dois passos acima = canastrona.
+- Comédia: a barra da risada virou uma fileira de 12 rostos da plateia: 🤣 ainda gargalhando (cedo), 😄 só sorrindo (a hora de falar), 😒 esfriando, 🥱 entediada. Foram escolhidos ícones que a fonte pixel desenha diferentes.
+- A pausa antes da punchline virou um anel que fecha sozinho: clique (ou E) quando ele encostar no anel dourado.
+- Cartões de regras, teclas e talento atualizados.
+
+**Verificação**
+- Robô da edição: melhor fita 99–100 no terror e na cozinha; veneno All Stars OK; peça fora da verba bloqueada. Telas revisadas nos temas terror, roast, veneno e cozinha.
+- Robô completo: roast 72 e imitação 79 (rostos e anel), terror 57 (emoção, intensidade, fuga). 0 erros.
+- sim clássica 4 e All Stars 3 (stuck 0, errors {}), invariante OK, franquia OK, camarim OK, flowtests crown/elim OK (só o aviso de CORS da fonte), QA sem erros de JavaScript.
+- Ainda pendente: as demonstrações animadas dos cartões da comédia e da novela ainda desenham a barra antiga.
+
+---
+
+## 17.2.0 · Ilha de Edição vira quebra-cabeça de verdade (2026-12-23)
+
+Pedido do usuário: a edição estava horrível, com informação e texto demais e cards de 15 linhas; ele queria peças de quebra-cabeça de verdade, com encaixes que dão certo de um lado e de outro não. Simples, intuitivo e divertido, para qualquer pessoa conseguir jogar.
+
+**O que mudou (src/games/edicao21.js e edicao21.css reescritos)**
+- Saíram da tela: orçamento, 5 atributos, categorias, clipes extras, regras por prova, painel de detalhes e os textos dos cards.
+- No alto fica uma fita com 🎬, uma vaga por parte do roteiro (Personagem, Conflito, Reviravolta, Final…) e FIM.
+- Embaixo de cada vaga ficam 3 peças (4 no All Stars), só com emoji e um nome curto.
+- Cada peça tem um buraco à esquerda e um pino à direita, com formato e cor: triângulo rosa, bolinha amarela, onda verde e quadrado lilás. Pino e buraco iguais = a peça entra justa e aparece um ✓ verde. Diferentes = fica uma fresta com ✕ vermelho.
+- As iscas encaixam de um lado só (ou de nenhum). A única fileira que fecha inteira é a que conta a melhor história (a combinação mais coerente pelo fit do humor7, calculada testando todas).
+- Para jogar: clicar ou arrastar a peça (ela segue o mouse e a vaga certa acende); clicar na peça da fita tira ela. Teclado: ← → parte, ↑ ↓ peça, E coloca, Backspace tira.
+- Na primeira vez, as peças da primeira coluna pulsam e aparece uma frase de instrução. Rodapé: bolinhas dos encaixes + "N de M encaixes" + Gravar.
+- O fechamento mostra a fita montada, estrelas no lugar do número e uma frase ("Fita perfeita!" / "Um encaixe ficou torto"). Fita perfeita solta confete.
+- A nota (prod) usa 64% encaixes, 18% coerência da história e 18% de base, mais o talento. Fita perfeita dá 100; uma peça torta, cerca de 73. O contrato com o humor7 é o mesmo.
+- Textos dos cartões de regras e a demonstração (peças com pino entrando na fita) atualizados.
+
+**Verificação**
+- Robô: terror (fileira certa) 100 e "Fita perfeita"; roast All Stars (certa) 100; imitação aleatória 73 com 1 encaixe torto; terror aleatório com 2 tortos. Arrastar testado. 0 erros. Telas revisadas (peças ajustadas para caber 3 ou 4 fileiras).
+- sim clássica 4 e All Stars 3 (stuck 0, errors {}), invariante OK, franquia OK, camarim OK, flowtests crown/elim OK (só o aviso de CORS da fonte), QA sem erros de JavaScript.
+
+---
+
+## 17.1.0 · Castelo do terror, Drag Família fora, Improviso Relâmpago e Laboratório de provas (2026-12-23)
+
+Pedido do usuário: castelo gótico para o filme de terror; tirar a "transformação familiar" (igual ao Makeover); melhorar o desafio de escolher pela seta a reação que combina (cansativo); e uma aba separada para testar as provas sem precisar de temporada.
+
+**Castelo do Brejo (estudio23.js `E23SET.castelo`, humor7.js)**
+- O Filme de Terror agora é gravado num salão gótico desenhado: paredes de pedra, janelas em arco com lua e relâmpagos, quadro com olhos que seguem, escadaria com tapete, armaduras, teias, candelabros e morcegos. Névoa rasteira passa na frente das queens, recortada na área do cenário.
+- Sai a tinta verde antiga sobre o palco.
+
+**Drag Família fora do sorteio (provas21.js `PV21OFF`)**
+- Era a mesma prova de transformação do Makeover. Ao montar a temporada, o episódio é trocado por outro com prova diferente. Temporadas salvas que já tinham o episódio continuam funcionando.
+
+**Improviso Relâmpago (src/games/improviso24.js, improviso24.css; substitui o Improviso das 4 cartas)**
+- Antes: 3 rodadas iguais, 4 frases longas, escolher o tipo de reação pela seta.
+- Agora: 6 momentos curtos e diferentes: deixa da parceira (3 respostas), palavra gritada pela plateia, CONGELA! (justificar a pose da parceira), deixa e fechamento com callback.
+- A energia da cena cai enquanto você pensa (depois de 1,5 s de leitura); acertar rápido reacende. All Stars drena mais rápido. O talento de atuação deixa a queda mais lenta.
+- Clique, 1–3 ou setas + E. Ficha final com motivos; a relação com a parceira muda.
+
+**Laboratório de provas (src/systems/lab24.js, lab24.css; botão 🧪 no menu principal)**
+- Lista as 46 provas: principais (com a variante do episódio), minidesafios e jogos da final, com filtros e a opção All Stars.
+- Cada prova roda numa temporada de mentira (slot 9), com botão "✕ Sair do teste". No fim mostra a nota, os motivos e Jogar de novo / Outras provas / Menu.
+- Não toca save, Hall da Fama, trajetória nem recordes das provas (mg4Best só lê no laboratório).
+- O robô de QA evita o laboratório para continuar testando temporadas.
+
+**Verificação**
+- npm run check OK.
+- Improviso (robô): bom 95 (clássica) e 98 (All Stars), aleatório 74, parado 2, 0 erros. Telas revisadas.
+- Terror: robô passou pela edição até a perseguição no castelo; telas revisadas, 0 erros.
+- Harness: Drag Família 0 em 300 sorteios; o Makeover continua aparecendo.
+- Laboratório (robô a partir do menu): lista com 46 provas, filtro de minis 24, Improviso até o fim com nota, Herdeiras em All Stars (slot 9, ASM 1), sair no meio volta à lista, menu volta com S limpo, recordes intactos, 0 erros.
+- sim clássica 4 e All Stars 3 (stuck 0, errors {}), invariante OK, franquia OK, camarim OK, flowtests crown/elim OK (só o aviso de CORS da fonte), QA sem erros de JavaScript.
+
+---
+
+## 17.0.0 · Estúdio de Cinema: provas de atuação como produções de verdade (2026-12-22)
+
+Pedido do usuário (seção 8 da especificação): provas de atuação cinematográficas, com cenário próprio, figurino por personagem, roteiro em cenas, mecânica de atuação com vários fatores, direção de câmera e variedade de produções. "Qualidade acima de quantidade."
+
+**Três produções originais (src/games/estudio23.js, estudio23.css)**
+- Herdeiras do Inferninho (sátira de reality · comédia dramática): salão da mansão, cozinha, jardim com piscina de lava e confessionário. Matriarca, herdeira interesseira, amiga falsa e empregada que sabe de tudo.
+- Delegacia 24 Cílios (comédia policial): delegacia com quadro de provas, sala de interrogatório e beco com chuva e neon. Detetive, suspeita glamourosa, delegada estressada e informante.
+- Planeta Purpurina (ficção científica): ponte da nave, superfície de purpurina e sala de máquinas. Capitã, alienígena, androide e cientista maluca.
+- Cada cenário é desenhado com objetos, luz e animação (fogo, lustre, lava, ventilador, chuva, estrelas, reator). Nada de só trocar a cor do fundo.
+- Cada personagem tem nome, papel na história, jeito, talentos que o papel pede, figurino completo (roupa, peruca, maquiagem, joias) e acessório desenhado por cima (chifres, chapéu de detetive, lupa, distintivo, antenas, avental, tubo de ensaio…). As colegas recebem os outros papéis.
+- Roteiro em cenas, com falas próprias de cada papel: bordão, fala de abertura, resposta cômica, monólogo e fala final.
+
+**Mecânica (cada momento mede uma coisa)**
+- Intenção da fala (o papel e a direção da cena decidem), timing cômico (responder no respiro ✦; cedo atropela, tarde perde), expressão em close (a cara e o tamanho; sátira aguenta exagero, policial e ficção não), química (dar o momento, jogar junto, roubar a cena ou voltar ao texto; usa a relação com a colega e mexe nela), bordão de memória e monólogo montado na ordem do arco.
+- A nota soma interpretação, timing, expressão, química, texto, destaque e adaptação ao papel (talentos x papel). Exagero, fala esquecida, timing errado e falta de química aparecem nos motivos.
+- All Stars: take 2 (a mesma fala com outra intenção), menos tempo e respiro mais curto.
+
+**Direção**
+- Cartaz da produção, escolha do papel com o figurino na tela, claquete a cada cena, tarja de cinema, escurecimento entre cenas, plano geral do cenário, close em cada personagem com legenda, plano médio nos diálogos, close nas reações e luz de destaque no monólogo.
+
+**Integração**
+- As três entram no sorteio da temporada (família de atuação, no máximo 2 por temporada; nunca a mesma produção duas vezes). Aula da Tina, cartão de como jogar, dicas e demonstração próprios.
+
+**Verificação**
+- Robô jogando as três produções com cliques reais (clássica e All Stars) e jogadora parada: 0 erros de JavaScript. Fotos de todos os cenários conferidas.
+- check, sim clássica (4) e All Stars (3), invariante, test-franquia, test-camarim, flowtests e QA de 60 s: tudo OK.
+
+---
+
+## 16.1.0 · Novela das 9 com mecânica própria: decorar, gravar e decidir (2026-12-22)
+
+Pedido do usuário: criar mecânicas novas para as provas de atuação. Antes, a Novela e o Filme de Terror eram o mesmo jogo (escolher a emoção e segurar a intensidade).
+
+**Novela das 9 (src/games/atuacao22.js, atuacao22.css)**
+- Personagem: Mocinha, Vilã ou Gêmea. A escolha muda como cada imprevisto cai na cena.
+- Leitura de mesa: o roteiro do capítulo (4 capítulos originais) com as palavras-chave em dourado. O tempo cresce com Atuação. "Já decorei" começa antes e dá confiança, e esperar o tempo todo não é punido.
+- Gravação: a colega dá a deixa, a sua fala aparece com lacunas e você completa de memória. As opções são todas plausíveis. Se der branco, a colega segura a cena.
+- Imprevistos (esquecimento, diretora, cenário caindo, tapa fora do roteiro): 4 saídas sem pistas. O resultado depende da personagem e dos talentos e muda a próxima fala: mais tempo se a cena cresceu, menos se você ficou nervosa. O tapa mexe na relação com a colega. Sem resposta, a câmera segue com a saída discreta, sem punição.
+- All Stars: 4 falas, 4 opções por lacuna, 2 imprevistos e a nota da diretora, que troca uma palavra do roteiro no meio da gravação (vale a palavra nova).
+- Resultado sem números: texto decorado, ritmo das deixas, imprevistos e personagem, com motivos.
+- Aula da Tina própria antes da primeira Novela. Cartão, dicas e demonstração reescritos. A Novela saiu da Ilha de Edição; o Terror continua com edição, fuga do zumbi e emoção.
+
+**Outros**
+- A animação do cartão "como jogar" das provas com edição mostrava um quebra-cabeça; agora mostra clipes entrando na linha do tempo.
+- Sorteio da temporada: o mesmo jogo duas vezes ficou bem mais caro (0 repetições em 200 sorteios). A Coreografia do Número Final é fixa e não conta.
+
+**Verificação**
+- Robô jogando a Novela com cliques reais: clássica (nota 91), All Stars com nota da diretora (89), mini (78) e jogadora parada (26, imprevisto sem punição). 0 erros de JavaScript.
+- check, sim clássica (4 temporadas) e All Stars (3), invariante, test-franquia, test-camarim, flowtests coroação e eliminação e QA de 60 s: tudo OK, 0 travamentos e 0 erros.
+
+---
+
+## 16.0.0 · Delegação consertada, Bastidores leves, Ilha de Edição e provas variadas (2026-12-22)
+
+Pedido do usuário: corrigir a delegação das provas, reformular o Lounge (Bastidores), reduzir informação, variar as provas de verdade e trocar o quebra-cabeça da edição por uma mecânica de clipes.
+
+**Delegação (musica7.js · teamsScr, provas17.js · p17Divide)**
+- Causa: com outra queen como capitã, os botões de função apareciam clicáveis, mas clicar nas colegas só dava "Das outras eu cuido" e a sua troca era um pedido único. Na prática, nada mudava. A mesma escolha ("quem fica com a parte difícil") ainda era perguntada de novo numa segunda tela.
+- Agora todo botão funciona: a escolha fica destacada, dá para trocar quantas vezes quiser, há "↺ Desfazer", e só vale ao clicar em "✔ Confirmar e começar".
+- Com outra capitã, cada mudança é uma sugestão sua: ela topa (função melhor para a colega, ou relação boa) ou não gosta, e isso entra no encaixe e na relação com ela.
+- A segunda tela pergunta só a sua postura (escolher e confirmar). A parte difícil sai da divisão de funções (`p17Dif`).
+- Tela enxuta: o número no botão é a aptidão dela naquela função. Saíram a legenda, a lista de outros grupos e as linhas extras.
+
+**Bastidores e Camarim (lounge16.js, salas21.css)**
+- A conversa não aproxima mais a câmera (em tela grande a sala virava tela cheia). Só a cena da noite aproxima.
+- Balões que sobravam do palco e da Werk Room são apagados ao entrar. O contador virou só 🥂.
+- A conversa virou um cartão menor, arredondado e translúcido, com opções em pílula. A sala continua aparecendo em volta. O Camarim Vermelho usa o mesmo cartão.
+
+**Ilha de Edição (src/games/edicao21.js, edicao21.css), no lugar do quebra-cabeça**
+- Antes, o roteiro era sorteado (um dos 6 melhores) e a jogadora só montava um quebra-cabeça da arte do cenário.
+- Agora cada peça é um clipe: categoria (desafio, humor, discussão, revelação, reação, confessionário, drama, atuação, passarela, aliança, traição), 5 atributos (Drama, Humor, Carisma, Narrativa, Impacto), pontas de entrada e saída (⚡ 😂 💧 ✨) e custo.
+- Você escolhe um clipe de cada parte do roteiro e extras opcionais, e decide a ordem na linha do tempo. Os encaixes entre vizinhos podem combinar, ficar neutros ou não combinar, e há combos com nome ("Bomba!", "Queixo no chão") e penalidades ("Quebra de clima").
+- Cada prova tem a sua regra e os seus clipes: Roast pede 3 humores, Comercial pede no máximo 4 clipes terminando em ✨, Cozinha tem menos tempo e extras de graça, Novela pede Revelação depois de Discussão… No All Stars, extras custam mais e nenhum corte pode brigar.
+- As escolhas seguem para o número: as peças escolhidas viram o roteiro (`pl`), e a nota da edição entra como antes (`prod`).
+- Tutorial, dicas e cartões dessas provas reescritos.
+
+**Variedade das provas (src/systems/provas21.js)**
+- Causa: seis provas usam o mesmo motor de fala/humor, e o sorteio só limitava o jogo, não o motor.
+- No máximo 2 provas por família de motor, nunca a mesma família em episódios seguidos, e memória das últimas 3 temporadas para não repetir provas. Os episódios do tema ficam.
+
+**Verificação**
+- Delegação: teste de ponta a ponta com clique de mouse (você capitã, outra capitã, sorteio): seleção, destaque, troca, desfazer, confirmação, registro em `S.mx7tm` e postura → prova.
+- Ilha de Edição: aberta numa prova de imitação, numa de roast e numa de novela; edição fechada e o número segue (`prod` 86–89).
+- Sorteio em 10 temporadas: 0 famílias acima de 2, 0 famílias seguidas, 0 provas repetidas da temporada anterior.
+- check, test-camarim, test-franquia, sim clássico e All Stars (stuck 0, sem erros), invariante, flowtest crown/elim e QA de 60 s: tudo OK.
+
+---
+
+## 15.1.0 · Batom destravado, menos informação e provas coerentes (2026-12-22)
+
+Pedido do usuário: o batom travava sem eliminar ninguém; muita informação no lip sync e nas avaliações; Camarim bagunçado, sem limite e piscando; a "Design Challenge" virava prova de maquiagem com júri e tutorial falando de roupa.
+
+**Batom**
+- Causa: a tela do batom é de página cheia, e a cena da eliminação começava nesse modo, com a barra "Continuar" escondida. O ritmo manual esperava para sempre. Acontecia até sem o camarim.
+- Correção (`asout`, core.js): volta ao modo dock e limpa o painel antes da eliminação.
+
+**Menos informação**
+- Júri: o painel "Sua semana" vira uma linha recolhida, com os detalhes no clique.
+- Lip sync: saíram os cartões de estilo antes da música. As notas da dublagem ficam recolhidas ("📊 Ver as notas da dublagem").
+
+**Camarim Vermelho**
+- No máximo 4 cenas das outras queens por noite; o bar puxa só 1.
+- As queens desviam dos móveis (rota por bfs).
+- Saíram o zoom e o escurecimento forte. Falas do júri que sobravam são apagadas ao entrar.
+- Painel com esqueleto fixo, que só atualiza o que mudou (fim da piscada). Mostra as 2 últimas linhas do que aconteceu, no máximo 3 opções por conversa, e a explicação da opção vai para a dica ao passar o mouse.
+- Conversas em particular que você não ouviu não aparecem mais no texto.
+
+**Provas**
+- Causa: o rodízio trocava o jogo principal dentro da família "moda" (costura ↔ maquiagem ↔ transformação), mas o briefing, o tutorial e o júri continuavam os da prova original.
+- A prova principal nunca troca de jogo (mg4.js `mg4Solve`/`syGPlan`/`syGApply`, e story.js). Para não repetir o mesmo jogo duas provas seguidas, a ordem das provas é que muda.
+- O júri fala do que você fez de fato: Maquiagem, Transformação, Capricho, Visual da marca, Fantasia (`cmG`/`cmL`/`cmP` em core.js).
+- Briefings e descrições revistos: Makeover, Drag Família, Grande Final, Cozinha da Diva, Escola de Samba.
+
+**Verificação**
+- check, test-camarim, test-franquia, invariante, flowtest crown/elim e QA de 60 s: tudo OK, 0 erros de JavaScript.
+- Rodízio em 12 temporadas: 0 trocas de jogo principal.
+- Batom testado no navegador: segue para "Depois do batom" e o Confessionário.
+
+---
+
+## 15.0.0 · Camarim Vermelho: política, negociação e batom no All Stars (2026-12-21)
+
+Pedido do usuário: transformar a eliminação do All Stars numa experiência social e estratégica, com conversas, negociações, alianças, promessas, traições e consequências reais, mantendo o batom. O nome "Untucked" não foi usado, porque é do programa real (regra do universo original): o espaço se chama **Camarim Vermelho**.
+
+**Ordem do episódio All Stars**
+- Júri: a Madame anuncia que duas queens terão o batom nas mãos, chama as duas melhores, depois as duas em risco. O botão final vira "🥂 Ir para o Camarim Vermelho".
+- Camarim Vermelho → Lip Sync pelo Legado → a vencedora escreve um nome no batom → revelação → eliminação → "Depois do batom" nos Bastidores.
+- A regra não mudou: só quem vence o lip sync escolhe, entre as duas em risco.
+
+**O Camarim (src/systems/camarim20.js, assets/css/camarim20.css)**
+- Sala própria e andável (veludo, espelhos com lâmpadas, sofá, bar, porta do palco). As queens salvas circulam; as vencedoras ficam no sofá com 💄; as em risco nos cantos.
+- As queens do jogo agem sozinhas, em cenas: pedido à vencedora, pressão de uma salva, alguém apontando uma ameaça maior (pode ser você), aliança em segredo, aliança que racha, promessa de outro episódio cobrada, mentira descoberta, promessa dupla descoberta, choro e consolo, "ouvi meu nome na sua boca", olhar silencioso entre as vencedoras e trégua.
+- Conversas em particular só se ouvem de perto (ou do bar, que gasta uma conversa). Momentos tensos escurecem a sala e fecham a câmera.
+- Você tem 3 conversas. As opções dependem do seu papel (vencedora, em risco ou salva) e da história: cobrar promessa, prometer proteção, mentir, revelar o que ouviu, propor aliança, combinar um nome com a outra vencedora, defender uma aliada, pedir a cabeça de uma rival, ficar em silêncio. Ficar quieta não é punido.
+- Cada queen tem um estilo de jogo (emotiva, leal, competitiva, estrategista, manipuladora, impulsiva) tirado do temperamento; ele muda o que ela pede, como reage e como decide.
+
+**Sistema persistente (S.pol)**
+- Alianças com confiança e histórico, promessas registradas (salvar, proteger por 3 episódios, escrever um nome, defender), mentiras, memória de fatos, reputação de palavra e quanto cada uma virou alvo.
+- A decisão do batom (`cvDecide`) soma ameaça competitiva, nota da noite, amizade, alianças, promessas, traições antigas, vinganças e o que aconteceu no camarim, com acaso. Não é sempre a pior nota que sai.
+- Depois do batom (`cvOut`): promessas cumpridas ou quebradas, aliada eliminada vira traição, a amiga de quem saiu perde a confiança (e pode fechar aliança de vingança), rivais comemoram, estrategistas comentam, quem foi salva fica devendo.
+- Na Werk Room as queens lembram do que aconteceu com você (promessa quebrada, palavra cumprida, mentira, salvamento).
+- Na hora de você escrever no batom, a tela lembra o que você prometeu e quem te traiu.
+
+**Verificação**
+- Novo `tools/test-camarim.cjs`: os 10 casos pedidos (pedido, aliança, traição revelada, promessa cobrada em outro episódio, mentira descoberta, rival forte eliminada, você como alvo, amizade ferida, aliança fortalecida, continuidade e save), o fluxo completo e a sua promessa quebrada. Tudo certo, 0 erros.
+- check, sim clássico (4 temporadas) e All Stars (3 temporadas, 0 travamentos), invariante, flowtest crown/elim, QA 60 s e test-franquia: tudo certo. Capturas conferidas: camarim como salva, como vencedora e em risco, diálogo e repercussão nos Bastidores.
+
+---
+
+## 14.6.0 · Sem encarte, Histórico novo e a roupa da última participação (2026-12-21)
+
+Pedido do usuário: tirar a aba "encarte", deixar o Histórico da queen mais organizado, bonito e com menos informação, e mostrar a queen sempre com a roupa da última participação dela na temporada.
+
+**Encarte removido**
+- `booklet()` saiu da videoteca9 (e do `VT.X`), com o CSS `vt-bk` e os botões de encarte do Hall. Nas Reprises o botão virou "🏆 Ver no Hall da Fama".
+
+**Histórico novo (`qHistV` em canal10.js, CSS `.h24*`)**
+- À esquerda, fixo: moldura grande, persona, frase e 4 números (coroas, vitórias, temporadas, melhor colocação).
+- À direita, um cartão por temporada (a mais recente primeiro), nas cores do tema: a queen de corpo inteiro com a roupa daquela participação, o logo do tema, o nome da temporada, a colocação (dourada se venceu), as vitórias e prêmios em uma linha e o desempenho semana a semana com o padrão `LB`.
+
+**Roupa da última participação**
+- `wdDress` guarda em `S.ul[id]` o último look de cada queen (o da jogadora vem de `S.lk`). `hof()` grava `ul` na entrada do Hall; `asGo` apaga ao voltar para um All Stars.
+- `hofLook(q)` (season.js) aplica `ul` sobre `q.o` e é usado no Hall (moldura, palco, tabela, recordes), no Histórico e nos cartões do All Stars. Entradas antigas, sem `ul`, mostram o visual de sempre.
+
+**Verificação**
+- check, test-franquia, sim (6 temporadas), invariante, flowtest crown/elim e QA de 60 s: tudo certo, 0 erros de JavaScript. Capturas do Histórico (queen com 2 temporadas) e do estojo aberto conferidas.
+
+---
+
+## 14.5.0 · Menos informação no Hall e desempenho padronizado em português (2026-12-21)
+
+Pedido do usuário: o Hall melhorou muito, mas tinha informação demais (os detalhes só deveriam aparecer com um clique) e o topo estava carregado. O desempenho da semana aparecia de um jeito em cada tela (inglês na galeria, português no Hall, outro na trajetória e no ranking), e o usuário escolheu a versão em português.
+
+**Hall**
+- No topo, a campeã mostra só o retrato, o nome, os 3 números e os botões: saíram a fileira de desempenho, os prêmios e a frase. A galeria das campeãs continua, e **Recordes da casa** abre só com um clique.
+- Cada fita começa **fechada**: capa menor, título, slogan, números e a frase da campeã. **📼 Abrir a fita** mostra o palco do elenco e a tabela semana a semana, e a capa cresce (`.h23:has(.h23-x[open])`).
+
+**Padrão único do desempenho** (`core.js`)
+- `LB` (rótulo): VIT, ALTA, OK, BAIXA, RISCO, FORA, TOP2, 3º, 4º, SAIU. `LBC` (classe de cor das células da tabela), `LBS` (uma letra, para o HUD) e `LBD` (descrição, para legendas e tooltips).
+- Cores iguais em toda parte (`game.css`, `theme.css`): VIT dourado, ALTA/TOP2/3º azul, OK cinza, BAIXA laranja, RISCO vermelho, FORA/SAIU apagado.
+- Telas acertadas: ranking da temporada (células e legenda), ficha e histórico da queen, trajetória (palavra no cartão grande, letra no caminho pequeno), julgamento (`judge5`, `juri17`), resumo da semana (`scorecard`, `story`), aula e equipes (`aula16`, `equipes16`), HUD (`menus.js`), Modo Madame e o arquivo de fitas (que agora lê `LB`).
+- "Track record" virou "Desempenho" e "wins" virou "vitória(s)".
+
+**Verificação**
+- Capturas do Hall (fechado e aberto), da ficha da queen e do ranking.
+- `npm run check`, `test-franquia`, sim, flowtest de eliminação e robô de QA. 0 erros.
+
+---
+
+## 14.4.0 · Hall da Fama: arquivo de fitas VHS detalhado (2026-12-21)
+
+Pedido do usuário: na galeria de molduras todas as queens apareciam com a mesma roupa (e não era a da promo) e as temporadas ficavam iguais. Pediu a fita VHS de volta, bonita e detalhada, com participantes, finalistas e vitórias, respeitando o tema.
+
+- Cada temporada é um **estojo VHS aberto** (`canal10.js`, `arq()`):
+  - À esquerda ficam a **lombada e a capa da promo** do tema, as mesmas artes das Reprises (`VT.X.part`, com `VT.X.rep = repShelf` exposto). Elas acompanham a rolagem.
+  - Na contracapa, nas cores do tema (`--a`, `--b`): logo, nome, slogan do tema, encarte e os números (queens, episódios, vitórias em desafios, quem mais venceu).
+  - **O palco do elenco:** o cenário do tema ao fundo e todas as queens de corpo inteiro, cada uma com o **figurino da promo** dela (`shwPromoO(tema, k, k)`, com o mesmo `k` da capa). A campeã é maior, com coroa, e as finalistas vêm em seguida. Cada uma tem a colocação embaixo e abre a trajetória ao clicar.
+  - Uma faixa com a campeã e as finalistas.
+  - **Elenco e desempenho semana a semana:** uma linha por queen, com retrato (busto no figurino da promo), colocação, prêmios, vitórias ⭐ e uma célula por episódio (VIT, ALTA, OK, BAIXA, RISCO, FORA, TOP2, 3º, SAIU), com legenda.
+- Fitas sem final usam o mesmo estojo, desbotado. A lombada mostra "—" no lugar de "null" (`repShelf`).
+- As artes são desenhadas aos poucos (fila `FRM` de funções). A primeira abertura leva cerca de 0,3 s.
+- Os estilos `.h22-*` da galeria saíram (só ficaram as abas `.h22-ab`), e os novos são `.h23-*`.
+- Verificação: capturas das três alas, com trajetórias de teste; `npm run check`, `test-franquia`, flowtest de coroação e robô de QA. 0 erros.
+
+---
+
+## 14.3.0 · Hall da Fama: galeria de retratos no lugar da videolocadora (2026-12-21)
+
+Pedido do usuário: a videolocadora tirou a magia do Hall e ficou parecida com a aba Reprises; as queens precisam aparecer, com destaque.
+
+- O arquivo virou a **Galeria das temporadas** (`canal10.js`, `arq()`): cada temporada é uma parede de veludo com o logo do tema, o nome, o número de queens e o encarte.
+- A campeã fica numa **moldura dourada grande**, sob o holofote, com nome, vitórias e prêmios. Todas as outras queens aparecem em **molduras douradas** menores (o mesmo retrato da galeria das campeãs), com a colocação, as vitórias e os prêmios embaixo. O 2º e o 3º lugar ficam com a legenda em dourado. Clicar em qualquer retrato abre a trajetória da queen.
+- Três alas, cada uma com a sua contagem: 👑 Temporadas, ⭐ All Stars e ✂️ Fitas sem final. A mais nova aparece primeiro. Nas fitas sem final a parede é apagada e as molduras ficam em tons de cinza.
+- **Desempenho:** as molduras são penduradas aos poucos (`HV` + `requestAnimationFrame`, até 12 ms por quadro). O espaço de cada uma já fica reservado, então nada pula. A primeira abertura caiu de 2,2 s para 0,35 s. Um `hofV` novo cancela a fila do anterior.
+- Os estilos `.h21-*` (videolocadora) saíram, e os novos são `.h22-*`.
+- Verificação: capturas das três alas, `npm run check`, `test-franquia`, flowtest de coroação e robô de QA. 0 erros.
+
+---
+
+## 14.2.0 · Videolocadora no Hall, gravação sem número e fim da versão para celular (2026-12-21)
+
+Pedido do usuário: o Hall ainda estava feio; "Produção #014" na gravação parecia número alto demais; o jogo não é para celular, então tudo que era de celular e toque devia sair.
+
+**Hall da Fama** (`canal10.js`, `canal10.css`)
+- O arquivo virou uma **videolocadora**: plaquinhas Temporadas, All Stars e Fitas sem final; as fitas ficam de pé numa prateleira de madeira, em ordem. Cada lombada tem a faixa na cor do tema com o número (T1, AS1), a etiqueta de papel com o nome da temporada e a campeã.
+- Clicar numa lombada puxa a fita (ela sobe e brilha) e abre o **estojo** embaixo: a capa com o logo do tema e o retrato grande da campeã, o 2º e o 3º lugar, o elenco em grade e o encarte.
+- Um espaço tracejado mostra onde entra a próxima fita (T5…).
+- Os estilos antigos `.h20-*` saíram, e os novos são `.h21-*`.
+
+**Gravação sem número** (`producao19.js`, `flow4.js`, `audiencia19.js`)
+- Ninguém vê mais "Produção #NNN". A gravação aparece como "Temporada inédita" (ou "All Stars inédito"), com a etiqueta "REC". O id interno continua, só para o jogo.
+
+**Celular e toque removidos**
+- Saíram os controles de toque: o direcional e o botão E na tela (`#tctl`), os botões das provas (`gpad`, `gpadV`, `gHoldPad`, `gpadCrowd`, `m37pad`, `mx7Pad*`, a cadeia `gpadFor`), a constante `TOUCH`, os auxiliares `jgTouch`/`t15Tch`/`uxTouch`, as listas `t:` de controles de toque das provas e os textos "toque…" / "(ou toque)".
+- Saíram também 62 blocos `@media` de tela pequena e de `pointer: coarse` nos CSS, além dos de `flow4.js` e `season.js`. Três blocos `min-width` viraram regras normais. Ficaram os de "reduzir animação" e os de janela de computador baixa ou estreita (≥ 1080 px).
+- Ajustes de largura em JS (`canal10`, `videoteca9`, `paineis8`, `ui.js`) agora usam só o valor de computador. `viewport` = `width=1280`.
+- Continua igual a disposição dos desenhos no canvas quando a janela fica em pé (`campanha11`, `cine`, `gamefx`): é desenho, não interface de toque.
+- Um resto da remoção (`nar` em `canal10.js`) quebrava o título das telas do canal. Foi corrigido, e uma varredura pelos nomes removidos não achou mais nada.
+
+**Verificação**
+- `npm run check`, `test-franquia` (15 passos), sim clássica, invariante, flowtests de eliminação e coroação e robô de QA (100 s): tudo passou, 0 erros.
+- No navegador: uma temporada inteira até o lançamento (o fim mostra "Gravação concluída", sem número), o Hall com as três prateleiras e o estojo aberto.
+
+---
+
+## 14.1.0 · Hall da Fama arrumado e com cara de prateleira de fitas (2026-12-21)
+
+Pedido do usuário: o Hall estava misturado e mostrava uma campeã da "Temporada 26" sem existirem 26 temporadas.
+
+**Renumeração única** (`flow4.js`, `snArruma`)
+- Roda uma vez por aparelho (marca `dsb_hofv=15`). O Hall é renumerado pela ordem de gravação (`ss`), cada formato com a sua contagem: Temporada 1, 2, 3… e All Stars 1, 2…
+- Só ganha número a temporada que tem campeã. A que ficou sem final (a jogadora saiu e não assistiu o resto) continua guardada, sem número, com `inc=1`, e aparece como "Fita sem final".
+- Os números novos vão também para as produções lançadas (`dsb_prod`, e o contador `off`), os registros de audiência (`dsb_fran`) e os jogos salvos. Nada é apagado.
+- `snN`, `snOld`, `snFix` e `snTag` ignoram as fitas sem final. A aba Histórico da Central também.
+
+**Visual do Hall** (`canal10.js`, `canal10.css`)
+- O "Arquivo de temporadas" virou a **Prateleira de fitas**. Abas Temporadas, All Stars e Fitas sem final, com contagem.
+- Cada temporada é um cassete VHS: lombada na cor do tema com o número (T4, AS1), etiqueta de papel com o logo do tema, a campeã em destaque, o 2º e o 3º lugar e a janelinha dos rolos. O elenco completo e o encarte ficam dentro de "Ver o elenco completo".
+- Fitas sem final aparecem desbotadas e mostram quem ainda estava na disputa.
+- No celular: uma fita por linha, com a lombada mais estreita.
+
+**Verificação**
+- Hall de teste bagunçado (T1, T2, "T26", T5 sem final e outra sem final, All Stars 1): ficou T1–T4, AS1 e 2 fitas sem final. Produções e audiência acompanharam (26 → 3). A próxima temporada será a 5. Recarregar a página não muda nada de novo.
+- Capturas em 1280×720 e 390×844: abas, elenco aberto, ficha da queen e Central (Histórico). 0 erros.
+- `npm run check`, `test-franquia` (15 passos), sim clássica e flowtest de coroação passaram.
+
+---
+
+## 14.0.0 · A franquia: produção, numeração oficial, audiência e legado (2026-12-21)
+
+Pedido do usuário: temporadas de teste abandonadas bagunçavam a numeração, e o jogo precisava de público, repercussão e memória entre temporadas.
+
+**Produção e numeração** (`producao19.js`)
+- Toda temporada criada é uma produção com número interno (Produção #001…). O número oficial só é dado ao **lançar**, e nunca muda depois. Clássico e All Stars contam separado.
+- Estados: rascunho, em gravação, gravada, em exibição, finalizada, arquivada e cancelada. Só o lançamento gasta número.
+- O Hall da Fama virou o registro oficial: guarda só o que foi ao ar. O que foi gravado espera na produção.
+- Causa antiga do número alto: o Hall também era gravado quando a sua queen saía no meio, e os jogos salvos abandonados seguravam números.
+- Corrigido: quem voltava num All Stars levava na ficha o número da temporada de origem.
+- Fim de temporada: "Lançar como Temporada N" ou "Guardar para depois".
+- **Central da Franquia** no menu da TV: Produção, Audiência, Histórico, Popularidade e All Stars.
+
+**Audiência** (`audiencia19.js`)
+- Cinco públicos: moda, entretenimento, reality, personalidade e performance. Cada episódio ganha nota de audiência, satisfação por público, comentários e assunto principal.
+- Pesam: prova, notas da passarela e da prova, lip sync, confessionários, rivalidades, amizades, histórias, reviravoltas, eliminação injusta, vencedora surpresa e previsibilidade.
+- Presença na TV separada do talento. Quem some por semanas perde popularidade, e uma grande apresentação recupera. Briga não é obrigatória.
+- A popularidade continua sendo a fama do jogo, sem sistema duplicado.
+- Na Werk Room: carta "A audiência de ontem" e botão "Repercussão" (tecla R).
+- Recepção da temporada em cinco pilares (entretenimento, competição, elenco, narrativa, ritmo), com faixas de Fenômeno a Flop e onze indicadores.
+- No lançamento vira registro permanente (`dsb_fran`) e muda a reputação da franquia. Temporada fraca deixa o público pedindo novidade, e virar o jogo dá bônus.
+- Demanda All Stars a partir dos dados reais das temporadas lançadas: motivo, volta por popularidade ou por redenção, e histórias possíveis. A tela do All Stars mostra "O público pede", mas quem escolhe é você.
+
+**Verificação**
+- `tools/test-franquia.cjs`: os 15 passos pedidos (produções abandonadas e arquivadas, lançamentos, numeração, temporada boa ≈ 75 contra ruim ≈ 54, comentários, demanda, retorno no All Stars com a trajetória preservada). Passou três vezes seguidas, 0 erros.
+- Simulações clássica e All Stars, invariante e `npm run check`.
+- No navegador: temporada completa, tela de fim, lançamento, estreia, as cinco abas da central, sugestões no All Stars, carta e painel de audiência, menu da TV, celular.
+- Corrigido nos testes: `S.prod` já era usado pela reunião com a produção, e o campo novo virou `S.pid`.
+- Limitação: entradas antigas do Hall continuam com o número que já tinham, mesmo as de temporadas que não terminaram. Nada foi apagado.
+
+---
+
+## 13.0.0 · Cada temporada é outra: regras, objetivos, histórias, semanas especiais e memória (2026-12-21)
+
+Pedido do usuário: as temporadas ficavam iguais, só com personagens diferentes. As seis ideias propostas foram aprovadas, e o All Stars tem tratamento próprio.
+
+**Regra da temporada** (`regras18.js`)
+- Clássicas: Casas rivais, Ninguém sai. Ainda., O público salva uma, Madrinha da semana. As duas: Tem uma infiltrada, Tudo tem preço (e o público).
+- Só no All Stars: Defesa do trono, As eliminadas decidem, Contas antigas.
+- A regra mexe no resultado de verdade: `t18Nota` e `t18Pos` são chamadas por `run()` em `core.js`. Dá para sortear outra uma vez, antes de começar.
+- A primeira temporada da história só sorteia entre as três regras mais simples, e a regra começa no episódio 2, depois do tutorial.
+
+**Objetivo pessoal**: nove, com andamento no painel "Temporada" (tecla T) e título próprio no fim. Perder a coroa e cumprir o objetivo também é um bom fim.
+
+**Histórias do elenco** (`tramas18.js`): onze, até três por temporada, em três encontros. A queen ganha um "!" e nada abre sozinho. Quem não aparece também muda o final.
+
+**Semanas especiais** (`especiais18.js`): sem mini, roda da verdade, visita em casa, troca de malas, pelos olhos dela, faltou luz, a volta das que foram. Duas por temporada.
+
+**Memória** (`dsb_mem18`): regra, histórias e semanas recentes não se repetem. Ex-participantes voltam como jurada, mentora ou rival e lembram das suas queens. O estilo de look de uma queen que volta já é conhecido, e repetir custa.
+
+**Ajuste a pedido do usuário**: o broche não livra mais do bottom, vale +4 na nota de uma noite. A regra "A herança" saiu do jogo; um jogo salvo com ela passa para "O público salva uma". O botão "Resumir a mini" saiu: ele encerrava a mini sem a jogadora participar. Na divisão de funções das provas em equipe, Presença e Figurino apareciam como "undefined" (faltava o ícone em `musica7.js`).
+
+**Verificação**
+- `npm run check`; simulações com cada regra forçada e semanas especiais (`RG=` e `ESP=1` em `tools/sim.cjs`): 0 travas, 0 erros. Invariante e flowtests sem erro do jogo.
+- No navegador: temporadas inteiras com as provas encurtadas (História; Livre com casas, fichas, público e corte; All Stars com trono e votos), cartas, painel, três tramas em cena, sete semanas especiais, três visitas, jogo salvo antigo e recarga.
+- Corrigido durante os testes: a carta da semana abria antes do plantão de sabotagem e disputava a tecla E; a espera da semana anterior impedia a seguinte; regras prometiam proteção quando já não havia para onde trocar; ao sortear outra regra sobrava uma pista da infiltrada.
+- `tools/sim.cjs` contava errado as saídas do All Stars e o 3º lugar dividido na final com quatro. Corrigido.
+
+---
+
+## 12.0.0 · Polimento: ritmo, painel dos jurados, aulas práticas, provas explicadas e barracos em cena (2026-12-21)
+
+Pedido do usuário: o jogo evoluiu, mas passa rápido demais, tem texto demais e apresenta pouco. Nada de só esticar animação.
+
+**Ritmo** (`ritmo17.js`)
+- `seq` agora é conduzido pela jogadora: a fala ou o resultado importante só sai quando ela continua. Só animação anda sozinha.
+- Avisos do canto ficam o tempo de ler o texto e esperam se o mouse estiver em cima. Balões duram conforme o tamanho da fala.
+
+**Jurados e palco** (`juri17.js`, `palco17.js`)
+- Nota das equipes em etapas: equipes, coletivo, avaliação, contribuição, destaque, ordem individual, vencedora.
+- Um momento por queen, sem nada na frente dela, com frases curtas ligadas ao que ela fez. Lip sync das outras vira apresentação, com rodadas e reação.
+
+**Aulas práticas** (`aula17.js`): confessionário, divisão de tarefas, look, costura e improviso. A jogadora faz, vê a consequência e pode tentar de outro jeito.
+
+**Provas** (`provas17.js`)
+- Apresentação própria para cada Maxi, com objetivo e critérios; o botão "Prova" (tecla I) reabre a ficha. Em equipe, você escolhe o papel e quem fica com a tarefa difícil.
+- Costura: a faixa da bancada mostra a etapa, para que serve e o que falta.
+- Improviso, sofá e cena: as respostas perderam ícone, cor e rótulo. A nota vem de coerência, atributos, personalidade, tempo e variedade.
+
+**Look** (`moda17.js`): tema, risco e categoria mudam a nota, para todas. Repetir a categoria da última passarela custa 8 pontos. Arriscar nunca passa de 85% de chance.
+
+**Barracos** (`drama17.js`): cena com motivo, plateia, intervenção opcional e seis finais com consequência. O aviso some quando a sala muda.
+
+**Verificação**
+- `npm run check`; simulações (3 temporadas sem cenas, 2 como espectadora, 2 com expulsões), sem travas nem erros; invariante do veredito; flowtests de eliminação, coroação e dupla permanência/saída.
+- Episódio 1 inteiro no Modo História com Musical e Comedy. Com Design, Acting e Girl Group a queen saiu no episódio 1; Design e Girl Group seguiram até a coroação.
+- Look, passarela 70, primeira passarela (seguro / equilibrado / ousado): no tema 77 / 80 / 83, fora do tema 52 / 55 / 28.
+- Robô de QA: aprendeu a passar pelas aulas, pela foto, pelo ensaio e pelo quebra-cabeça. Três rodadas de 5 minutos, sem erros de JavaScript nem travas; nenhuma chegou à coroação nesse tempo.
+
+---
+
+## 11.0.0 · Tutorial até o fim do 1º episódio, Bastidores refeitos, eventos no lugar certo e desafios em equipe (2026-12-21)
+
+Pedido do usuário: continuar o tutorial depois da primeira prova, reconstruir a sala da noite, acabar com eventos fora de lugar (uma briga que abria a caminho do palco devolvia a jogadora para a Werk Room) e criar equipes com formação, resultado coletivo e individual.
+
+**Diretor do episódio** (`src/systems/diretor16.js`)
+- Causa do bug: `rivApproach` agendava a provocação para 1,2 s depois; se a jogadora saísse nesse tempo, a janela abria no palco e a resposta chamava `werk()`. `aggress` tinha a mesma falha.
+- `S.fase` guarda a etapa (sala, prova, palco, jurados, Bastidores). O que foi agendado confere o lugar antes de abrir. `werk()` e `mini()` são ignorados se a etapa já passou. `nxt()` não roda duas vezes no toque duplo.
+- Na Werk Room nada mais abre sozinho: quem quer falar ganha "!" e espera. Barraco ali é no máximo um a cada três episódios. O que ficou sem resposta vira assunto nos Bastidores.
+- O palco entra limpo antes do cartão da passarela, sem restos da tela de acessórios. Novidades do episódio seguinte abrem com a Werk Room atrás, não com os Bastidores.
+
+**Equipes** (`src/systems/equipes16.js`)
+- `EQ16F` classifica cada prova, com o motivo: individual (Design, Imitações, Comedy, Makeover, Família, Talentos, Veneno), em dupla (Acting, Cozinha), coletiva (Musical, Girl Group, Escola de Samba, Terror, Comercial), híbrida (Baile, Marca).
+- Formação no palco: capitãs que se alternam, poder da vencedora anterior, sorteio ou escolha livre. Quem escolhe pesa amizade, aptidão e palpite conforme o temperamento. Convite de dupla pode ser recusado. A última escolhida reage e lembra.
+- Com outra capitã, ela divide as funções e você pode pedir a troca uma vez. Capitã não é mais função. Novas funções: Figurino e Presença.
+- Nota da equipe: execução, coesão, sincronia, liderança, criatividade e funções. Ela puxa a nota de cada uma, mas não decide sozinha. Liderança só pesa quando fez diferença.
+- Painel com as equipes e "Quadro da semana" com equipe, individual, passarela, posição e motivo.
+
+**Bastidores** (`src/render/sala16.js`, `src/systems/lounge16.js`)
+- Sala nova: bar, janela com a cidade, sofás, poltronas, mesa, espelho, retratos de quem saiu e porta de saída. As queens sentam por afinidade.
+- Ouvir é de graça; conversar gasta uma de quatro taças. Os assuntos vêm do que aconteceu na noite: última escolhida, capitania, erro na prova, quase eliminação, amiga que saiu.
+- Uma cena por noite, sem repetir em seguida: barraco, cobrança, desabafo, aliança, fofoca, tensão, pazes, história boa ou brinde. No barraco as duas levantam, a luz fecha e você defende, concorda, apazigua, fica de fora ou aproveita.
+- O que foi dito volta no episódio seguinte como ajuda, troco ou boato.
+
+**Aulas** (`src/systems/aula16.js`): equipe, passarela (com ensaio da pose), julgamento (com pergunta), Bastidores e fim do episódio. Uma vez só, no Modo História; para rever, 🗺️ da Werk Room → "Rever as explicações".
+
+**Verificação**
+- `npm run check`; simulações completas; invariante do veredito; flowtests; robô de QA.
+- 450 resultados de equipe simulados (150 por formato): a vencedora saiu da melhor equipe em 69% (Musical) e 73% (Baile); todas as situações pedidas apareceram.
+- Episódio 1 no navegador com aulas ligadas: Design inteiro até o episódio 2; Musical, Acting e Baile do desfile até o episódio 2. Uma temporada inteira como espectadora até a coroação. Nenhuma volta de etapa dentro do episódio.
+
+---
+
+## 10.0.0 · Werk Room nova, visita guiada pela Tina e quebra-cabeça de peças que encaixam (2026-12-21)
+
+Pedido do usuário: refazer a Werk Room, trocar o tutorial por uma visita conduzida por uma personagem, com prática em cada lugar, e fazer um quebra-cabeça de verdade. Meta: qualquer pessoa joga sem alguém explicando do lado.
+
+**Werk Room refeita** (`src/render/werk15.js`; o desenho antigo saiu de `stage4.js` e `queenlife.js`)
+- Planta nova de 30×17 blocos com áreas por função: camarim, elenco, palco, fama e figurino na parede; costura e ensaio no meio; lounge, foto e fliperama embaixo; tapete e estrela no centro levando à porta.
+- Cada estação tem letreiro e uma luz no chão, na cor dela: é ali que se usa. Móveis têm profundidade (as queens passam por trás).
+- No computador a sala inteira cabe na tela; no celular a câmera acompanha. Todas as funções antigas continuam. Nova: cantinho da foto, treino de graça.
+
+**Visita aos bastidores** (`src/systems/tour15.js`, `assets/css/tour15.css`; o teste de entrada saiu de `guia12.js`)
+- A Tina Claquete anda pela sala com a jogadora. 12 paradas: apresentação, andar (3 estrelas), achar o camarim, usar a penteadeira, figurino, costura (pôster rasgado), foto, ensaio (dublagem e atuação), passarela, colegas, quadro do elenco (semana, nota, talentos, uma pergunta) e porta do palco.
+- A fala só avança quando a jogadora quer; a parada só termina quando a ação acontece. Pontinhos no chão, seta e luz mostram o caminho. A caixa sobe ou desce para não tapar o que está sendo mostrado.
+- Estação errada recebe uma resposta gentil, a da vez tem preferência no E, e quem está parada na marca dá licença. Dá para pular uma parada ou a visita; refazer pelo mapa.
+- Primeira vez no look, nos jurados e no lip sync: duas falas da Tina antes (só no Modo História).
+
+**Quebra-cabeça** (`src/games/quebra15.js`, no lugar da mesa de roteiro `edicao13.js`)
+- Peças com pinos e encaixes, arrastadas com mouse ou dedo (ou pelo teclado), com ímã, erro visível, dica (H) e a imagem se revelando. 12, 15 ou 24 peças conforme a dificuldade; na mini, 8, 12 ou 15; no tutorial, 6.
+- Artes próprias: novela, terror, imitações, roast, veneno, comercial, marca, cozinha, stand-up e o pôster.
+- Cada parte montada entra no número; a que falta vira improviso. "Cenário montado" vale 17% na comédia e 20% na atuação.
+
+**Outras provas, revistas como iniciante**
+- Fliperama: a ordem do jogo fica no gabinete durante a partida inteira; cartas, números e itens maiores.
+- Improviso, sofá e cena: mais tempo para ler antes de perder pontos, e aviso do que fazer em cada momento.
+- Cartões e demonstrações de humor e atuação mostram a peça encaixando.
+
+**Corrigido**: Esc fechava o mapa ou o guarda-roupa e abria a pausa junto (`settings.js`).
+
+**Verificação**
+- Robô que joga a visita de um jogo novo, andando de verdade: 1280×720 por teclado, as 12 paradas seguidas até a mini challenge começar (129 s, sem erros). Também em 390×844 por toque e 1366×650 por teclado, em trechos. O robô pulou as cenas de promo e de entrada.
+- Pausa, mapa, sala refeita no meio, estação errada, pular parada, pular visita e refazer: conferidos.
+- Quebra-cabeça montado por robô em 5 provas (mouse, toque simulado e teclado).
+- `npm run check`; flowtest elim e crown; sim (3 temporadas com cenas, 6 sem); invariante (6 temporadas); QA bot (3 × 60 s): sem erros.
+- Não testado com pessoas.
+
+---
+
+## 9.2.0 · Instrução na hora da ação, teste de entrada e quebra-cabeça de verdade (2026-12-21)
+
+Pedido do usuário: quem nunca jogou ainda se perde. Ensinar pela prática, simplificar o roteiro e dizer os controles durante a jogada.
+
+**A causa encontrada**
+- Desde a 3.7.2, `gamefx.js` (`GFX_HINT`) apaga durante a jogada todo texto de palco que começa com "aperte", "segure", "ande", "toque" ou "use". As provas tentavam explicar e o próprio jogo escondia. O mapa `GCTL` com os controles também nunca era desenhado.
+- O filtro continua (evita texto solto pelo palco), mas as ordens agora têm um lugar próprio.
+
+**Instruções durante a jogada** (`src/systems/ux14.js`, `assets/css/ux14.css`)
+- Painel CONTROLES embaixo à esquerda, com as teclas desenhadas, em todas as provas de palco e nas telas de escolha.
+- Aviso do momento: muda com a fase do jogo e fica verde quando é a hora ("E · APERTE E: POSE!").
+- Ateliê e make: cada botão mostra a tecla, com legenda "tecla + ação".
+- Transformação: setas e E passam a funcionar na escolha (antes, só clique).
+
+**Teste de entrada** (`guia12.js`, no lugar da integração da 9.1)
+- 5 passos: andar até o ✖, teste de câmera (escolher com ← → e E; apertar quando a moldura fica verde), falar com uma queen, ensaiar, ir à porta. Título + uma ação + destaque + "✔ FEITO!".
+- Repetível em qualquer modo pelo mapa (tecla M): "Refazer o tutorial".
+
+**Mesa de roteiro**
+- De 5 para 4 espaços (3 na mini). Voz e objetivo da cena são dados pelo jogo e aparecem no alto.
+- Cada peça mostra ícone, nome, frase, custo e estrelas. A junção entre duas peças acende na cor do encaixe. Orçamento: 7 na maxi, 5 na mini (+1 no improviso).
+
+**Passarela no Fio**
+- Na marca: 0,8 s de PREPARE com a seta, depois um anel fecha até um alvo. A nota vem da precisão, não do reflexo. A janela encolhe um pouco a cada marca. Seta ao lado da queen mostra para que lado corrigir.
+
+**Canto**
+- Fácil, Normal e Difícil: mudam a janela, a quantidade de notas e os obstáculos (sequências, saltos de tom, trecho acelerado). Peso na nota pequeno (×0,93 / ×1 / ×1,06).
+
+**Ensaio de Luz**: janela do flash de 0,45 s para 0,6 s.
+
+**Verificação**
+- As 31 provas abertas no navegador, uma a uma, sem erro de JavaScript.
+- Robô que joga seguindo os avisos da tela: memória 100, foto 99, luz 98, fio 96, paparazzi 87, make 82; canto 86 (Fácil), 87 (Normal), 83 (Difícil). Em fio, luz e make ele também lê a posição na tela, como uma pessoa faria com os olhos.
+- `npm run check`; flowtest elim e crown completos.
+
+---
+
+## 9.1.0 · Menos texto: integração no cenário, pedidos com "!" e mesa de montagem de roteiro (2026-12-20)
+
+Pedido do usuário: ainda havia texto demais e pop-ups demais, e o tutorial começava em cima da promo. O roteiro das provas de humor e atuação devia virar um quebra-cabeça de peças.
+
+**Quando o tutorial começa**
+- Nada didático aparece enquanto há cena (`CINE.on`): promo, "Como funciona" e entradas passam limpas. A integração só começa na Werk Room, depois delas.
+
+**Integração refeita** (`guia12.js`)
+- Saíram a pauta de missões, o recado da produção e os avisos de canto.
+- No lugar: um balão de uma linha, com pontos de progresso e "Pular". São 6 passos que avançam com a própria ação: andar, chegar perto de um móvel (brilhos piscando), falar com uma queen (seta), treinar, olhar a barra, porta.
+- Só no Modo História e só no 1º episódio. Livre não mostra nada.
+
+**Menos pop-ups**
+- Pedidos de ajuda e perguntas das queens não abrem mais sozinhos: aparece "❗ X quer falar com você" e um balão "!" sobre ela. Abre quando você vai falar com ela. Provocação de rival continua imediata (é um evento da competição).
+- Cartão de prova completo só na primeira vez de cada prova (inclusive passarela e fliperama). Depois, compacto.
+
+**Mesa de montagem** (`src/games/edicao13.js`, `assets/css/edicao13.css`)
+- Comédia: Premissa, Voz, Desenvolvimento, Clímax e (na maxi) Desfecho.
+- Improviso: Situação, Personagem, Imprevisto, Reação, Saída. O imprevisto escolhido é o que acontece no palco.
+- Atuação: Personagem, Objetivo, Conflito, (maxi) Reviravolta, Conclusão.
+- Cada peça tem custo, 3 qualidades e uma etiqueta de encaixe com as vizinhas (perfeito, possível, arriscado, não encaixa), sem mostrar número. Orçamento curto: 8 na maxi, 6 na mini (+1 no improviso).
+- A montagem toda vira nota (Produção / Roteiro montado) e aparece na tela de resultado.
+- Na primeira vez, 3 dicas curtas que avançam a cada peça, e o tempo espera. Peças raras ✨ entram do 3º episódio; a mini ganha uma opção a mais por espaço a partir do 3º.
+
+**Ajustes vistos no teste**
+- O "!" sobre a queen ficou maior (balão 15×17 com rabinho) porque, pequeno, parecia um emoji de humor.
+- Mensagem de orçamento estourado diz que dá para tirar uma peça ou gravar assim mesmo.
+
+**Verificação**
+- `npm run check`; 6 simulações sem cenas e 3 com cenas sem travar, sem erro e com coroas vistas; invariante OK; flowtest elim e crown completos; robô de QA 150 s sem erro de JavaScript.
+- Navegador: História com a abertura rodando 8 s sem nenhuma interrupção (16 amostras), os 6 passos avançando, pedido adiado abrindo ao falar com a queen, Livre sem balão.
+- Mesa jogada no teclado em roast, improviso e atuação (1280×720, 1280×600 e 390×844), sem erro.
+
+---
+
 ## 9.0.0 · O jogo ensina a jogar: modos, pauta, Werk Room com norte e cartões 1-2-3-4 (2026-12-20)
 
 Pedido do usuário: uma pessoa que nunca jogou se perdeu. Eram muitas informações ao mesmo tempo, tutoriais que descreviam sem ensinar e uma Werk Room sem objetivo claro. Nenhuma mecânica saiu; mudou o jeito de apresentar. Tudo novo está em `src/systems/guia12.js` e `assets/css/guia12.css`, carregados por último e embrulhando funções que já existiam.

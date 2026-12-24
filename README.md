@@ -38,10 +38,28 @@ O formato se inspira nos reality shows de competição drag, mas o universo é *
 - **Make no próprio retrato** (8.0): a maquiagem é feita sobre o mesmo rosto das fotos de perfil
 - **Comédia como roteiro** (8.0): premissa, voz, desenvolvimento, clímax e desfecho, com quadro de produção; na final, as respostas valem pelo quanto combinam com a sua queen
 - **Modo História e Modo Livre** (9.0): a primeira temporada guiada, com imprevistos que entram aos poucos, ou tudo liberado desde o começo
-- **Pauta da produção** (9.0): missões curtas que ensinam fazendo, com seta no cenário, extras opcionais e o mapa "O que fazer aqui" (tecla M)
-- **Cartão 1-2-3-4 em toda prova** (9.0): o que está acontecendo, o que fazer, como fazer e o que acontece depois, com o que conta na nota
+- **Desafios em equipe** (11.0): cada prova é individual, em dupla, coletiva ou híbrida; as equipes se formam no palco, e o Quadro da semana mostra a nota da equipe, a individual e o motivo
+- **Bastidores** (11.0): sala da noite com conversas, fofocas, alianças e barracos que mudam o próximo episódio
+- **Aulas da Tina** (11.0): equipe, passarela, julgamento, Bastidores e fim do episódio, na primeira vez; dá para rever pelo mapa
+- **Ritmo da jogadora** (12.0): falas e resultados importantes esperam você continuar
+- **Aulas práticas** (12.0): confessionário, equipe, look, costura e improviso, aprendidos fazendo
+- **Provas apresentadas** (12.0): cada Maxi explica objetivo e critérios antes de começar; a tecla I reabre a ficha
+- **Look que pesa** (12.0): tema, risco e repetição de categoria mudam a nota
+- **Barracos em cena** (12.0): motivo, plateia, intervenção opcional e seis finais
+- **Cada temporada é outra** (13.0): nove regras que mudam a estratégia, três delas só do All Stars
+- **Objetivo pessoal** (13.0): outro jeito de vencer além da coroa
+- **Histórias do elenco** (13.0): três por temporada, com final que depende de você
+- **Semanas especiais e memória** (13.0): episódios fora da rotina e queens antigas que voltam
+- **Central da Franquia** (14.0): produções, numeração oficial dada só no lançamento, histórico e reputação
+- **Audiência** (14.0): cinco públicos, nota por episódio, comentários, recepção da temporada e demanda para o All Stars
+- **Visita aos bastidores** (10.0): depois das entradas, a Tina Claquete anda com você pela Werk Room; você pratica cada estação e aprende como a competição funciona. Dá para pular e refazer pelo mapa
+- **Werk Room nova** (10.0): cada estação com letreiro e luz no chão na sua cor
+- **Instrução na hora da ação** (9.2): as teclas ficam na tela durante a prova e um aviso muda conforme o momento, verde quando é agora
+- **Quebra-cabeça do cenário** (10.0): nas provas de humor e atuação, arraste peças que encaixam para montar a cena; de 8 a 24 peças conforme a dificuldade
+- **Canto em três dificuldades** (9.2): Fácil, Normal e Difícil, com sequências, saltos de tom e mudança de ritmo
+- **Cartão de prova** (9.0, enxuto em 9.1): completo só na primeira vez de cada prova; depois, uma linha e o botão de começar
 - **Guia oficial** com 15 capítulos, aberto pelo 📖 a qualquer momento da temporada
-- Interface adaptada para teclado e toque
+- Feito para computador: teclado e mouse
 - Efeitos sonoros e trilha sintetizados pelo navegador, com música própria para cada cena
 
 ## Tecnologias
@@ -152,7 +170,7 @@ Rodam no Node, sem navegador, e não precisam de instalar nada. Um robô clica n
 
 ## Controles
 
-- **WASD / setas**: andar (ou toque/clique no chão)
+- **WASD / setas**: andar (ou clique no chão)
 - **E / Espaço / Enter**: interagir e confirmar nas provas
 - **Esc**: fecha menus abertos; sem nada aberto, abre a pausa
 - **Barra de baixo**: amizades, desempenho (com a sua narrativa), acordos e diário

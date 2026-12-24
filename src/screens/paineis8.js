@@ -47,11 +47,10 @@
   // ---------- 👥 Amizades: você no centro, cada queen presa a um cordão de luz ----------
   // quanto melhor a relação, mais perto ela fica e mais luzes o cordão acende
   function wheel(ids) {
-    const sm = typeof innerWidth == "number" && innerWidth <= 700,
-      W = sm ? 360 : 600,
-      H = sm ? 430 : 470,
-      rx = W / 2 - (sm ? 38 : 58),
-      ry = H / 2 - (sm ? 42 : 46),
+    const W = 600,
+      H = 470,
+      rx = W / 2 - (58),
+      ry = H / 2 - (46),
       cy = H / 2 - 8,
       pos = {};
     ids.forEach((x, k) => {
@@ -168,7 +167,7 @@ ${lock.length ? `<p class=p8-lk>🔒 Falta descobrir: ${lock.map((x) => x[1].toL
 <section class="p8-c wide"><h4>Como a edição mostra você</h4><p class=p8-tip>${k ? `<b>${ARC[k].ic} ${ARC[k].n}.</b> ${ARC[k].d}` : "Ainda em aberto. O tom que você mais repetir no confessionário vira a sua narrativa."}</p><div class=p8-to>${Object.values(TONES)
       .map((o) => `<span class="${k && k == o.arc ? "on" : ""}"><i>${o.ic}</i><b>${o.n}</b><small>${a[o.arc] || 0}×</small></span>`)
       .join("")}</div></section>
-<section class="p8-c wide"><h4>Sua carreira</h4><div class=trk>${h.map((x, n) => (x ? `<span class="pill ${x}">ep ${n + 1}: ${LB[x].replace("t3", "3")}</span>` : "")).join("") || "<span class=p8-tip>Sua história começa no primeiro desfile.</span>"}</div><details><summary>Ranking da temporada</summary>${tbl()}</details></section></div>`;
+<section class="p8-c wide"><h4>Sua carreira</h4><div class=trk>${h.map((x, n) => (x ? `<span class="pill ${x}">ep ${n + 1}: ${LB[x]}</span>` : "")).join("") || "<span class=p8-tip>Sua história começa no primeiro desfile.</span>"}</div><details><summary>Ranking da temporada</summary>${tbl()}</details></section></div>`;
   };
 
   // ---------- 📋 Acordos: um cartão por acordo ----------

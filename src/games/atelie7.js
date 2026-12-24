@@ -151,6 +151,7 @@ function a7Close(soft) {
   A7.b = null;
   if (!b) return;
   if (b.raf) cancelAnimationFrame(b.raf);
+  if (b.ro) b.ro.disconnect();
   if (soft) {
     b.el.classList.add("out");
     setTimeout(() => b.el.remove(), 260);
@@ -188,6 +189,16 @@ window.addEventListener(
 window.addEventListener("blur", () => A7.b && (A7.b.held = {}));
 
 // c: {ic, ttl, th, steps, cash, mood:[hex], face, bg(X,W,H,m), alive()}
+// 17.6 · a penteadeira da make: espelho com lâmpadas (o rosto é o reflexo), bancada com um item por etapa e a cadeira
+const A7MESA = { "💡": "📒", "🧴": "🧴", "👁️": "🎨", "🗿": "🖌️", "✒️": "✒️", "🪶": "🪶", "💋": "💄" };
+const A7PALCO = [1040, 540]; // tamanho de projeto do camarim (px); o CSS .a7-palco usa os mesmos números
+function a7Penteadeira() {
+  return `<div class="at-spot a7-cam"><div class=a7-esp><canvas class=a7-face></canvas><i class=a7-vidro aria-hidden=true></i><i class=a7-luz aria-hidden=true></i></div></div>`;
+}
+function a7Mesa(steps) {
+  const it = steps.map(([ic, n], k) => `<span data-k=${k} title="${a7E(n)}">${A7MESA[ic] || ic}<small>${a7E(n)}</small></span>`).join("");
+  return `<div class=a7-mesa><span class=a7-deco aria-hidden=true>🌸</span><div class=a7-it aria-label="etapas na bancada">${it}</div><span class=a7-deco aria-hidden=true>🧋💅</span></div><p class=a7-teclas aria-hidden=true></p>`;
+}
 function a7Bench(c) {
   const gEl = c.top ? document.body : document.getElementById("game");
   if (!gEl) return null;
@@ -200,13 +211,29 @@ function a7Bench(c) {
 <ol class=at-steps>${c.steps.map(([i, n], k) => `<li data-k=${k}><b aria-hidden=true>${i}</b><span>${n}</span></li>`).join("")}</ol>
 ${c.cash != null ? `<div class=at-cash aria-label="orçamento"><span aria-hidden=true>🪙</span><b>${c.cash}</b><s></s></div>` : ""}</header>
 <div class=at-time><i></i></div>
-<div class=at-main><div class=at-stage><div class=at-spot>${c.face ? `<canvas class=a7-face></canvas>` : `<img class=at-big alt="">`}</div><div class=at-chips></div></div><div class=at-work></div></div></div>`;
+<div class=at-main>${c.face ? "<div class=a7-palco>" : ""}<div class=at-stage>${c.face ? a7Penteadeira(c.steps) : `<div class=at-spot><img class=at-big alt=""></div>`}<div class=at-chips></div></div><div class=at-work></div>${c.face ? a7Mesa(c.steps) + "</div>" : ""}</div></div>`;
   gEl.appendChild(el);
   const $ = (s) => el.querySelector(s);
   const b = { el, c, work: $(".at-work"), big: $(".at-big"), face: $(".a7-face"), chips: $(".at-chips"), tbar: $(".at-time i"), cash: c.cash, held: {}, lock: 0, after: null, m: null, mfin: null, ch: null, cv: null, raf: 0, bigK: "", t: 0, onFrame: null };
   el.addEventListener("mousedown", (ev) => ev.target.closest && ev.target.closest("button") && ev.preventDefault());
   A7.b = b;
-  b.step = (i) => el.querySelectorAll(".at-steps li").forEach((li, k) => (li.className = k < i ? "done" : k == i ? "now" : ""));
+  if (c.face && window.ResizeObserver) {
+    // 17.9: o camarim tem tamanho fixo de projeto (A7PALCO) e escala inteiro para caber: mesmas proporções em qualquer tela
+    const mn = $(".at-main"),
+      pc = $(".a7-palco"),
+      fit = () => {
+        const W = mn.clientWidth,
+          H = mn.clientHeight;
+        if (W && H) pc.style.setProperty("--k", Math.min(W / A7PALCO[0], H / A7PALCO[1]).toFixed(4));
+      };
+    b.ro = new ResizeObserver(fit);
+    b.ro.observe(mn);
+    fit();
+  }
+  b.step = (i) => el.querySelectorAll(".at-steps li, .a7-it > span").forEach((li) => {
+    const k = +li.dataset.k;
+    li.className = k < i ? "done" : k == i ? "now" : "";
+  });
   b.setTh = (th, mood) => {
     $(".a7-th").textContent = th;
     const m = $(".at-mood");
@@ -248,13 +275,15 @@ ${c.cash != null ? `<div class=at-cash aria-label="orçamento"><span aria-hidden
     }
   };
   b.chipsSet = (L) => (b.chips.innerHTML = L.join(""));
+  b.teclas = c.face ? (t) => ((el.querySelector(".a7-teclas") || {}).innerHTML = t ? "⌨️ " + t : "") : null;
   const cols = (n) => (n == 6 || n == 3 ? 3 : 2);
   // ---- escolha em cartões ----
   // cf: {opts, card(x,i)->{tw,nm,meta}, ok, T, cost(x), multi, slot(x), prev(x|[x]), pick(x|[x], auto), cls}
   b.choice = (cf) => {
     b.m = b.mfin = null;
     b.cv = null;
-    const ch = (b.ch = { sel: 0, pk: [], td: cf.T || 12, T: cf.T || 12 });
+    const T0 = (cf.T || 12) * 1.8, // 12.0: dá tempo de ler as opções antes de decidir
+      ch = (b.ch = { sel: 0, pk: [], td: T0, T: T0 });
     const items = cf.multi ? cf.opts.concat([{ _done: 1 }]) : cf.opts;
     const cost = (x) => (x && !x._done && cf.cost ? cf.cost(x) : 0);
     const spent = () => ch.pk.reduce((a, x) => a + cost(x), 0);
@@ -269,6 +298,7 @@ ${c.cash != null ? `<div class=at-cash aria-label="orçamento"><span aria-hidden
       return `<button type=button tabindex=-1 class="at-c${off ? " off" : ""}" data-i=${i}><span class=at-tw>${cc.tw}</span><span class=at-cn>${a7E(cc.nm)}</span><span class=at-cm>${cc.meta || ""}</span></button>`;
     };
     b.work.className = "at-work ch a7-ch" + (cf.cls ? " " + cf.cls : "");
+    if (b.teclas) b.teclas("<kbd>clique</kbd> para escolher · ou <kbd>← → ↑ ↓</kbd> e <kbd>E</kbd> confirma");
     b.work.innerHTML = `<div class=at-rack data-n=${items.length}>${items.map(html).join("")}</div><div class=at-ft><span class=at-fb aria-live=polite></span><button type=button tabindex=-1 class="btn big at-ok">${cf.ok}</button></div>`;
     b.tbar.parentNode.classList.remove("hide");
     const no = (t) => {
@@ -369,8 +399,21 @@ ${c.cash != null ? `<div class=at-cash aria-label="orçamento"><span aria-hidden
     b.mfin = null;
     b.held = {};
     m.cb = cb;
-    const ph = pads.map(([K, ic, al]) => `<button type=button tabindex=-1 data-k=${K} aria-label="${a7E(al)}">${ic}</button>`).join("");
-    if (b.face) b.work.innerHTML = `<div class=a7-ctl>${m.cmp ? `<div class=a7-cmp><span><i class=a7-c0></i>pele</span><span><i class=a7-c1></i>base</span></div>` : ""}<div class="at-pad a7-pad n${pads.length}">${ph}</div></div><div class=at-ft><span class=at-fb aria-live=polite></span></div>`;
+    // 9.2: cada botão mostra a tecla do teclado no canto, e a legenda embaixo diz tecla + ação (mouse e teclado)
+    const KC = { l: "←", r: "→", u: "↑", d: "↓", e: "E" },
+      pb = pads.map(([K, ic, al]) => `<button type=button tabindex=-1 data-k=${K} aria-label="${a7E(al)}">${ic}<kbd class=a7-kc aria-hidden=true>${KC[K] || K.toUpperCase()}</kbd></button>`).join(""),
+      leg = pads.map(([K, , al]) => `<span><kbd>${KC[K] || K.toUpperCase()}</kbd> ${a7E(al)}</span>`).join(""),
+      ph = pb + `<p class=a7-keys aria-hidden=true>${leg}<span class=a7-keys-or>ou clique nos botões</span></p>`;
+    // 17.8: na make as teclas ficam na faixa de baixo, longe das opções
+    if (b.face && b.teclas) b.teclas(m.keys || (leg ? leg + " · ou clique no botão" : ""));
+    if (m.grid) {
+      // 17.5: cartela de base — compara pescoço × amostra e escolhe clicando
+      const G = m.grid;
+      b.work.innerHTML = `<div class="a7-ctl a7-tons"><div class=a7-cmp><span class=a7-split><i class=a7-c0></i><i class=a7-c1></i></span><small>pescoço | base</small></div><div class=a7-cart><span class=a7-ce></span><span class=a7-cx>☀️ clara</span><span class=a7-cx2>escura 🌙</span>${["🌸 mais rosada", "⚪ meio-termo", "🌾 mais dourada"].map((t2, r) => `<span class=a7-cr style="grid-row:${r + 2}">${t2}</span>` + G.cel.slice(r * G.nc, r * G.nc + G.nc).map((x, c2) => `<button type=button tabindex=-1 class=a7-tom data-i=${r * G.nc + c2} style="grid-row:${r + 2};grid-column:${c2 + 2};background:${x.h}" aria-label="amostra ${r * G.nc + c2 + 1}"></button>`).join("")).join("")}</div><div class=a7-tft><button type=button tabindex=-1 class="a7-apl" data-k=e>✔ Aplicar esta base <kbd>E</kbd></button></div></div><div class=at-ft><span class=at-fb aria-live=polite></span></div>`;
+      b.work.querySelectorAll(".a7-tom").forEach((bt) => (bt.onclick = () => b.lock <= 0 && m.pick(+bt.dataset.i)));
+      b.work.querySelector(".a7-apl").onclick = () => b.press("e");
+      m.onSel = (i) => b.work.querySelectorAll(".a7-tom").forEach((e2, k) => e2.classList.toggle("on", k == i));
+    } else if (b.face) b.work.innerHTML = `<div class=a7-ctl>${m.hint ? `<div class=a7-dica>${m.hint}</div>` : ""}${m.cmp ? `<div class=a7-cmp><span><i class=a7-c0></i>pele</span><span><i class=a7-c1></i>base</span></div>` : ""}${pads.length ? `<div class="at-pad a7-pad n${pads.length}">${pb}</div>` : ""}</div><div class=at-ft><span class=at-fb aria-live=polite></span></div>`;
     else b.work.innerHTML = `<div class=at-mesa><canvas class=at-cv></canvas><div class="at-pad a7-pad n${pads.length}">${ph}</div></div><div class=at-ft><span class=at-fb aria-live=polite></span></div>`;
     b.work.className = "at-work a7-mini a7-" + m.k;
     b.cv = b.face || b.work.querySelector(".at-cv");
@@ -389,6 +432,28 @@ ${c.cash != null ? `<div class=at-cash aria-label="orçamento"><span aria-hidden
       bt.addEventListener("pointercancel", off);
       bt.onclick = (ev) => ev.detail === 0 && b.press(K); // clique sintético (robô de QA)
     });
+    if (b.face) {
+      // 17.6: no espelho, minijogos de arrastar (contorno) recebem o mouse
+      const fc = b.face,
+        pt = (ev, dn) => {
+          if (b.m !== m || !m.drag || b.lock > 0) return;
+          const r = fc.getBoundingClientRect(),
+            z = fc.offsetWidth / (r.width || 1); // o camarim é escalado: converte para os px do canvas (sem a borda)
+          m.drag((ev.clientX - r.left) * z - fc.clientLeft, (ev.clientY - r.top) * z - fc.clientTop, dn);
+        };
+      fc.onpointerdown = m.drag
+        ? (ev) => {
+            ev.preventDefault();
+            try {
+              fc.setPointerCapture(ev.pointerId);
+            } catch (e) {}
+            pt(ev, 1);
+          }
+        : null;
+      fc.onpointermove = m.drag ? (ev) => pt(ev, ev.buttons ? 2 : 0) : null;
+      fc.onpointerup = fc.onpointercancel = m.drag ? (ev) => pt(ev, -1) : null;
+      fc.classList.toggle("a7-drag", !!m.drag);
+    }
     if (m.point && !b.face) {
       const cv = b.cv,
         drag = (ev) => {
@@ -499,7 +564,7 @@ ${c.cash != null ? `<div class=at-cash aria-label="orçamento"><span aria-hidden
 
 // ---------- 2. micro-jogos ----------
 // Todos: {k, tick(dt, held), press(K), draw(X,W,H), prog(), done, q 0..1, msg, fb}
-// ✂️ GUIAR: a ferramenta anda sozinha; ↑ ↓ (ou o dedo) mantêm ela na linha. p.map(W,H) → {P(u,y), amp, ts}
+// ✂️ GUIAR: a ferramenta anda sozinha; ↑ ↓ mantêm ela na linha. p.map(W,H) → {P(u,y), amp, ts}
 function a7Steer(p) {
   const m = { k: "steer", u: -0.15, y: 0, ty: null, acc: 0, tr: [], t: 0, ph: Math.random() * 6, done: 0, q: 0 };
   m.p = p;
@@ -555,6 +620,122 @@ function a7Steer(p) {
     });
     const [sx, sy] = G.P(a7C(m.u, 0, 1), m.y);
     a7Tool(X, sx, sy, p.tool || "✂️", G.ts || 30);
+    X.restore();
+  };
+  return m;
+}
+// 🖌️ LIGAR OS PONTOS (17.8, contorno): os pontos do contorno aparecem um de cada vez com um anel fechando;
+// clique no ponto quando o anel encostar nele. Cada clique puxa o traço até ali (o outro lado espelha).
+// p: {S:[{n, pts:[[x,y]…] em Q}], T (s por ponto), r (raio do acerto, Q), P, inv, sc, live(linhas)}
+function a7Liga(p) {
+  const F = [];
+  p.S.forEach((st, si) => st.pts.forEach((pt, k) => F.push({ si, k, pt, n: st.n })));
+  const m = { k: "dots", i: 0, t: 0, rt: 0, done: 0, q: 0, res: [], lin: p.S.map(() => []), pop: null };
+  m.p = p;
+  m.prog = () => 1 - m.i / F.length;
+  const ALVO = 0.78; // momento ideal: o anel encosta no ponto em 78% do tempo
+  const anelU = () => m.rt / p.T;
+  const proximo = (q, onde) => {
+    const f = F[m.i];
+    m.res.push(q);
+    if (onde) m.lin[f.si].push(onde);
+    if (p.live) p.live(m.lin);
+    const [a, b2] = p.P(...f.pt);
+    m.pop = { x: a, y: b2, q, t: 0 };
+    a7S(q >= 0.5 ? "hit" : "miss");
+    m.i++;
+    m.rt = 0;
+    if (m.i >= F.length) {
+      m.q = m.res.reduce((x, y) => x + y, 0) / F.length;
+      m.done = 1;
+      m.msg = m.q >= 0.8 ? [p.ok || "CONTORNO ESCULPIDO!", "#3ddc97"] : m.q >= 0.5 ? ["Contorno bom", "#ffd24a"] : [p.bad || "Contorno torto…", "#ff9f43"];
+    } else if (F[m.i].si != f.si) m.fb = [F[m.i].n + "!", "#ffd24a"];
+  };
+  const toque = (x, y, mira) => {
+    const f = F[m.i];
+    if (!f || m.done) return;
+    const u = anelU(),
+      tq = a7C(1 - Math.max(0, Math.abs(u - ALVO) - 0.06) / 0.3, 0, 1),
+      d = mira ? Math.hypot(x - f.pt[0], y - f.pt[1]) : 0;
+    if (mira && d > p.r * 2.2) return; // clique longe do ponto: não conta
+    const pq = mira ? a7C(1 - Math.max(0, d - p.r * 0.7) / (p.r * 1.3), 0, 1) : 0.85,
+      q = tq * pq;
+    // traço tremido quando erra: o ponto do traço cai onde o pincel escorregou
+    const tremo = (1 - q) * 1.4,
+      onde = mira ? [x, y] : [f.pt[0] + (Math.random() - 0.5) * tremo, f.pt[1] + (Math.random() - 0.5) * tremo];
+    proximo(q, onde);
+  };
+  m.drag = (sx, sy, dn) => {
+    if (dn != 1) return;
+    const [x, y] = p.inv(sx, sy);
+    toque(x, y, 1);
+  };
+  m.press = (K) => K == "e" && toque(0, 0, 0);
+  m.tick = (dt) => {
+    if (m.done) return;
+    m.t += dt;
+    m.rt += dt;
+    if (m.pop) m.pop.t += dt;
+    const f = F[m.i];
+    if (f && m.rt > p.T * 1.12) {
+      const tremo = 1.6;
+      proximo(0, [f.pt[0] + (Math.random() - 0.5) * tremo, f.pt[1] + (Math.random() - 0.5) * tremo]);
+    }
+  };
+  m.draw = (X) => {
+    const P = p.P,
+      sc = p.sc(),
+      f = F[m.i];
+    X.save();
+    if (f) {
+      // os próximos pontos do mesmo traço aparecem apagadinhos, para ver o caminho
+      F.forEach((g, j) => {
+        if (j <= m.i || g.si != f.si) return;
+        const [a, b2] = P(...g.pt);
+        X.fillStyle = "#ffffff55";
+        X.fillRect(Math.round(a - 2), Math.round(b2 - 2), 4, 4);
+      });
+      const [a, b2] = P(...f.pt),
+        r0 = Math.max(9, p.r * sc * 0.75),
+        u = anelU(),
+        R = r0 + (1 - u / ALVO) * r0 * 3.5,
+        ok = Math.abs(u - ALVO) < 0.08;
+      X.fillStyle = "#14031f";
+      X.beginPath();
+      X.arc(a, b2, r0 + 2, 0, 7);
+      X.fill();
+      X.fillStyle = "#ffd24a";
+      X.beginPath();
+      X.arc(a, b2, r0, 0, 7);
+      X.fill();
+      X.fillStyle = "#14031f";
+      X.font = Math.round(r0 * 1.5) + "px VT323, monospace";
+      X.textAlign = "center";
+      X.textBaseline = "middle";
+      X.fillText(String(f.k + 1), a, b2 + 1);
+      X.textBaseline = "alphabetic";
+      X.lineWidth = 4;
+      X.strokeStyle = "#000";
+      X.beginPath();
+      X.arc(a, b2, Math.max(r0, R), 0, 7);
+      X.stroke();
+      X.lineWidth = 2.5;
+      X.strokeStyle = ok ? "#3ddc97" : "#ffffff";
+      X.beginPath();
+      X.arc(a, b2, Math.max(r0, R), 0, 7);
+      X.stroke();
+    }
+    if (m.pop && m.pop.t < 0.5) {
+      X.globalAlpha = 1 - m.pop.t / 0.5;
+      X.font = "18px VT323, monospace";
+      X.textAlign = "center";
+      X.lineWidth = 3;
+      X.strokeStyle = "#000";
+      X.fillStyle = m.pop.q >= 0.8 ? "#3ddc97" : m.pop.q >= 0.5 ? "#ffd24a" : "#ff6b6b";
+      const t2 = m.pop.q >= 0.8 ? "perfeito!" : m.pop.q >= 0.5 ? "bom" : "tremeu";
+      X.strokeText(t2, m.pop.x, m.pop.y - 14 - m.pop.t * 20);
+      X.fillText(t2, m.pop.x, m.pop.y - 14 - m.pop.t * 20);
+    }
     X.restore();
   };
   return m;
@@ -979,31 +1160,69 @@ function a7Hold(p) {
   };
   return m;
 }
-// 🧴 IGUALAR O TOM: ← → claro/escuro, ↑ ↓ dourado/rosado; compare com o pescoço e aplique com E.
+// 🧴 IGUALAR O TOM (17.5): cartela de amostras. Colunas = mais clara → mais escura; linhas = rosada · neutra · dourada.
+// Clique (ou ← → ↑ ↓) para testar a amostra no rosto e comparar com o pescoço; ✔ / E aplica. Sem segurar seta.
 const a7Skin = (s, u) => a7Mix(a7Mix("#ffe4cf", "#3a2216", s), u < 0.5 ? "#e8707f" : "#d8a030", Math.abs(u - 0.5) * 0.6);
 function a7Match(p) {
-  const fl = () => (Math.random() < 0.5 ? -1 : 1);
-  const m = { k: "match", s: a7C(p.ts + fl() * a7R(0.22, 0.36), 0, 1), u: a7C(p.tu + fl() * a7R(0.28, 0.42), 0, 1), t: 0, done: 0, q: 0 };
+  const NC = 5,
+    NR = 3,
+    sp = a7C(0.085 + 0.05 * ((p.kf || 1) - 1), 0.065, 0.11), // passo entre colunas: mais habilidade → amostras mais distintas
+    up = 0.2,
+    // posição do tom certo na cartela: sorteada, mas sem empurrar amostras para fora da escala (evita amostras repetidas)
+    fx = (v, st, N) => {
+      const lo = Math.max(0, N - 1 - Math.floor((1 - v) / st)),
+        hi = Math.min(N - 1, Math.floor(v / st));
+      return lo <= hi ? lo + ((Math.random() * (hi - lo + 1)) | 0) : (Math.random() * N) | 0;
+    },
+    cc = fx(p.ts, sp, NC),
+    rc = fx(p.tu, up, NR);
+  const cel = [];
+  for (let r = 0; r < NR; r++)
+    for (let c2 = 0; c2 < NC; c2++) {
+      const s = a7C(p.ts + (c2 - cc) * sp + (c2 == cc && r == rc ? 0 : a7R(-0.012, 0.012)), 0, 1),
+        u = a7C(p.tu + (r - rc) * up, 0, 1);
+      cel.push({ s, u, h: a7Skin(s, u) });
+    }
+  const m = { k: "match", grid: { nc: NC, nr: NR, cel }, sel: -1, t: 0, done: 0, q: 0, keys: "<kbd>clique</kbd> numa amostra · ou <kbd>← → ↑ ↓</kbd> e <kbd>E</kbd> aplica" };
   m.p = p;
   m.prog = () => 1 - m.t / p.Tp;
-  const set = () => {
-    const d = Math.hypot(m.s - p.ts, (m.u - p.tu) * 0.6);
+  const cur = () => cel[m.sel] || null;
+  const set = (auto) => {
+    if (m.done) return;
+    if (m.sel < 0) m.sel = ((NR / 2) | 0) * NC + ((NC / 2) | 0);
+    const x = cur(),
+      d = Math.hypot(x.s - p.ts, (x.u - p.tu) * 0.6);
     m.q = a7C(1 - (d - p.tol) / 0.17, 0, 1);
     m.done = 1;
     m.msg = m.q >= 0.8 ? ["MESMO TOM DA PELE!", "#3ddc97"] : m.q >= 0.5 ? ["Tom próximo", "#ffd24a"] : ["Tom errado: o pescoço denuncia!", "#ff9f43"];
-    if (p.onSet) p.onSet(a7Skin(m.s, m.u), m.q);
+    if (p.onSet) p.onSet(x.h, m.q);
   };
-  m.tick = (dt, h) => {
+  m.pick = (i) => {
+    if (m.done || !cel[i]) return;
+    m.sel = i;
+    if (p.live) p.live(cel[i].h);
+    if (m.onSel) m.onSel(i);
+  };
+  m.tick = (dt) => {
     if (m.done) return;
     m.t += dt;
-    const sp = 0.3 * dt;
-    m.s = a7C(m.s + ((h.r ? 1 : 0) - (h.l ? 1 : 0)) * sp, 0, 1);
-    m.u = a7C(m.u + ((h.u ? 1 : 0) - (h.d ? 1 : 0)) * sp, 0, 1);
-    if (p.live) p.live(a7Skin(m.s, m.u));
-    if (m.t > p.Tp) set();
+    if (m.t > p.Tp) set(1);
   };
-  m.press = (K) => K == "e" && !m.done && set();
-  m.cmp = [p.sk, () => a7Skin(m.s, m.u)];
+  m.press = (K) => {
+    if (m.done) return;
+    if (K == "e") return m.sel < 0 ? (m.fb = ["Clique numa amostra para testar", "#ffd24a"]) : set();
+    let i = m.sel < 0 ? ((NR / 2) | 0) * NC + ((NC / 2) | 0) : m.sel,
+      r = (i / NC) | 0,
+      c2 = i % NC;
+    if (m.sel >= 0) {
+      if (K == "l") c2 = Math.max(0, c2 - 1);
+      if (K == "r") c2 = Math.min(NC - 1, c2 + 1);
+      if (K == "u") r = Math.max(0, r - 1);
+      if (K == "d") r = Math.min(NR - 1, r + 1);
+    }
+    m.pick(r * NC + c2);
+  };
+  m.cmp = [p.sk, () => (cur() ? cur().h : "transparent")];
   return m;
 }
 
@@ -1233,6 +1452,7 @@ function a7Costura(o, cb) {
       prev: (x) => big({ mod: x }),
       pick: (x) => {
         pk.mod = x;
+        b.p17Molde && b.p17Molde(x);
         chips();
         stMat();
       },
@@ -1527,7 +1747,7 @@ ${row("🎯", "Tema", tema, 0)}${row("🧵", "Coerência", coer, 1)}${row("💎"
       const k = Math.floor(g.rt / 0.5);
       b.setBig(L, k < 4 ? [0, 2, 3, 1][k] : 0, k < 4 ? 0 : 33);
       if (b.big) b.big.classList.toggle("a7-close", g.rt > 2.6 && g.rt < 5.2);
-      if (g.rt > 8) fin();
+      if (g.rt > 60) fin(); // a ficha espera você ler
     };
   };
   const fin = () => {
@@ -1771,9 +1991,11 @@ function a7Retrato(fm) {
 function a7FacePaint(X, W, H, fm, t) {
   const N = 56,
     lado = Math.min(W, H),
-    p = lado >= 2 * N ? Math.floor(lado / N) : lado / N,
-    ox = Math.floor((W - N * p) / 2),
-    oy = Math.round(H - N * p);
+    NZ = fm.zoom ? 44 : N, // 17.6: no espelho o rosto aparece mais de perto (corta um pouco do cabelo e dos ombros)
+    p = lado >= 2 * NZ ? Math.floor(lado / NZ) : lado / NZ,
+    sw = fm.sw || 0, // 17.6: a cliente se mexe na cadeira — o reflexo balança e os alvos andam junto
+    ox = Math.floor((W - N * p) / 2) + (sw ? sw * p * (Math.sin(t * 1.3) + 0.5 * Math.sin(t * 2.9 + 1)) * 0.67 : 0),
+    oy = Math.round(H - N * p) + (fm.zoom ? Math.round(5 * p) : 0) + (sw ? sw * p * 0.45 * Math.sin(t * 1.7 + 2) : 0);
   // o mesmo mapa grade→tela que as etapas usam para acertar os alvos
   const sc = p / A7Q.k;
   fm._g = { sc, ox: ox - A7Q.bx * sc, oy: oy - A7Q.by * sc };
@@ -1807,15 +2029,7 @@ function a7FacePaint(X, W, H, fm, t) {
       const [x, y] = a7Q(u, v);
       dot(x, y, k % 2 ? a7Mix(sk, "#c0405a", 0.45) : S0[1]);
     });
-  // contorno: o traço que ela fez, espelhado, num tom mais escuro da pele
-  if (fm.ct && fm.ct.length) {
-    const pt = fm.ct.map(([u, y]) => a7CtP(u, y));
-    for (let k = 1; k < pt.length; k++)
-      for (let s = 0; s <= 4; s++) {
-        const [x, y] = a7Q(pt[k - 1][0] + ((pt[k][0] - pt[k - 1][0]) * s) / 4, pt[k - 1][1] + ((pt[k][1] - pt[k - 1][1]) * s) / 4);
-        sym(x, y, S0[1]);
-      }
-  }
+  // 18.0: o contorno não é desenhado no rosto (virava riscos); ele continua valendo na nota
   // sombra que passou do ponto escorre um pixel abaixo do olho
   for (let i = 0; i < 2; i++) {
     const v = fm.bl[i];
@@ -1874,7 +2088,7 @@ function a7MkRun(cf, done) {
     ms = a7Sk("mak"),
     dif = (typeof S != "undefined" && S && S.dif) || 0,
     full = !!cf.full,
-    fm = a7Fm(src),
+    fm = Object.assign(a7Fm(src), { zoom: 1 }),
     ex = {},
     pk = {};
   const STEPS = full
@@ -1905,7 +2119,7 @@ function a7MkRun(cf, done) {
     setTimeout(() => done(50, { o: out(), notas: {}, why: [] }), 30);
     return null;
   }
-  const KF = () => (1 + 0.3 * ms) * (1 - 0.07 * dif) * (con.d == 1 ? 1.15 : con.d == 3 ? 0.85 : 1);
+  const KF = () => (0.88 + 0.3 * ms) * (1 - 0.07 * dif) * (con.d == 1 ? 1.15 : con.d == 3 ? 0.85 : 1);
   const G = () => fm._g || { sc: 4, ox: 0, oy: 0 },
     gp = (x, y) => {
       const g = G();
@@ -1945,17 +2159,11 @@ function a7MkRun(cf, done) {
     });
   };
   const stBase = () => {
-    const mm = a7Match({ ts: fm.ts, tu: fm.tu, sk: fm.sk, Tp: 9, tol: 0.035 * KF(), live: (h) => (fm.base = h), onSet: (h) => (fm.base = h) });
+    const mm = a7Match({ ts: fm.ts, tu: fm.tu, sk: fm.sk, Tp: 11, kf: KF(), tol: 0.03 * KF(), live: (h) => (fm.base = h), onSet: (h) => (fm.base = h) });
     b.mini(mm, (q) => {
       ex.base = q;
       next(stEyeC);
-    }, [
-      ["l", "◀", "base mais clara"],
-      ["u", "▲", "tom mais dourado"],
-      ["d", "▼", "tom mais rosado"],
-      ["r", "▶", "base mais escura"],
-      ["e", "✔", "aplicar a base"],
-    ]);
+    }, []);
   };
   const stEyeC = () => {
     if (!full) {
@@ -1991,48 +2199,55 @@ function a7MkRun(cf, done) {
   const stEye = () => {
     b.step(full ? 2 : 1);
     fm.bl = [null, null];
-    const mm = a7Hold({ n: 2, rate: 0.5 + (con.d - 1) * 0.06, w: 0.2 * KF(), Tp: 5.5, live: (i, v) => (fm.bl[i] = v), onSet: (i, v) => (fm.bl[i] = v), ok: "ESFUMADO NO PONTO!", lo: "Marcado demais", hi: "Borrou!" });
+    const mm = a7Hold({ n: 2, rate: 0.5 + (con.d - 1) * 0.06, w: 0.16 * KF(), Tp: 5.5, live: (i, v) => (fm.bl[i] = v), onSet: (i, v) => (fm.bl[i] = v), ok: "ESFUMADO NO PONTO!", lo: "Marcado demais", hi: "Borrou!" });
+    mm.hint = `<b>👁️ Sombra</b><p>Segure e solte na faixa verde.</p>`;
     b.mini(mm, (q, m2) => {
       ex.olho = q;
       pk.oHi = m2.res.filter((r) => r.hi).length - m2.res.filter((r) => r.lo).length;
       next(full ? stCt : stLn);
     }, [["e", "🖌️", "esfumar (segure)"]]);
   };
+  // 17.8: contorno = ligar os pontos — clique em cada ponto quando o anel encostar (o outro lado espelha)
+  const A7TR = {
+    mac: { n: "Maçã do rosto", pts: [[21.4, 30.6], [23.6, 33.4], [26.6, 35.4]] },
+    nar: { n: "Nariz", pts: [[29.6, 26.4], [29.3, 30.4], [29.9, 34.4]] },
+    man: { n: "Mandíbula", pts: [[23.2, 37], [25.6, 40.2], [29, 41.8]] },
+  };
+  const SW = () => a7C(0.35 + 0.22 * (con ? con.d : 1) - 0.3 * ms + 0.08 * dif, 0.15, 1.1);
   const stCt = () => {
-    const F = [(u) => 0.35 * Math.sin(u * Math.PI), (u) => 0.5 * Math.sin(u * Math.PI) + 0.15 * Math.sin(u * 3 * Math.PI), (u) => 0.55 * Math.sin(u * Math.PI) + 0.3 * Math.sin(u * 3 * Math.PI)][con.d - 1];
-    const mm = a7Steer({
-      f: F,
-      D: 4.4,
-      tol: 0.26 * KF(),
-      drift: 0.12,
-      spd: 2 + 0.3 * ms,
-      tool: "🖌️",
-      band: "#ffd24a30",
-      line: "#ffd24a",
-      map: () => {
+    fm.cts = [];
+    fm.sw = SW() * 0.8;
+    const L = [A7TR.mac].concat(con.d >= 2 ? [A7TR.nar] : []).concat(con.d >= 3 ? [A7TR.man] : []);
+    const mm = a7Liga({
+      S: L,
+      T: a7C(1.25 * KF(), 0.8, 1.7),
+      r: 1.3 * a7C(KF(), 0.7, 1.3),
+      P: gp,
+      inv: (x, y) => {
         const g = G();
-        return { P: (u, y) => gp(...a7CtP(u, y)), amp: A7CT.amp * g.sc, ts: Math.max(16, g.sc * 4) };
+        return [(x - g.ox) / g.sc, (y - g.oy) / g.sc];
       },
+      sc: () => G().sc,
+      live: (l) => (fm.cts = l),
       ok: "CONTORNO ESCULPIDO!",
-      bad: "Contorno tremido…",
+      bad: "Contorno torto…",
     });
-    b.mini(mm, (q, m2) => {
+    mm.hint = `<b>🖌️ Contorno</b><p>Clique no ponto quando o anel encostar nele.</p><span class=a7-anel aria-hidden=true><i></i><b>1</b></span><div class=a7-trn>${L.map((t2) => `<span>${t2.n}</span>`).join("<em>›</em>")}</div>`;
+    mm.keys = `<kbd>clique</kbd> no ponto · ou <kbd>E</kbd> no tempo`;
+    b.mini(mm, (q) => {
       ex.cont = q;
-      fm.ct = m2.tr.filter((_, k) => k % 2 == 0).map(([u, y]) => [u, y]);
       next(stLn);
-    }, [
-      ["u", "▲", "subir o pincel"],
-      ["d", "▼", "descer o pincel"],
-    ]);
+    }, []);
   };
   const stLn = () => {
+    fm.sw = SW();
     const tg = A7LN.map(([x, y, a]) => [x + Math.cos(a) * 5, y - 1.5 + Math.sin(a) * 5]),
       w = 2.1 + 0.45 * con.d,
       ph = Math.random() * 6;
     const mm = a7Tap({
       tg,
       Tp: 5,
-      r: 1.15 * KF(),
+      r: 1 * KF(),
       mr: 0.8,
       pos: (t, i) => {
         const [x, y, a] = A7LN[i],
@@ -2060,18 +2275,20 @@ function a7MkRun(cf, done) {
       okAll: "GATINHO PERFEITO!",
       badAll: "Delineado tremido…",
     });
+    mm.hint = `<b>✒️ Delineado</b><p>Aperte quando a pontinha passar no ponto dourado.</p>`;
     b.mini(mm, (q) => {
       ex.deli = q;
       next(stLs);
     }, [["e", "✒️", "traçar"]]);
   };
   const stLs = () => {
+    fm.sw = SW() * 0.8;
     const sl = A7EYE.map((x) => ({ x: (x - 14) / 36, r: 0, s: 0 }));
     const mm = a7Drop({
       slots: sl,
       rot: 0,
       spd: 0.5 + 0.1 * con.d,
-      tol: 0.075 * KF(),
+      tol: 0.065 * KF(),
       Tp: 4.5,
       map: () => ({ P: (x) => gp(14 + x * 36, 22.5), sc: G().sc }),
       piece: (X, px, py, r, mode, s, Gm) => {
@@ -2104,6 +2321,7 @@ function a7MkRun(cf, done) {
       okAll: "CÍLIOS PERFEITOS!",
       badAll: "Cílios desalinhados…",
     });
+    mm.hint = `<b>🪶 Cílios</b><p>Solte quando o cílio estiver em cima da moldura.</p>`;
     b.mini(mm, (q) => {
       ex.cil = q;
       if (full) next(stLip);
@@ -2141,6 +2359,7 @@ function a7MkRun(cf, done) {
       pick: (d) => {
         pk.mk = d.mk;
         if (!d.mk) return end();
+        fm.sw = SW();
         const pts = { 1: [[21, 33], [43, 33], [32, 17]], 2: [[24, 29.5], [40, 29.5], [32, 21]], 3: [[20, 36], [44, 36]] }[d.mk];
         const mm = a7Tap({
           tg: pts,
@@ -2163,6 +2382,7 @@ function a7MkRun(cf, done) {
     });
   };
   const end = () => {
+    fm.sw = 0;
     b.step(STEPS.length);
     const W8 = full ? { base: 0.2, olho: 0.2, cont: 0.2, deli: 0.15, cil: 0.15, bri: pk.mk ? 0.1 : 0 } : { base: 0.3, olho: 0.3, deli: 0.2, cil: 0.2 },
       wt = Object.values(W8).reduce((a, x) => a + x, 0),
@@ -2315,8 +2535,8 @@ function a7Make(o, cb) {
   reg("costura7", a7Costura);
   reg("make7", a7Make);
   try {
-    MG4S.costura7 = { ic: "🪡", n: "Ateliê de Criação", cat: "criacao", obj: "Crie a peça do zero: escolha, monte, corte, costure e finalize.", r: ["Molde, tecido e cor: orçamento curto, escolhas com peso.", "Cada etapa da confecção é um desafio diferente.", "Acabamento ousado brilha mais, se for bem aplicado."], k: [["← → ↑ ↓", "escolher · guiar"], ["E", "confirmar · soltar"], ["↑ segure", "pedal da máquina"]], t: [["toque", "escolher"], ["botões", "em cada etapa"]], demo: "costura", go: "MÃOS À OBRA!", rk: ["Alta-costura", "Peça usável", "Desmontou"] };
-    MG4S.make7 = { ic: "💄", n: "Make de Conceito", cat: "criacao", obj: "Escolha o conceito e execute a make etapa por etapa.", r: ["Base: iguale o tom da pele do pescoço.", "Olhos: segure para esfumar e solte no ponto.", "Contorno, delineado e cílios pedem mão firme."], k: [["← → ↑ ↓", "escolher · ajustar · guiar"], ["E", "aplicar · segure para esfumar"]], t: [["toque", "escolher"], ["botões", "em cada etapa"]], demo: "pincel", go: "PINCEL NA MÃO!", rk: ["Make de capa", "Make honesta", "Borrou tudo"] };
+    MG4S.costura7 = { ic: "🪡", n: "Ateliê de Criação", cat: "criacao", obj: "Crie a peça do zero: escolha, monte, corte, costure e finalize.", r: ["Molde, tecido e cor: orçamento curto, escolhas com peso.", "Cada etapa da confecção é um desafio diferente.", "Acabamento ousado brilha mais, se for bem aplicado."], k: [["← → ↑ ↓", "escolher · guiar"], ["E", "confirmar · soltar"], ["↑ segure", "pedal da máquina"]], demo: "costura", go: "MÃOS À OBRA!", rk: ["Alta-costura", "Peça usável", "Desmontou"] };
+    MG4S.make7 = { ic: "💄", n: "Make de Conceito", cat: "criacao", obj: "Escolha o conceito e execute a make etapa por etapa.", r: ["Base: clique nas amostras e escolha a que some no pescoço.", "Olhos: segure para esfumar e solte no ponto.", "Contorno: clique em cada ponto quando o anel encostar.", "Ela se mexe na cadeira: delineado e cílios pedem mira."], k: [["mouse", "clicar"], ["← → ↑ ↓", "escolher · mover"], ["E", "aplicar · segure para esfumar"]], demo: "pincel", go: "PINCEL NA MÃO!", rk: ["Make de capa", "Make honesta", "Borrou tudo"] };
     MG4SV["costura7:lixo"] = { n: "Lixo de Luxo", obj: "Transforme sucata num look de verdade: monte, corte, costure e finalize." };
     MG4SV["costura7:ball"] = { n: "Ateliê do Baile", obj: "Escolha a categoria do Baile e crie esse look do zero." };
     MG4SV["make7:marca"] = { n: "Drag Cosméticos", obj: "Crie a linha de make da sua marca e mostre na própria cara." };
@@ -2365,11 +2585,6 @@ function a7Make(o, cb) {
       if (k == "costura7") return "Crie a peça do zero: molde, tecido e cor com orçamento; depois encaixe, corte, costure na máquina, ajuste no corpo e finalize. Escolhas e execução decidem a nota.";
       if (k == "make7") return "Escolha o conceito e execute: base no tom da pele, sombra esfumada no ponto, contorno, delineado, cílios e acabamento.";
       return gh0.apply(this, arguments);
-    };
-    const gp0 = gpadFor;
-    gpadFor = function (k) {
-      if (k == "costura7" || k == "make7") return "";
-      return gp0.apply(this, arguments);
     };
   }
   // a peça criada é o look da passarela (no Baile, só na categoria que ela costurou).

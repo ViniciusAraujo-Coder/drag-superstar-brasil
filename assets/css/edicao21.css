@@ -1,0 +1,169 @@
+/* 17.3 · Ilha de Edição: quebra-cabeça com cara de fita VHS, nas cores de cada desafio (src/games/edicao21.js)
+   As cores vêm em variáveis no .ed: --ac (destaque), --pc (corpo da peça), --b1/--b2 (fundo). */
+.h7.ed21 { background: #000; pointer-events: auto; padding: 0; align-items: stretch; }
+.ed { --ac: #ffd24a; --pc: #43206a; --b1: #2a1242; --b2: #0b0214; position: relative; width: 100%; height: 100%; margin: 0 auto; padding: 10px max(18px, calc(50% - 560px)) 12px; display: flex; flex-direction: column; gap: 8px; color: #fff; font: 20px/1.1 VT323, monospace; user-select: none; -webkit-user-select: none; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, var(--b1), var(--b2) 78%); }
+/* VHS: linhas de varredura, vinheta e a faixa de tracking passando */
+.ed::before { content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none; background: repeating-linear-gradient(0deg, #0000 0 2px, #00000038 2px 3px), radial-gradient(ellipse at center, #0000 60%, #000a 100%); }
+.ed::after { content: ""; position: absolute; left: 0; right: 0; height: 46px; top: -60px; z-index: 5; pointer-events: none; background: linear-gradient(180deg, #0000, #ffffff10 40%, #ffffff1c 50%, #ffffff10 60%, #0000); animation: ed-track 7s linear infinite; }
+.ed > * { position: relative; z-index: 1; }
+/* OSD de videocassete */
+.ed-osd { display: flex; align-items: center; gap: 14px; font: 13px/1.2 "Press Start 2P", VT323, monospace; text-shadow: 2px 0 #ff004c99, -2px 0 #00e5ff99; }
+.ed-osd b { font-weight: 400; font-size: 15px; color: var(--ac); white-space: nowrap; }
+.ed-rec { color: #ff3b3b; animation: ed-pisca 1s steps(2) infinite; }
+.ed-rec[off] { color: #fff; animation: none; }
+.ed-tag { padding: 3px 8px; border: 2px solid var(--ac); color: var(--ac); font-size: 10px; }
+.ed-tm { margin-left: auto; font-size: 15px; color: #fff; }
+.ed-tm.pouco { color: #ff6f6f; animation: ed-pisca 0.5s steps(2) infinite; }
+/* tarja do pedido da emissora + verba */
+.ed-tk { display: flex; align-items: center; gap: 14px; padding: 5px 12px; border-left: 6px solid var(--ac); background: linear-gradient(90deg, #000c, #0006 70%, #0000); }
+.ed-ped { flex: 1; min-width: 0; font-size: 21px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ed-ped b { font-weight: 400; color: var(--ac); }
+.ed-verba { display: flex; align-items: center; gap: 4px; font-size: 20px; white-space: nowrap; }
+.ed-verba i { width: 15px; height: 15px; border-radius: 50%; background: #ffd24a; box-shadow: inset 0 -3px 0 #b9850b, 0 0 0 2px #00000088; }
+.ed-verba i.g { background: #ffffff1c; box-shadow: inset 0 0 0 2px #ffffff30; }
+.ed-brief { white-space: nowrap; color: #cdb8ec; font-size: 18px; }
+.ed-como { margin: 0; text-align: center; font-size: 20px; color: #ffe7a8; }
+.ed-mesa { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+/* a fita: corpo de cassete, com carretéis nas pontas */
+.ed-fita { width: 100%; height: auto; max-height: 150px; padding: 6px 0; border-radius: 12px; overflow: visible;
+  background: repeating-linear-gradient(90deg, #ffffff14 0 10px, #0000 10px 20px) top / 100% 6px no-repeat, repeating-linear-gradient(90deg, #ffffff14 0 10px, #0000 10px 20px) bottom / 100% 6px no-repeat, linear-gradient(180deg, #1b1b22, #0b0b10);
+  box-shadow: inset 0 0 0 2px #ffffff1a, 0 0 0 3px #000, 0 0 24px color-mix(in srgb, var(--ac) 25%, transparent); }
+.ed-fita text { text-anchor: middle; pointer-events: none; }
+.ed-plug { fill: #23232c; stroke: #ffffff44; stroke-width: 2; }
+.ed-reel { fill: #0c0c10; stroke: #ffffff30; stroke-width: 3; stroke-dasharray: 6 5; animation: ed-gira 3s linear infinite; transform-box: fill-box; transform-origin: center; }
+.ed-reel2 { fill: var(--ac); opacity: 0.8; }
+.ed-fim { font: 14px "Press Start 2P", VT323, monospace; fill: var(--ac); }
+.ed-vaga rect { fill: #ffffff06; stroke: #ffffff40; stroke-width: 2.5; stroke-dasharray: 8 6; }
+.ed-vaga .ed-vn { fill: #ffffff90; font: 21px VT323, monospace; }
+.ed-vaga .ed-ic { opacity: 0.5; }
+.ed-vaga.on rect, .ed.arrasta .ed-vaga.alvo rect { stroke: var(--ac); fill: #ffffff12; animation: ed-marcha 0.6s linear infinite; }
+.ed-na { cursor: pointer; }
+.ed-na:hover .ed-body { stroke: var(--ac); }
+.ed-entra { animation: ed-entra 0.28s cubic-bezier(.3, 1.6, .5, 1); transform-box: fill-box; transform-origin: center; }
+.ed-mk circle { stroke: #000; stroke-width: 2; }
+.ed-mk text { font: bold 17px sans-serif; fill: #fff; }
+.ed-mk.ok circle { fill: #20b46e; }
+.ed-mk.no circle { fill: #e0334f; }
+.ed-mk.pop { animation: ed-pop 0.4s ease-out; transform-box: fill-box; transform-origin: center; }
+/* a peça (mesmo desenho na fita e nas opções) */
+.ed-body { fill: var(--pc); stroke: #ffffff70; stroke-width: 2.5; stroke-linejoin: round; }
+.ed-pino { stroke: #00000088; stroke-width: 2; stroke-linejoin: round; }
+.ed-furo { fill: none; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; }
+.ed-cor { font: 18px sans-serif; fill: #fff; text-anchor: middle; }
+.ed-pc text { text-anchor: middle; }
+.ed-pc .ed-ic { font-size: 28px; }
+.ed-pc .ed-nm { font-family: VT323, monospace; fill: #fff; }
+.ed-moeda { fill: #ffd24a; stroke: #7a5200; stroke-width: 2; }
+.ed-gr { font: 15px VT323, monospace; fill: #9dffb5; text-anchor: start !important; }
+.ed-at { font-size: 17px; }
+.ed-at.dobro { filter: drop-shadow(0 0 4px var(--ac)) drop-shadow(0 0 2px var(--ac)); }
+.ed-pip { fill: #ffffff22; }
+.ed-pip.on { fill: var(--ac); }
+/* as opções, em colunas embaixo de cada vaga */
+.ed-tray { flex: 1; min-height: 0; overflow: hidden; display: grid; align-items: start; }
+.ed-col { display: flex; flex-direction: column; gap: 8px; padding: 0 2px; }
+.ed-op { display: block; width: min(100%, var(--ow, 100%)); margin: 0 auto; padding: 0; border: 0; background: none; cursor: grab; border-radius: 10px; transition: transform 0.12s; }
+.ed-op svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ed-op svg text { pointer-events: none; }
+.ed-op:hover { transform: translateY(-3px) scale(1.03); }
+.ed-op:hover .ed-body, .ed-op.on .ed-body { stroke: var(--ac); stroke-width: 4; }
+.ed-op.on { transform: scale(1.04); }
+.ed-op.usado { opacity: 0.3; }
+.ed-op.usado:hover { opacity: 0.6; }
+.ed-op.dica { animation: ed-dica 1.2s ease-in-out infinite; }
+.ed-op.treme { animation: ed-treme 0.35s; }
+.ed-op:active { cursor: grabbing; }
+.ed-ghost { position: fixed; z-index: 9999; pointer-events: none; transform: rotate(-4deg) scale(1.06); filter: drop-shadow(0 10px 14px #000c); }
+.ed-ghost svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ed-ghost text { text-anchor: middle; }
+/* rodapé: IBOPE ao vivo (sem número), encaixes e gravar */
+.ed-f { display: flex; align-items: center; gap: 14px; }
+.ed-ibope { display: flex; align-items: center; gap: 8px; width: min(380px, 38%); }
+.ed-ibope span { white-space: nowrap; color: #e6dcff; }
+.ed-ibope i { flex: 1; height: 14px; border-radius: 3px; background: linear-gradient(90deg, #ff2bd6, var(--ac) var(--v), #ffffff14 var(--v)); box-shadow: inset 0 0 0 1px #ffffff30; transition: background 0.3s; }
+.ed-ibope em { font-style: normal; color: var(--ac); white-space: nowrap; animation: ed-pisca 0.8s steps(2) 3; }
+.ed-cont { display: flex; align-items: center; gap: 5px; }
+.ed-cont i { width: 13px; height: 13px; border-radius: 50%; background: #ffffff22; box-shadow: inset 0 0 0 1px #ffffff44; }
+.ed-cont i.ok { background: #20b46e; }
+.ed-cont i.no { background: #e0334f; }
+.ed-msg { flex: 1; min-width: 0; color: #ffb0b0; text-align: center; }
+.ed-f .btn { margin-left: auto; }
+.ed-f .btn[disabled] { opacity: 0.4; cursor: default; }
+/* fechamento */
+.ed-res { margin: auto; width: min(780px, 100%); display: grid; gap: 14px; justify-items: center; padding: 22px 26px; border-radius: 16px; background: #000c; box-shadow: 0 0 0 2px var(--ac), 0 14px 34px #000b; text-align: center; }
+.ed-res > b { font: 15px/1.4 "Press Start 2P", VT323, monospace; color: var(--ac); text-shadow: 2px 0 #ff004c88, -2px 0 #00e5ff88; }
+.ed-res .ed-fita { max-height: 150px; }
+.ed-res p { margin: 0; font-size: 26px; }
+.ed-est { font-size: 40px; color: var(--ac); letter-spacing: 4px; text-shadow: 0 0 10px var(--ac); }
+.ed-est em { font-style: normal; color: #ffffff22; text-shadow: none; }
+/* enfeites de cada desafio */
+.ed-terror { background: radial-gradient(ellipse at 50% 0%, #1f3a28, var(--b2) 70%); }
+.ed-terror .ed-fita { box-shadow: inset 0 0 0 2px #8dff9e22, 0 0 0 3px #000, 0 0 30px #3cff6a33; }
+.ed-terror .ed-osd b { font-family: "Press Start 2P", monospace; letter-spacing: 1px; text-shadow: 0 0 8px #3cff6a, 2px 2px 0 #000; }
+.ed-novela { background: radial-gradient(ellipse at 50% 20%, #5a1a44, var(--b2) 75%); }
+.ed-roast { background: radial-gradient(ellipse at 50% 110%, #8a2a06, var(--b1) 45%, var(--b2) 85%); }
+.ed-cozinha { background: repeating-conic-gradient(#ffffff06 0 25%, #0000 0 50%) 0 0 / 48px 48px, radial-gradient(ellipse at 50% 30%, var(--b1), var(--b2) 78%); }
+.ed-comercial, .ed-marca { background: radial-gradient(circle at 15% 20%, #ffffff12 0 12%, #0000 13%), radial-gradient(ellipse at 50% 30%, var(--b1), var(--b2) 78%); }
+.ed-veneno { background: radial-gradient(ellipse at 80% 100%, #2a4a12, var(--b2) 60%), var(--b2); }
+@keyframes ed-entra { from { transform: translateY(-40px) scale(1.1); opacity: 0.3; } }
+@keyframes ed-pop { 0% { transform: scale(0.2); } 70% { transform: scale(1.35); } 100% { transform: scale(1); } }
+@keyframes ed-dica { 50% { transform: translateY(-5px); filter: drop-shadow(0 0 8px var(--ac)); } }
+@keyframes ed-marcha { to { stroke-dashoffset: -14; } }
+@keyframes ed-pisca { 50% { opacity: 0.35; } }
+@keyframes ed-gira { to { transform: rotate(360deg); } }
+@keyframes ed-track { 0% { top: -60px; } 70% { top: -60px; } 100% { top: 110%; } }
+@keyframes ed-treme { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+/* 17.4 · tutorial em passos (ed21Coach): aparece na primeira vez e no ❓ */
+.ed-ajuda { padding: 3px 10px; border: 2px solid var(--ac); border-radius: 6px; background: #0008; color: var(--ac); font: 18px VT323, monospace; cursor: pointer; text-shadow: none; }
+.ed-ajuda:hover { background: var(--ac); color: #000; }
+.tut17 { position: absolute; inset: 0; z-index: 300; display: flex; align-items: center; justify-content: center; background: #000b; animation: tut-in 0.2s ease-out; }
+.tut-c { width: min(660px, 92%); max-height: 94%; overflow: auto; display: grid; gap: 12px; padding: 18px 22px; border-radius: 16px; background: linear-gradient(180deg, #2a1242, #12061e); box-shadow: 0 0 0 3px #ffd24a, 0 16px 40px #000c; color: #fff; font: 21px/1.25 VT323, monospace; }
+.tut-c header { display: flex; align-items: center; gap: 12px; }
+.tut-c h3 { flex: 1; margin: 0; font: 15px/1.3 "Press Start 2P", VT323, monospace; color: #ffd24a; }
+.tut-ic { font-size: 34px; font-weight: 400; }
+.tut-n { color: #cdb8ec; }
+.tut-v { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding: 10px; border-radius: 12px; background: #0006; }
+.tut-v text { text-anchor: middle; }
+.tut-d { margin: 0; padding-left: 22px; display: grid; gap: 6px; }
+.tut-d b { color: #ffd24a; font-weight: 400; }
+.tut-c footer { display: flex; align-items: center; gap: 10px; }
+.tut-dots { flex: 1; display: flex; justify-content: center; gap: 6px; }
+.tut-dots i { width: 10px; height: 10px; border-radius: 50%; background: #ffffff30; }
+.tut-dots i.on { background: #ffd24a; }
+.tut-par { display: grid; justify-items: center; gap: 2px; }
+.tut-par small { color: #e6dcff; font-size: 18px; }
+.tut-svg { width: 230px; overflow: visible; }
+.tut-svg1 { width: 170px; overflow: visible; }
+.tut-um { display: flex; align-items: center; gap: 16px; }
+.tut-um ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.tut-m { display: inline-block; min-width: 76px; color: #ffd24a; }
+.tut-fila { display: flex; align-items: center; gap: 10px; }
+.tut-fila span { display: grid; justify-items: center; gap: 4px; padding: 8px 10px; border-radius: 10px; background: #ffffff0c; text-align: center; }
+.tut-fila span.ok { background: #3ddc9722; box-shadow: 0 0 0 2px #3ddc97; }
+.tut-fila i { font-style: normal; font-size: 28px; letter-spacing: 2px; }
+.tut-fila small { font-size: 17px; color: #e6dcff; line-height: 1.1; }
+.tut-fila > b { font-weight: 400; color: #ffd24a; }
+.tut-anel { width: 130px; }
+.tut-c .ed-body { fill: #43206a; }
+.tut-c .ed-pip.on { fill: #ffd24a; }
+@keyframes tut-in { from { opacity: 0; } }
+/* dica fixa durante a segunda parte */
+.h7-dica { margin: 4px 0 0; text-align: center; font-size: 18px; color: #ffe7a8; }
+/* 17.5: tutorial em partes de todos os desafios (tut25.js) */
+#m > .t25-blk { display: none !important; }
+.t25-ks { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.t25-k { display: grid; justify-items: center; gap: 4px; padding: 6px 10px; border-radius: 10px; background: #ffffff0c; }
+.t25-k kbd { min-width: 38px; padding: 4px 8px; border: 2px solid #ffd24a; border-radius: 6px; background: #12061e; color: #ffd24a; font: 22px VT323, monospace; text-align: center; }
+.t25-k small { font-size: 17px; color: #e6dcff; }
+.t25-tons { display: flex; align-items: center; gap: 14px; }
+.t25-tons > span { display: grid; justify-items: center; gap: 4px; }
+.t25-tons i { display: block; width: 40px; height: 40px; border: 3px solid #000; }
+.t25-tons > b { font-weight: 400; color: #ffd24a; font-size: 26px; }
+.t25-cart { display: grid !important; grid-template-columns: repeat(5, 34px); gap: 5px; }
+.t25-cart i { width: 34px; height: 34px; }
+.t25-cart i.on { outline: 3px solid #ffd24a; }
+.t25-tons small { font-size: 17px; color: #e6dcff; }
+.t25-split { display: flex !important; border: 3px solid #000; }
+.t25-split i { width: 22px !important; height: 44px !important; border: 0 !important; }
+.t25-tons > span { display: grid; justify-items: center; gap: 4px; }

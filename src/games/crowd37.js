@@ -302,17 +302,8 @@ if (typeof SKMAP != "undefined") Object.assign(SKMAP, { stand: ["hum", "a platei
   GH = function (k, o) {
     if (k == "stand" || k == "tips") {
       const l = k == "tips";
-      return `A plateia tem 3 setores e cada um mostra o que quer agora (${l ? "💁 cabelo · ⬇️ death drop · ✨ tcharam" : "😈 deboche · 🥰 fofura · 🤪 caras e bocas"}). ${TOUCH ? "Toque no palco para andar e use os botões ▲ ▼ E para entregar" : "Ande com ← → até o setor e entregue com ↑ ↓ E"} antes da paciência acabar. Se um chato levantar, vá até ele e corte com a tecla pedida!`;
+      return `A plateia tem 3 setores e cada um mostra o que quer agora (${l ? "💁 cabelo · ⬇️ death drop · ✨ tcharam" : "😈 deboche · 🥰 fofura · 🤪 caras e bocas"}). ${"Ande com ← → até o setor e entregue com ↑ ↓ E"} antes da paciência acabar. Se um chato levantar, vá até ele e corte com a tecla pedida!`;
     }
     return GH0(k, o);
   };
-  const gp0 = gpadFor;
-  gpadFor = (k, o) => (k == "stand" || k == "tips" ? gpadCrowd() : gp0(k, o));
-}
-
-// botões de toque do Domine a Plateia: andar ◀ ▶ e as 3 ações (▲, ▼, E) — passam por onKey (gKey)
-function gpadCrowd() {
-  if (!TOUCH) return "";
-  const b = [["arrowleft", "◀"], ["arrowup", "▲"], ["arrowdown", "▼"], ["e", "E"], ["arrowright", "▶"]];
-  return `<div class=gpad style="grid-template-columns:repeat(5,1fr)">${b.map(([k, t]) => `<button type=button onpointerdown="event.preventDefault();gKey('${k}')">${t}</button>`).join("")}</div>`;
 }

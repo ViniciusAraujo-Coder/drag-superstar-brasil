@@ -170,15 +170,6 @@
 .a7 .a7-face { border: 0; clip-path: var(--notch); box-shadow: none; padding: 0; }
 .mg4r { clip-path: var(--notch); }
 
-@media (max-width: 700px) {
-  #bar { gap: 8px; }
-  .btab, .btab:hover, .btab.on { min-width: 0; width: 48px; height: 48px; padding: 4px 0 8px; font-size: 26px; }
-  .mot u { height: 16px; }
-  .mot span { height: 18px; font-size: 18px; width: auto; }
-  .mot span b { display: none; }
-  .bmot { gap: 4px; }
-  .mg4i-card, .at-box, .h7 .h7-box, .h7 .h7-ficha, .mx7t, #wd6 .wd, #tf7 .tf7 { padding: 14px 12px 14px !important; }
-}
 @media (prefers-reduced-motion: reduce) {
   .mot u, .mot u em, .mot span, .btab.nov::after { animation: none !important; }
 }
@@ -249,15 +240,14 @@
 .arc-dk b { margin-left: auto; width: 22px; height: 16px; background: #ff3048; box-shadow: inset 0 4px 0 #ffffff88, 0 5px 0 #0008; }
 .arc-dk b + b { margin-left: 0; background: #ffd24a; }
 .arc-dk b + b + b { background: #3ddc97; }
-.arc-dk span { font-size: 20px; white-space: nowrap; overflow: hidden; }
+.arc-dk span { font-size: 24px; line-height: 1; color: #ffe06a; }
+/* peças do jogo grandes: cartas, números e itens */
+#app[data-arc="cc"] > #mg .row { display: grid; grid-template-columns: repeat(4, 84px); }
+#app[data-arc="cc"] > #mg .row .btn { width: 84px !important; height: 92px !important; font-size: 40px !important; }
+#app[data-arc="od"] > #mg .row { display: grid; grid-template-columns: repeat(3, 84px); }
+#app[data-arc="od"] > #mg .row .btn { width: 84px !important; height: 70px !important; font-size: 34px !important; }
+#app[data-arc="ct"] > #mg .pan > div { font-size: 44px !important; }
 #app[data-arc="tm"] > #mg .pan > div:first-child { box-shadow: 0 0 0 4px var(--ink), 0 0 0 8px var(--ac); background: #05010c !important; margin: 8px 8px 24px; }
-@media (max-width: 700px) {
-  #game #app[data-arc] { grid-template-columns: minmax(0, 1fr); top: 60px !important; }
-  .arc-me { display: none; }
-  .arc-mq { font-size: 21px; }
-  .arc-dk { height: 38px; }
-  .arc-dk span { display: none; }
-}
 
 /* ---------- resultado do minigame: placar de TV ---------- */
 #game .mg4r { --fl: var(--cc); --fd: color-mix(in srgb, var(--cc) 50%, #14031f); border: 0; padding: 26px 30px 24px; background: var(--fita) 8px 8px / calc(100% - 16px) 4px no-repeat, repeating-conic-gradient(from 0deg at 50% 38%, #ffffff0a 0 12deg, #0000 0 24deg), #190629; box-shadow: inset 0 0 0 4px var(--ink), inset 8px 8px 0 0 var(--fl), inset -8px -8px 0 0 var(--fd); }
@@ -267,22 +257,7 @@
 /* ---------- controles das cenas: controle remoto ---------- */
 #game #cinebar { padding: 10px 12px 12px 16px; clip-path: var(--notch); background: var(--fita) 4px 4px / calc(100% - 8px) 4px no-repeat, #190629; box-shadow: inset 0 0 0 4px var(--ink), inset 0 -8px 0 0 #4a1a86; }
 #cinebar .btn { white-space: nowrap; }
-@media (max-width: 700px) {
-  #cinebar .btn.sm { padding: 8px 10px 10px; font-size: 18px; }
-  #cinebar .cb-t { max-width: 26vw; }
-}
 
-/* celular: retrato + três barras + cinco botões precisam caber em 360–430 px */
-@media (max-width: 560px) {
-  #bar { gap: 6px; padding-left: 6px; padding-right: 6px; }
-  #bar .bmot { flex: 1 1 72px; min-width: 72px; }
-  #bar .btab, #bar .btab:hover, #bar .btab.on { width: 40px; margin: 0; font-size: 24px; }
-  #bar .btabs { gap: 2px; }
-  #bar .bme { flex: none; min-width: 44px; }
-  .bme .px { width: 44px; height: 44px; }
-  .mot u { min-width: 44px; }
-  .mot > small { left: 100%; top: -2px; transform: translateX(-100%); font-size: 18px; padding: 0 4px; }
-}
 
 /* 8.0 · ficha de avaliação e pausa: a linha da grade tem a altura da tela, então a ficha respeita o max-height
    e o miolo (.pz-b) rola por dentro; antes a linha crescia com o conteúdo e o fim da ficha ficava cortado */
@@ -312,7 +287,6 @@
 .h7-lk i { font: 15px/1 VT323, monospace; font-style: normal; }
 .h7-lk i.ok { color: #6dffb0; }
 .h7-lk i.no { color: #ff9fb0; }
-@media (max-width: 760px) { .h7-sl { grid-template-columns: 1fr; gap: 1px; } .h7-guia { font-size: 16px; } }
 .h7-sl { grid-template-columns: 158px minmax(0, 1fr); }
 /* 8.0 · contraste: a ficha do humor ganhou fundo escuro na 7.0, mas o texto continuava marrom-escuro */
 .h7 .h7-ficha { color: #e9e6ff; }
@@ -326,10 +300,6 @@
 /* 8.0 · o quadro de produção nunca passa da tela: a caixa rola por dentro; no celular as opções vêm antes do quadro */
 .h7 .h7-box { overflow-y: auto; overscroll-behavior: contain; min-height: 0; }
 .h7 .h7-box > * { flex: none; }
-@media (max-width: 760px) {
-  .h7-main .h7-rack { order: -1; }
-  .h7-sl { grid-template-columns: 1fr; gap: 1px; }
-}
 /* 8.0 · a faixa volta para dizer o que cada objeto da Werk Room faz (a 4.7 tinha escondido a faixa inteira) */
 #whint { display: block !important; }
 #whint:empty { display: none !important; }

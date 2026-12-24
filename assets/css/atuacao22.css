@@ -1,0 +1,28 @@
+/* 16.1 · Novela das 9: decorar, gravar e decidir (atuacao22.js) */
+.h7.a22 .a22-sit { margin: 4px 0 8px; opacity: 0.8; font-size: 13px; text-align: center; }
+.h7.a22 .a22-rot { list-style: none; margin: 8px 0; padding: 0; display: grid; gap: 8px; }
+.h7.a22 .a22-rot li { background: #ffffff0d; border-radius: 10px; padding: 6px 10px; }
+.h7.a22 .a22-rot small { display: block; opacity: 0.65; font-size: 12px; }
+.h7.a22 .a22-rot p { margin: 2px 0 0; font-size: 15px; line-height: 1.4; }
+.h7.a22 .a22-k { color: #ffd24a; text-shadow: 0 0 6px #ffb40066; }
+.h7.a22 .a22-ft { display: flex; align-items: center; justify-content: space-between; gap: 10px; font-size: 12px; opacity: 0.95; }
+.h7.a22 .a22-ft span { opacity: 0.7; }
+.h7.a22 .a22-eu { font-size: 15px; }
+.h7 .a22-w { display: inline-block; min-width: 3.2em; padding: 0 4px; border-radius: 4px; text-align: center; }
+.h7 .a22-w.cur { background: #ffd24a33; outline: 1px dashed #ffd24a; animation: a22pisca 0.9s infinite alternate; }
+.h7 .a22-w.y { color: #3ddc97; }
+.h7 .a22-w.n { color: #ff5a6b; text-decoration: line-through; }
+.h7 .a22-w.z { color: #ff9f43; }
+@keyframes a22pisca { to { background: #ffd24a11; } }
+.h7.a22 .a22-op:has(.h7-c:nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.h7.a22 .a22-ev { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.h7.a22 .a22-ev .h7-c:disabled:not(.on) { opacity: 0.4; }
+.h7.res.a22 blockquote p { margin: 2px 0; }
+.h7.a22 .h7-say p.a22-eu { font-size: 19px; line-height: 1.45; margin-top: 6px; }
+.h7.a22 .h7-say p.a22-eu .a22-w { min-width: 4em; }
+.h7.res.a22 .a22-w { min-width: 0; padding: 0 1px; }
+.h7.res.a22 .a22-w.y { color: #0d7a4c; }
+.h7.res.a22 .a22-w.n { color: #c8213f; }
+.h7.res.a22 .a22-w.z { color: #b85c00; }
+.h7.a22 .h7-say p.a22-eu, .h7.res.a22 blockquote p { display: block; }
+.h7.a22 .h7-say p.a22-eu > b:first-child { margin-right: 8px; }

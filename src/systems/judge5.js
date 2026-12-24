@@ -162,7 +162,7 @@ function j5Card(i, tag, pp, extra) {
     ns = [0, 1, 2, 3].map(() => Math.max(1, Math.min(10, +nt + R(-1.2, 1.2))).toFixed(1)),
     br = (v) => `<u><em style="width:${Math.max(5, Math.min(100, v))}%"></em></u>`,
     k = J5.k++;
-  return `<div class="jc pop" data-q="${i}" data-t="${tag}" data-n="${ns.join(",")}">${av(Q[i], 56, tag == "WIN" || tag == "TOP2" ? 1 : tag == "BOTTOM" ? 2 : 0)}<div class=jcb><div><span class="pill ${tag}">${tag}</span> <b>${Q[i].n}</b> <span class=nota>${nt}</span></div><div class=jbars><span>Prova</span>${br(Z[i].m)}<span>Passarela</span>${br(Z[i].r)}</div><p class=jcm><b>${J[k % 4]}:</b> “${cm(i, e, pp || tag, k)}”</p>${extra ? `<p class="sm j5-x">${extra}</p>` : ""}</div></div>`;
+  return `<div class="jc pop" data-q="${i}" data-t="${tag}" data-n="${ns.join(",")}">${av(Q[i], 56, tag == "WIN" || tag == "TOP2" ? 1 : tag == "BOTTOM" ? 2 : 0)}<div class=jcb><div><span class="pill ${tag}">${LB[tag] || tag}</span> <b>${Q[i].n}</b> <span class=nota>${nt}</span></div><div class=jbars><span>Prova</span>${br(Z[i].m)}<span>Passarela</span>${br(Z[i].r)}</div><p class=jcm><b>${J[k % 4]}:</b> “${cm(i, e, pp || tag, k)}”</p>${extra ? `<p class="sm j5-x">${extra}</p>` : ""}</div></div>`;
 }
 // crítica de quem foi chamada à frente: só elogio, sem nota (a nota entregaria a vencedora)
 function j5Top(i) {
@@ -170,9 +170,9 @@ function j5Top(i) {
     q = Q[i],
     ks = Object.keys(q.s).sort((a, b) => q.s[b] * (1 + ((e.w || {})[b] || 0)) - q.s[a] * (1 + ((e.w || {})[a] || 0))),
     k = J5.k++,
-    pr = PR[ks[(J5.tv = (J5.tv || 0) + 1) % 2]] || "você brilhou",
+    pr = (typeof cmP == "function" ? cmP(ks[(J5.tv = (J5.tv || 0) + 1) % 2], 1) : PR[ks[(J5.tv = (J5.tv || 0) + 1) % 2]]) || "você brilhou",
     tl = P(["{n}, {p}.", "Que noite, {n}: {p}.", "{n}, eu senti: {p}.", "Olha, {n}… {p}. Gostei muito."]).replace("{n}", j5N(i)).replace("{p}", pr);
-  return `<div class="jc pop" data-q="${i}" data-t="TOP">${av(q, 56)}<div class=jcb><div><span class="pill HIGH">TOP</span> <b>${q.n}</b></div><p class=jcm><b>${J[k % 4]}:</b> “${tl}”</p></div></div>`;
+  return `<div class="jc pop" data-q="${i}" data-t="TOP">${av(q, 56)}<div class=jcb><div><span class="pill HIGH">ALTA</span> <b>${q.n}</b></div><p class=jcm><b>${J[k % 4]}:</b> “${tl}”</p>${typeof eq16PqQ == "function" && eq16PqQ(i) ? `<p class="sm j5-x">${eq16PqQ(i)}</p>` : ""}</div></div>`;
 }
 const j5Mad = (t, sub) => `<div class="pan pop j5-mad"><p><b>Madame Lantejoula:</b> “${t}”</p>${sub ? `<p class=sm>${sub}</p>` : ""}</div>`;
 const j5Say = (i, t, d) => {
@@ -188,7 +188,8 @@ const j5Ph = (t) => {
 function j5Why(i) {
   const out = [];
   if (S.mw === i) out.push("Venceu a mini challenge… mas a maxi é outra história.");
-  if (S.tm && S.tw != null && S.tm[i] == S.tw) out.push("O grupo dela foi o melhor da prova, mas o julgamento é individual.");
+  const eq = typeof eq16PqQ == "function" ? eq16PqQ(i) : "";
+  if (eq) out.push(eq);
   return out.join(" ");
 }
 
@@ -227,13 +228,19 @@ function j5Judge() {
     if (h) add(1500, (el) => ap(el, h));
   } catch (e) {}
 
+  // 11.0 · primeiro as equipes: o que o trabalho coletivo valeu e por quê
+  if (typeof eq16Juri == "function" && eq16Tem()) {
+    mad(1500, "Antes de falar de cada uma, eu quero falar das equipes.", null, () => j5Ph("O resultado das equipes"));
+    eq16Juri().forEach((h) => add(3600, (el) => ap(el, h)));
+  }
+
   // 1 · SALVAS: uma a uma, reagem e vão para o fundo
   if (safe.length) {
     mad(1500, safe.length == 1 ? "Uma de vocês fez o suficiente para ficar a salvo." : "Quando eu disser o seu nome, você está a salvo.", null, () => j5Ph("1 · As salvas"));
     safe.forEach((i, k) =>
       add(k ? 1150 : 1300, (el) => {
         const x = S.mw === i ? "Venceu a mini, mas na maxi ficou no meio." : "";
-        ap(el, `<div class="pan pop j5-safe" data-j5="${i}"><div class=row>${av(Q[i], 44)}<div><span class="pill SAFE">SAFE</span> <b>${Q[i].n}</b><p class=sm>${j5N(i)}, você está a salvo.${x ? " " + x : ""}</p></div></div></div>`);
+        ap(el, `<div class="pan pop j5-safe" data-j5="${i}"><div class=row>${av(Q[i], 44)}<div><span class="pill SAFE">OK</span> <b>${Q[i].n}</b><p class=sm>${j5N(i)}, você está a salvo.${x ? " " + x : ""}</p></div></div></div>`);
         const e = j5E(i);
         if (e) {
           e.em5 = "😌";
@@ -260,9 +267,9 @@ function j5Judge() {
   if (tops.length) {
     if (S.tm && S.tw != null && !AS) {
       const tw = S.qs.filter((i) => S.tm[i] == S.tw);
-      if (tw.length) mad(1600, `Na prova em grupo, o time de ${j5Ns(tw)} foi o melhor. Mas aqui cada uma é julgada sozinha.`, null, () => j5Ph("2 · As melhores"));
+      if (tw.length && !(typeof eq16Tem == "function" && eq16Tem())) mad(1600, `Na prova em grupo, o time de ${j5Ns(tw)} foi o melhor. Mas aqui cada uma é julgada sozinha.`, null, () => j5Ph("2 · As melhores"));
     }
-    mad(1500, AS ? "As duas melhores da semana… venham até a frente." : "As melhores da noite… deem um passo à frente.", null, () => j5Ph("2 · As melhores"));
+    mad(AS ? 1900 : 1500, AS ? "Esta noite, duas de vocês vão ter um batom nas mãos. E o poder de mandar alguém para casa." : "As melhores da noite… deem um passo à frente.", null, () => j5Ph("2 · As melhores"));
     const call = shuf(tops),
       t = call.length,
       fxs = tops.map((_, k) => lineX(t, k, 50)),
@@ -299,7 +306,7 @@ function j5Judge() {
           j5To(h, 160, J5Y.front + 6, { lit: "#ffffff", la: 1, em5: "😳" });
         });
         add(2100, (el) => {
-          ap(el, `<div class="pan pop j5-mad"><p><b>Madame Lantejoula:</b> “Você fez um trabalho incrível… mas não é a vencedora desta semana.”</p><p class=sm><span class="pill HIGH">HIGH</span> ${Q[h].n}</p></div>`);
+          ap(el, `<div class="pan pop j5-mad"><p><b>Madame Lantejoula:</b> “Você fez um trabalho incrível… mas não é a vencedora desta semana.”</p><p class=sm><span class="pill HIGH">ALTA</span> ${Q[h].n}</p></div>`);
           const e = j5E(h);
           if (e) e.em5 = "😅";
           j5Say(h, P(J5R.high));
@@ -330,7 +337,7 @@ function j5Judge() {
       });
       add(2300, (el) => {
         const hs = tops.filter((i) => i != w);
-        ap(el, j5Mad(hs.length ? `Parabéns, ${j5N(w)}. ${j5Ns(hs)}: ótimo trabalho. Vocês estão a salvo.` : `Parabéns, ${j5N(w)}. A semana é sua.`, hs.length ? hs.map((i) => `<span class="pill HIGH">HIGH</span> ${Q[i].n}`).join(" · ") : ""));
+        ap(el, j5Mad(hs.length ? `Parabéns, ${j5N(w)}. ${j5Ns(hs)}: ótimo trabalho. Vocês estão a salvo.` : `Parabéns, ${j5N(w)}. A semana é sua.`, hs.length ? hs.map((i) => `<span class="pill HIGH">ALTA</span> ${Q[i].n}`).join(" · ") : ""));
         hs.forEach((i) => j5Say(i, P(J5R.high)));
         setTimeout(() => {
           if (!J5) return;
@@ -455,7 +462,7 @@ function j5Judge() {
   const bt = S.bt || bts;
   add(1600, (el) => {
     j5Ph(AS ? "Lip Sync pelo Legado" : "Lip Sync de Sobrevivência");
-    ap(el, j5Mad(AS ? `${j5Ns(S.ls)}: vocês vão dublar pelo legado. Quem vencer escolhe quem sai entre ${j5Ns(bt)}.` : `${j5Ns(bt)}: uma de vocês vai brilhar… e a outra vai apagar a luz.`));
+    ap(el, j5Mad(AS ? `${j5Ns(S.ls)}: vocês vão dublar pelo legado. Quem vencer escolhe quem sai entre ${j5Ns(bt)}.${typeof cvOk == "function" && cvOk() ? " Mas antes… todas para o Camarim Vermelho." : ""}` : `${j5Ns(bt)}: uma de vocês vai brilhar… e a outra vai apagar a luz.`));
     // a dupla do lip sync: um plano médio que fica (mesma ordem esquerda→direita no lip sync e na revelação)
     const pr = AS ? S.ls : bt,
       xs = pr.map(j5X);
@@ -465,7 +472,8 @@ function j5Judge() {
   add(1200, () => {
     $("#nb").innerHTML =
       (AS ? `<p class=sub>${S.ls.map((i) => Q[i].n).join(" e ")} disputam o Lip Sync pelo Legado.</p>` : `<p class=sub>${bt.map((i) => Q[i].n).join(" e ")}, é hora do Lip Sync.</p>`) +
-      `<button class=btn onclick=lsyn()>${AS ? "💄" : "💋"} Lip Sync</button>` +
+      (AS && typeof cvOk == "function" && cvOk() ? `<button class=btn onclick=lsyn()>🥂 Ir para o Camarim Vermelho</button>` : `<button class=btn onclick=lsyn()>${AS ? "💄" : "💋"} Lip Sync</button>`) +
+      (typeof q16Btn == "function" ? q16Btn() : "") +
       (typeof scBtn == "function" ? scBtn() : "");
   });
   seq(st);

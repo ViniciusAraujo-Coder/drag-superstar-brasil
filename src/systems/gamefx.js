@@ -316,6 +316,7 @@ gOver = function (X, g) {
   };
   const skip = (e) => {
     const g = WD && WD.g;
+    if (document.querySelector(".tut17")) return; // 17.5: tutorial em partes aberto: as teclas são dele
     // explicação na tela: E/espaço/Enter/toque começam a partida (as outras teclas não fazem nada)
     if (g && g._tut && !g._ok) {
       if (e.type == "keydown" && (e.key || "").toLowerCase() == "escape") return; // 4.0: a pausa continua funcionando no cartão
@@ -590,7 +591,7 @@ function gfxResult(X, g, v) {
     }
     // reações
     if (g._rx && g._rx.length) gfxReactRow(X, g._rx, rx + rw + 20, py + ph - (ph >= 300 ? 62 : 52), 2.2, t, ph >= 300 ? 3 : 2, e * out, px + pw - 12 - (rx + rw + 20));
-    if (t > 2.4 && Math.floor(t * 2) % 2 == 0) txtC(X, TOUCH ? "toque para continuar ▸" : "E / espaço ▸ continuar", px + pw - 120, py + ph - 10, "#ffffff99", 16);
+    if (t > 2.4 && Math.floor(t * 2) % 2 == 0) txtC(X, "E / espaço ▸ continuar", px + pw - 120, py + ph - 10, "#ffffff99", 16);
   }
   X.restore();
 }
@@ -738,8 +739,8 @@ const GTUT = {
   novela: ["atuacao", "🎬", "A colega diz a fala e o diretor pede uma emoção.", [["← ↑ ↓ →", "a emoção pedida"]], "Reaja certo antes do tempo acabar.", [3, 33, 4, 31]],
   cena: ["atuacao", "🎬", "Ande até a marca ✚ e espere a deixa da colega.", [["← ↑ ↓ →", "andar / escolher a emoção"]], "Reaja com a emoção que combina com a fala.", [11, 13, 20, 33]],
   piada: ["atuacao", "🎤", "Escolha o tipo de piada e solte na hora certa.", [["← ↑ →", "tipo de piada"], ["E", "soltar"]], "Solte com o marcador na zona verde. Pesada vale mais.", [4, 34, 4, 33]],
-  talk: ["decisao", "🛋️", "A Madame muda de humor a cada pergunta.", [["← ↑ ↓ →", "o tom da resposta"]], "Responda no tom que combina com ela, sem repetir.", [20, 21, 4, 21]],
-  impro: ["decisao", "🎭", "A parceira improvisa e você reage.", [["← ↑ ↓ →", "Sim, e… · Virada · Drama · Bloqueia"]], "Leia a deixa, responda rápido e não repita.", [4, 3, 33, 31]],
+  talk: ["decisao", "🛋️", "A Tina muda de humor a cada pergunta.", [["← ↑ ↓ →", "escolher a resposta"]], "Repare nela antes de responder.", [20, 21, 4, 21]],
+  impro: ["decisao", "🎭", "Improviso relâmpago: a energia da cena cai enquanto você pensa.", [["mouse ou 1–3", "responder"]], "Aceite a ideia dela e some algo; no fim, volte a algo do começo.", [4, 3, 33, 31]],
   stand: ["decisao", "😂", "Cada setor da plateia pede um tipo de piada.", [["← →", "andar até o setor"], ["↑ ↓ E", "deboche · fofura · caras e bocas"]], "Mantenha todos rindo. Chato em pé? Corte com a tecla pedida.", [11, 4, 3, 34]],
   tips: ["decisao", "💃", "Cada setor da plateia pede um movimento.", [["← →", "andar até o setor"], ["↑ ↓ E", "cabelo · death drop · tcharam"]], "Mantenha a plateia gritando o tempo todo.", [11, 31, 44, 33]],
 };
@@ -891,7 +892,7 @@ function gfxTutDraw(X, g, v) {
   y += gfxWrapL(X, T[2], tx, y + 4, tw, 22, "#ffffff", 22) + 10;
   const step = Math.floor(a * 1.6) % T[3].length;
   T[3].forEach(([k, d], i) => {
-    const kk = TOUCH ? (k.indexOf("E") >= 0 && k.length < 4 ? "toque" : "botões") : k,
+    const kk = k,
       w = gfxKeycap(X, kk, tx, y, i == step && Math.floor(a * 3.2) % 2 == 0);
     const hl = gfxWrapL(X, d, tx + w + 12, y + 19, tw - w - 12, 19, "#e9e6ff", 18);
     y += hl > 20 ? hl + 20 : 36; // descrição em 2+ linhas empurra o resto para baixo
@@ -905,7 +906,7 @@ function gfxTutDraw(X, g, v) {
   // começar
   const bl = 0.75 + Math.sin(a * 5) * 0.25;
   X.globalAlpha = e * bl;
-  txtC(X, TOUCH ? "toque para começar ▸" : "E / espaço ▸ começar", px + pw / 2, py + ph - 16, "#ffffff", 22);
+  txtC(X, "E / espaço ▸ começar", px + pw / 2, py + ph - 16, "#ffffff", 22);
   X.restore();
 }
 

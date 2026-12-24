@@ -1,0 +1,33 @@
+/* 17.1 · Laboratório de provas (lab24.js) */
+.lab24 { display: grid; gap: 10px; width: min(900px, 94vw); }
+.lab24 header h2 { margin: 0; }
+.lab24 header p { margin: 2px 0 0; opacity: 0.75; font-size: 14px; }
+.lab24-f { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.lab24-as { margin-left: auto; display: flex; gap: 6px; align-items: center; cursor: pointer; font-size: 15px; }
+.lab24-l { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; max-height: min(52vh, 460px); overflow: auto; padding-right: 4px; }
+.lab24-c { display: grid; grid-template-columns: 30px 1fr; grid-template-rows: auto auto; column-gap: 8px; text-align: left; align-items: center; background: #ffffff0d; border: 1px solid #ffffff1a; border-radius: 10px; padding: 6px 8px; color: inherit; font: inherit; cursor: pointer; }
+.lab24-c:hover, .lab24-c:focus-visible, .lab24-c.on { background: #ff2bd626; border-color: #ff2bd6; }
+.lab24-c b { grid-row: span 2; font-size: 22px; text-align: center; }
+.lab24-c span { font-size: 15px; line-height: 1.15; }
+.lab24-c small { font-size: 11px; opacity: 0.6; }
+.lab24 footer { display: flex; gap: 8px; justify-content: flex-end; flex-wrap: wrap; }
+.lab24-p { display: grid; justify-items: center; }
+.lab24-p b { font-size: 56px; color: #ffd24a; line-height: 1; }
+.lab24-p small { opacity: 0.7; }
+#lab24x { position: absolute; top: calc(var(--hudh, 44px) + 8px); right: 10px; z-index: 40; font-size: 13px; padding: 4px 10px; }
+.lab24-r { justify-items: center; text-align: center; }
+.lab24-r .h7-why2 { text-align: left; list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+/* 18.0 · galeria por categorias: lista de categorias à esquerda, provas à direita */
+.lab24 { width: min(1100px, 96vw); }
+.lab24-b { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 12px; min-height: 0; }
+.lab24-cats { display: grid; align-content: start; gap: 4px; }
+.lab24-cats button { display: grid; grid-template-columns: 28px 1fr auto; align-items: center; gap: 8px; padding: 6px 10px; text-align: left; color: inherit; font: inherit; font-size: 17px; background: #1a0530; border: 2px solid #000; box-shadow: inset 0 0 0 2px #4a1a6e; cursor: pointer; }
+.lab24-cats button b { font-size: 20px; text-align: center; }
+.lab24-cats button i { font-style: normal; font-size: 14px; color: #9a86b8; }
+.lab24-cats button:hover { box-shadow: inset 0 0 0 2px #ff2bd6; }
+.lab24-cats button.on { background: #3a0d46; box-shadow: inset 0 0 0 2px #ffd24a; color: #ffd24a; }
+.lab24-cats button:disabled { opacity: 0.4; cursor: default; }
+.lab24-b .lab24-l { align-content: start; max-height: min(60vh, 520px); }
+.lab24-h { grid-column: 1 / -1; margin: 8px 0 0; font: 13px/1.4 "Press Start 2P", VT323, monospace; color: #ffd24a; }
+.lab24-h:first-child { margin-top: 0; }
+.lab24-0 { grid-column: 1 / -1; opacity: 0.7; }

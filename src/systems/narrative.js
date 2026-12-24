@@ -150,7 +150,7 @@ function confUI() {
       .join("")}</div><div class=c><button class="btn sm ghost" onclick="CF.s=null;confUI()">← Outro assunto</button></div>`;
     return;
   }
-  A.innerHTML = `<div class=dhd>🎥 Gravando…</div><div class=cfr>${CF.fx.map((f) => `<span class="chip ${f[1]}">${f[0]}</span>`).join("")}</div><p class=sm>${arcTxt()}${arcOf() ? " · " + ARC[arcOf()].d : ""}</p><div class=c><button class=btn onclick="confEnd()">🍷 Ir para os Bastidores</button></div>`;
+  A.innerHTML = `<div class=dhd>🎥 Gravando…</div><p class=cfl>“${CF.line}”</p><div class=cfr>${CF.fx.map((f) => `<span class="chip ${f[1]}">${f[0]}</span>`).join("")}</div><p class=sm>${arcTxt()}${arcOf() ? " · " + ARC[arcOf()].d : ""}</p><div class=c><button class=btn onclick="confEnd()">🍷 Ir para os Bastidores</button></div>`;
 }
 function confPick(i) {
   CF.s = i;
@@ -178,7 +178,7 @@ function confTone(tn) {
       fx.push([`${Q[x].n.split(" ")[0]} vai assistir (${d >= 0 ? "+" : ""}${d} amizade)`, d >= 0 ? "up" : "dn"]);
     };
   S.arc = S.arc || { vil: 0, que: 0, com: 0, emo: 0 };
-  let line = P(CFL[tn][x == null ? "eu" : "o"])
+  let line = P((s.bk && typeof CF17 != "undefined" && CF17[s.bk][tn]) || CFL[tn][x == null ? "eu" : "o"])
     .replace(/{n}/g, nm)
     .replace(/{p}/g, CFP[myp] || "sobrevivi");
   if (tn == "hum") {

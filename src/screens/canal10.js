@@ -57,11 +57,11 @@
         txt = (m ? raw.slice(m[0].length) : raw).replace(/\s+/g, " ").trim(),
         big = el.matches("h2,.tc-in b,.cxh");
       if (!txt) return;
-      const W = Math.max(140, ((el.matches(".ph .dhd") ? el.parentElement.clientWidth - (innerWidth > 760 ? 420 : 110) : el.clientWidth) || (el.parentElement || A).clientWidth || 300) - (m ? 44 : 10)),
+      const W = Math.max(140, ((el.matches(".ph .dhd") ? el.parentElement.clientWidth - 420 : el.clientWidth) || (el.parentElement || A).clientWidth || 300) - (m ? 44 : 10)),
         z = 2,
         small = !big || A.contains(el) && GMODE == "dock",
         T = el.matches(".tc-in b") || small ? LT.placa : LT.rosa,
-        h = !small ? (innerWidth > 760 ? 26 : 19) : 15;
+        h = !small ? 26 : 15;
       // texto comprido demais fica na fonte de texto: letreiro espremido não se lê
       if (txt.length * (small ? 8.2 : 9) * z > W) return el.classList.add("cx-tx");
       const c = sign(txt, T, h, W, z),
@@ -90,7 +90,7 @@
   const PG0 = { th: 4, T: LT.rosa, o: "NO AR" },
     SCR = [
       [/^\W*All Stars/, { k: "as", th: 1, T: LT.placa, o: "ESPECIAL" }],
-      [/Modo Madame|Montar o elenco|Importar do Hall|Temporadas da Madame|Track record/, { k: "mm", th: 11, T: LT.rosa, o: "ESPECIAL" }],
+      [/Modo Madame|Montar o elenco|Importar do Hall|Temporadas da Madame|Desempenho/, { k: "mm", th: 11, T: LT.rosa, o: "ESPECIAL" }],
       [/Escolha sua queen/, { k: "pick", T: LT.rosa, o: "ELENCO" }],
       [/Sala de Jogos/, { k: "arc", th: 8, T: LT.placa, o: "FLIPERAMA" }],
       [/Ranking/, { k: "rank", T: LT.ouro, o: "PLACAR" }],
@@ -184,16 +184,7 @@
       const tt = bar.querySelector(".cx-tt");
       tt.replaceChildren();
       if (d.t) {
-        const nar = innerWidth <= 760,
-          w = nar ? innerWidth - 178 : innerWidth - 430,
-          sp = nar && d.t.length > 10 ? d.t.lastIndexOf(" ") : -1;
-        // no celular, título comprido vai em duas linhas em vez de encolher
-        let c;
-        if (sp > 0) {
-          c = V.clone(V.logo({ ...d.T, ln: [[d.t.slice(0, sp), 1], [d.t.slice(sp + 1), 1]] }, Math.floor(w / 2), 28));
-          c.className = "cxt";
-          c.style.zoom = 2;
-        } else c = sign(d.t, d.T, nar ? 19 : 25, w, 2);
+        const c = sign(d.t, d.T, 25, innerWidth - 430, 2);
         c.setAttribute("role", "img");
         c.setAttribute("aria-label", d.t);
         tt.appendChild(c);
@@ -352,7 +343,7 @@
       X8.ell(g, "#7a5208", w / 2, py + 5, w * 0.34, big ? 9 : 5);
       X8.ell(g, "#ffd24a", w / 2, py + 1, w * 0.34, big ? 8 : 4);
       X8.ell(g, "#fff2b0", w / 2, py, w * 0.3, big ? 6 : 3);
-      V.cut(g, q, 33, w / 2, py + 2, big ? 3 : 1.5, shwPromoO(id, 0, 0), "#fff6c8", null, 0);
+      V.cut(g, hofLook(q), 33, w / 2, py + 2, big ? 3 : 1.5, null, "#fff6c8", null, 0);
       // moldura dourada em degraus
       const G3 = ["#5a3408", "#a8701a", "#ffd24a", "#fff2b0", "#ffd24a", "#a8701a", "#7a5208", "#3a2004", "#1a0a02"];
       for (let i = 0; i < f; i++) {
@@ -383,13 +374,23 @@
     }));
   }
   const isW = (q) => /Venc/.test(q.pl || "");
-  let HI = 0;
+  let HI = 0,
+    HT = "c", // ala da galeria: c temporadas · a All Stars · f fitas sem final
+    FRM = [], // artes a pendurar depois do HTML: [seletor, função que desenha]
+    HV = 0; // vez da galeria: um hofV novo cancela a fila de molduras do anterior
+  CX.hofT = (k) => {
+    HT = k;
+    sfx("shelf");
+    hofV();
+    const e = A.querySelector("#h20-arq");
+    e && e.scrollIntoView({ block: "start" });
+  };
   CX.hof = (n) => {
     HI = n;
     sfx("shelf");
     const y = A.scrollTop;
     hofV();
-    A.scrollTop = innerWidth > 760 ? y : 0;
+    A.scrollTop = y;
     const b = A.querySelector(`.cx-wall [data-n="${n}"]`);
     b && b.focus({ preventScroll: true });
   };
@@ -418,26 +419,87 @@
     gm("full");
     A.innerHTML = `<div class="cx cx-hof" data-k=hof data-l=ouro data-t="Hall da Fama" data-o="ARQUIVO" data-th=1 data-back="window.title()">${
       w
-        ? `<section class=cx-star><div class=cx-art data-art></div><div class=cx-star-t><p class=cx-kk>${snLbl(w)} · ${esc(SHW_ID[V.themeOf(w)].n)}</p><h1 class=cxn data-name aria-label="${esc(w.n)}"></h1><p class=cx-ti>👑 A Superstar da Temporada</p>${w.c ? `<p class=cx-q>“${esc(w.c)}”</p>` : ""}<div class=cx-nums><span><b>${g.crowns}</b>${g.crowns == 1 ? "coroa" : "coroas"}</span><span><b>${w.wins || 0}</b>${w.wins == 1 ? "vitória" : "vitórias"} em desafios</span><span><b>${g.e.length}</b>${g.e.length == 1 ? "temporada" : "temporadas"}</span></div>${
-            (w.hr || []).some(Boolean) ? `<div class=trk>${w.hr.map((p, e) => (p ? `<span><span class="pill ${p}">${(LB[p] || p).replace("t3", "3")}</span><small>ep${e + 1}</small></span>` : "")).join("")}</div>` : ""
-          }${(w.aw || []).length ? `<div class=cx-aw>${w.aw.map((a) => `<span class=chip>${esc(a)}</span>`).join("")}</div>` : ""}<div class=cx-bt><button class="btn big" onclick="${hist(w)}">Ver a trajetória dela</button><button class="btn sm ghost" onclick="VT.booklet(${w.ss},'hof')">📖 Encarte da temporada</button></div></div></section>${
+        ? `<section class=cx-star><div class=cx-art data-art></div><div class=cx-star-t><p class=cx-kk>${snLbl(w)} · ${esc(SHW_ID[V.themeOf(w)].n)}</p><h1 class=cxn data-name aria-label="${esc(w.n)}"></h1><p class=cx-ti>👑 A Superstar da Temporada</p><div class=cx-nums><span><b>${g.crowns}</b>${g.crowns == 1 ? "coroa" : "coroas"}</span><span><b>${w.wins || 0}</b>${w.wins == 1 ? "vitória" : "vitórias"} em desafios</span><span><b>${g.e.length}</b>${g.e.length == 1 ? "temporada" : "temporadas"}</span></div><div class=cx-bt><button class="btn big" onclick="${hist(w)}">Ver a trajetória dela</button></div></div></section>${
             W.length > 1 ? `<h3>Galeria das campeãs</h3><div class=cx-wall>${W.map((q, n) => `<button type=button data-n=${n} class="${n == HI ? "on" : ""}" aria-label="${esc(q.n)}, ${snLbl(q)}" aria-pressed=${n == HI} onclick="CX.hof(${n})"><span data-fr=${n}></span></button>`).join("")}</div>` : ""
           }`
         : `<section class="cx-star none"><div class=cx-art data-empty></div><div class=cx-star-t><h1 class=cxn data-none aria-label="Moldura vazia"></h1><p class=cx-ti>O primeiro retrato ainda não foi pendurado.</p><p class=cx-q>Vença uma temporada e a parede principal do canal é sua.</p></div></section>`
-    }${rec.length ? `<h3>Recordes da casa</h3><div class=cx-rec>${rec.map(([i, t, x, f, a, b]) => `<button type=button onclick="qHistV('${esc(x.k).replace(/&#39;/g, "\\'")}','hof')">${av({ ...x.last, id: 999 }, 56)}<span><small>${i} ${t}</small><b>${esc(x.last.n)}</b><em>${f(x)} ${f(x) == 1 ? a : b}</em></span></button>`).join("")}</div>` : ""}${
-      seasons.length
-        ? `<h3>Arquivo de temporadas</h3>${seasons
-            .map((s) => {
-              const L2 = SS[s].slice().sort(V.byPlace),
-                th = V.themeOf(L2[0]);
-              return `<section class=cx-sea style="--a:${SHW_ID[th].a}"><header><span data-sp=${s}></span><div><b>${s ? snLbl(L2[0]) : "Temporadas antigas"}</b><small>${esc(SHW_ID[th].n)} · ${L2.length} queens</small></div>${L2.length > 1 ? `<button class="btn sm ghost" onclick="VT.booklet(${s},'hof')">📖 Encarte</button>` : ""}</header><div class=hofr>${L2.map((q) => {
-                const n = (G[keyOf(q)] || { e: [] }).e.length;
-                return `<button type=button class="hofc${isW(q) ? " win" : ""}" onclick="${hist(q)}">${av({ ...q, id: 999 }, 56)}<span><b>${esc(q.n)}</b><small>${posTxt(q)}</small><small>${q.wins || 0} ${q.wins == 1 ? "vitória" : "vitórias"}${n > 1 ? ` · ${n} temporadas` : ""}</small>${(q.aw || []).map((a) => `<small class=aw>${esc(a)}</small>`).join("")}</span></button>`;
-              }).join("")}</div></section>`;
-            })
-            .join("")}`
-        : ""
+    }${rec.length ? `<details class=cx-recd><summary>🏆 Recordes da casa</summary><div class=cx-rec>${rec.map(([i, t, x, f, a, b]) => `<button type=button onclick="qHistV('${esc(x.k).replace(/&#39;/g, "\\'")}','hof')">${av({ ...hofLook(x.last), id: 999 }, 56)}<span><small>${i} ${t}</small><b>${esc(x.last.n)}</b><em>${f(x)} ${f(x) == 1 ? a : b}</em></span></button>`).join("")}</div></details>` : ""}${
+      seasons.length ? arq() : ""
     }</div>`;
+    function arq() {
+      // 15.0 · o arquivo de fitas: cada temporada é um estojo VHS aberto. Lombada e capa são a arte da promo
+      // daquele tema (as mesmas das reprises); a contracapa traz o elenco de corpo inteiro, com o figurino da
+      // promo de cada uma, e a ficha completa: colocação, vitórias, prêmios e o desempenho semana a semana.
+      const grp = { c: [], a: [], f: [] };
+      seasons.forEach((s) => grp[SS[s].some((x) => x.inc) || !SS[s].some(isW) ? "f" : SS[s][0].as ? "a" : "c"].push(s));
+      ["c", "a"].forEach((k) => grp[k].sort((x, y) => (snN(SS[y][0]) || 0) - (snN(SS[x][0]) || 0)));
+      if (!grp[HT].length) HT = ["c", "a", "f"].find((k) => grp[k].length) || "c";
+      const AB = [["c", "👑", "Temporadas"], ["a", "⭐", "All Stars"], ["f", "✂️", "Fitas sem final"]].filter(([k]) => grp[k].length),
+        inc = HT == "f",
+        REP = VT.X.rep ? VT.X.rep(hofl(), []) : [];
+      FRM = [];
+      const TRC = { WIN: "w", TOP2: "h", "3º": "h", "4º": "h", HIGH: "h", TOP: "h", SAFE: "s", LOW: "l", BOTTOM: "b", ELIM: "x", DES: "x", EXP: "x" },
+        TR = Object.fromEntries(Object.keys(TRC).map((k) => [k, [LB[k] || k, TRC[k]]])); // rótulos do padrão único (core.js)
+      const estojo = (s) => {
+        const L2 = SS[s].slice().sort(V.byPlace),
+          th = V.themeOf(L2[0]),
+          id = SHW_ID[th],
+          it = REP.find((x) => x.key == "rep" + s),
+          w1 = L2.find(isW),
+          eps = Math.max(0, ...L2.map((q) => (q.hr || []).length)),
+          fin = inc ? L2.filter((q) => /disputa/i.test(q.pl || "")) : L2.filter((q) => isW(q) || /Finalista/.test(q.pl || "") || +q.pos <= 3),
+          vit = L2.reduce((a, q) => a + (q.wins || 0), 0),
+          mw = L2.slice().sort((a, b) => (b.wins || 0) - (a.wins || 0))[0];
+        if (it) {
+          FRM.push([`[data-vl="${s}"]`, () => V.clone(V.part(it, "s"))]);
+          FRM.push([`[data-vc="${s}"]`, () => V.clone(V.part(it, "c"))]);
+        }
+        // o palco do elenco: o cenário do tema ao fundo, as queens de pé com o figurino da promo
+        FRM.push([`[data-vp="${s}"]`, () => palco(th, 380, 70)]);
+        const gente = L2.map((q, k) => {
+          const big = isW(q) ? 3 : fin.includes(q) ? 2.5 : 2;
+          FRM.push([`[data-vf="${s}_${k}"]`, () => corpo(q, th, k, big)]);
+          return `<button type=button class="h23-p${isW(q) ? " w" : fin.includes(q) && !inc ? " f" : ""}" onclick="${hist(q)}" aria-label="${esc(q.n)}, ${esc(posTxt(q))}"><span data-vf="${s}_${k}" style="width:${32 * big + 4}px;height:${64 * big + 2}px"></span><i>${isW(q) ? "👑" : inc ? "" : k + 1 + "º"}</i></button>`;
+        });
+        const linha = (q, k) => {
+          FRM.push([`[data-vb="${s}_${k}"]`, () => busto(q, th, k)]);
+          const hr = q.hr || [],
+            tr = Array.from({ length: eps }, (_, e) => {
+              const t = TR[hr[e]];
+              return t ? `<span class="h23-t ${t[1]}" title="episódio ${e + 1}">${t[0]}</span>` : `<span class="h23-t z"></span>`;
+            }).join("");
+          return `<button type=button class="h23-r${isW(q) ? " w" : ""}" onclick="${hist(q)}"><span class=h23-b data-vb="${s}_${k}"></span><span class=h23-n><b>${esc(q.n)}${q.me ? " <em>você</em>" : ""}</b><small>${inc ? (/disputa/i.test(q.pl || "") ? "ainda na disputa" : "eliminada") : esc(posTxt(q))}${(q.aw || []).length ? " · 🏅 " + esc(q.aw.join(" · ")) : ""}</small></span><span class=h23-v>${q.wins ? `<b>${q.wins}</b>⭐` : "<b>0</b>"}</span>${eps ? `<span class=h23-tr>${tr}</span>` : ""}</button>`;
+        };
+        return `<article class="h23${inc ? " inc" : ""}" style="--a:${id.a};--b:${id.b}"><div class=h23-cx><span class=h23-lm data-vl=${s}></span><span class=h23-cp data-vc=${s}></span></div><div class=h23-ct><header><span class=h23-logo data-sp=${s}></span><div><small>${inc ? "Fita sem final · não entra na contagem" : L2[0].as ? "Especial All Stars" : "Temporada oficial"}</small><h4>${esc(snLbl(L2[0]))}</h4><p>“${esc(id.s || id.n)}”</p></div></header><div class=h23-nums><span><b>${L2.length}</b>queens</span>${eps ? `<span><b>${eps}</b>episódios</span>` : ""}<span><b>${vit}</b>vitórias em desafios</span>${mw && mw.wins ? `<span><b>${esc(mw.n.split(" ")[0])}</b>mais vitórias (${mw.wins})</span>` : ""}</div>${
+          w1 ? `<p class=h23-w>👑 <b>${esc(w1.n)}</b> é a Superstar da ${esc(snLbl(L2[0]))}${fin.length > 1 ? `. Na final: ${fin.filter((q) => q !== w1).map((q) => esc(q.n)).join(", ")}` : ""}.</p>` : `<p class=h23-w>A gravação parou antes da coroa.</p>`
+        }<details class=h23-x><summary><span class=h23-x1>📼 Abrir a fita</span><span class=h23-x2>Fechar a fita</span><small>elenco no palco e desempenho semana a semana</small></summary><div class=h23-pl><span class=h23-bg data-vp=${s}></span><div class=h23-fila>${gente.join("")}</div></div><h5>Elenco e desempenho semana a semana</h5><div class=h23-tb>${L2.map(linha).join("")}</div>${eps ? `<p class=h23-lg>${["WIN", "HIGH", "SAFE", "LOW", "BOTTOM", "ELIM"].map((k) => `<span class="h23-t ${TRC[k]}">${LB[k]}</span> ${LBD[k]}`).join(" ")}</p>` : ""}</details></div></article>`;
+      };
+      return `<h3 id=h20-arq>Arquivo de fitas</h3><div class=h22-ab role=tablist>${AB.map(([k, i, t]) => `<button type=button role=tab aria-selected=${k == HT} class="${k == HT ? "on" : ""}" onclick="CX.hofT('${k}')">${i} ${t}<b>${grp[k].length}</b></button>`).join("")}</div>${
+        inc ? `<p class=h22-ld>Temporadas em que você saiu antes do fim. Ficam guardadas, sem número e sem coroa.</p>` : ""
+      }${grp[HT].map(estojo).join("")}`;
+    }
+    // a queen de corpo inteiro com o figurino da promo (o mesmo da capa: k é a posição dela no elenco)
+    function corpo(q, th, k, s) {
+      const w = 32 * s + 4,
+        h = 64 * s + 2;
+      return cv(w, h, (g) => V.cut(g, hofLook(q), V.POSE[k % 5], w / 2, h - 1, s, null, isW(q) ? "#fff2b0" : SHW_ID[th].a));
+    }
+    function busto(q, th, k) {
+      return cv(40, 40, (g) => {
+        g.fillStyle = SHW_ID[th].b;
+        g.fillRect(0, 0, 40, 40);
+        V.cut(g, hofLook(q), 30, 20, 82, 1.25, null, null);
+      });
+    }
+    function palco(th, w, h) {
+      return cv(w, h, (g) => {
+        const sc = V.scene(th, w, h, Math.round(h * 0.78));
+        g.drawImage(sc.c, 0, 0);
+        try {
+          sc.an && sc.an(g, sc.o, sc.id, 2.3, w / 2);
+        } catch (e) {}
+      });
+    }
     if (!has) return;
     const put = (s, c) => {
       const e = A.querySelector(s);
@@ -445,16 +507,35 @@
     };
     if (w) {
       put("[data-art]", V.clone(frame(w, V.themeOf(w), 1)));
-      put("[data-name]", sign(w.n, LT.ouro, 26, Math.min(620, innerWidth - 40), innerWidth > 760 ? 3 : 2));
+      put("[data-name]", sign(w.n, LT.ouro, 26, Math.min(620, innerWidth - 40), 3));
       if (W.length > 1) W.forEach((q, n) => put(`[data-fr="${n}"]`, V.clone(frame(q, V.themeOf(q)))));
     } else {
       put("[data-empty]", emptyFrame());
-      put("[data-none]", sign("Sua foto aqui", LT.ouro, 22, 600, innerWidth > 760 ? 3 : 2));
+      put("[data-none]", sign("Sua foto aqui", LT.ouro, 22, 600, 3));
     }
     seasons.forEach((s) => {
       const th = V.themeOf(SS[s][0]);
-      put(`[data-sp="${s}"]`, sign(SHW_ID[th].n.split(" ")[0], { ...V.ED[th] }, 13, 210, 2));
+      put(`[data-sp="${s}"]`, sign(SHW_ID[th].n.split(" ")[0], { ...V.ED[th] }, 16, 230, 2));
     });
+    // as artes do arquivo são penduradas aos poucos (até 12 ms por quadro): abrir o Hall não trava
+    const fila = FRM.slice(),
+      vez = ++HV,
+      pendura = () => {
+        if (vez != HV || !A.isConnected) return;
+        const t0 = performance.now();
+        while (fila.length && performance.now() - t0 < 12) {
+          const [sel, mk] = fila.shift(),
+            e = A.querySelector(sel);
+          if (e && !e.firstChild)
+            try {
+              e.appendChild(mk());
+            } catch (er) {
+              console.error("[hall] arte", er);
+            }
+        }
+        if (fila.length) requestAnimationFrame(pendura);
+      };
+    requestAnimationFrame(pendura);
     sync();
   };
   function emptyFrame() {
@@ -473,37 +554,49 @@
       X8.crown(g, 78, 14, 3, "#ffd24a", "#ff2bd6");
     });
   }
-  // ficha da queen (histórico): retrato grande ao lado da linha do tempo
+  // 14.6 · o histórico da queen: o retrato grande (na última roupa dela) e um cartão por temporada.
+  // Pouca coisa por cartão: tema, colocação, vitórias, prêmios e a fita de desempenho no padrão do jogo.
   {
-    const qh = qHistV;
-    qHistV = function (k, bk) {
-      const r = qh.apply(this, arguments);
+    const TRC = { WIN: "w", TOP2: "h", "3º": "h", "4º": "h", HIGH: "h", TOP: "h", SAFE: "s", LOW: "l", BOTTOM: "b", ELIM: "x", DES: "x", EXP: "x" };
+    qHistV = function (k, back) {
+      const g = hofQ()[k];
+      if (!g) return back == "allst" ? allst() : hofV();
+      gm("full");
+      const q = g.last,
+        E = g.e.slice().reverse(),
+        best = E.find(isW) || g.last,
+        melhor = g.e.reduce((m, x) => (isW(x) ? 1 : x.pos != null && +x.pos > 0 ? Math.min(m, +x.pos) : m), 99),
+        vol = back == "allst" ? "allst()" : "hofV()",
+        cartao = (x, n) => {
+          const th = V.themeOf(x),
+            id = SHW_ID[th],
+            hr = x.hr || [],
+            lug = isW(x) ? "👑 Campeã" : posShort(x);
+          return `<article class="h24-c${isW(x) ? " w" : ""}" style="--a:${id.a};--b:${id.b}"><span class=h24-f data-hq=${n}></span><div class=h24-ci><header><span class=h24-lg data-hl=${n}></span><div><b>${esc(snLbl(x))}</b><small>${esc(id.n)}${x.as ? " · ⭐ All Stars" : ""}${x.me ? " · você jogou com ela" : ""}</small></div><span class=h24-pos>${esc(lug)}</span></header><p class=h24-st><span><b>${x.wins || 0}</b> ${x.wins == 1 ? "vitória" : "vitórias"}</span>${(x.aw || []).map((a) => `<span>🏅 ${esc(a)}</span>`).join("")}</p>${
+            hr.some(Boolean)
+              ? `<div class=h24-tr>${hr.map((p, e) => (p ? `<span class="h23-t ${TRC[p] || "s"}" title="episódio ${e + 1}: ${esc(LBD[p] || p)}">${LB[p] || p}</span>` : "")).join("")}</div>`
+              : `<p class=h24-sem>O desempenho semana a semana não foi guardado nesta temporada.</p>`
+          }</div></article>`;
+        };
+      A.innerHTML = `<div class="cx cx-hof h24" data-k=hof data-l=ouro data-t="${esc(q.n)}" data-o="HISTÓRICO" data-th=1 data-back="${vol}"><aside class=h24-a><span class=h24-fr data-hf></span><p class=h24-p>${esc(q.p || "")}</p>${q.c ? `<p class=h24-q>“${esc(q.c)}”</p>` : ""}<div class=h24-n><span><b>${g.crowns}</b>${g.crowns == 1 ? "coroa" : "coroas"}</span><span><b>${g.wins}</b>${g.wins == 1 ? "vitória" : "vitórias"}</span><span><b>${g.e.length}</b>${g.e.length == 1 ? "temporada" : "temporadas"}</span><span><b>${melhor == 1 ? "1º" : melhor < 99 ? melhor + "º" : "—"}</b>melhor colocação</span></div></aside><section class=h24-l><h3>${g.e.length == 1 ? "A temporada dela" : "As temporadas dela"}</h3>${E.map(cartao).join("")}${
+        g.e.length > 1 ? `<p class=h24-ld>Da mais recente para a primeira.</p>` : ""
+      }</section></div>`;
+      if (!has) return;
+      const put = (s, c) => {
+        const e = A.querySelector(s);
+        e && e.appendChild(c);
+      };
       try {
-        const g = hofQ()[k],
-          hd = A.querySelector(".hsthd");
-        if (g && hd && has) {
-          const best = g.e.slice().reverse().find(isW) || g.last,
-            c = V.clone(frame(best, V.themeOf(best), 1)),
-            im = hd.querySelector("img.px");
-          c.className = "cx-por";
-          im ? im.replaceWith(c) : hd.prepend(c);
-          const nm = hd.querySelector(".asc-n");
-          if (nm) {
-            nm.setAttribute("aria-label", nm.textContent);
-            nm.replaceChildren(sign(g.last.n, LT.gelo, 22, 300, 2));
-          }
-          const w = document.createElement("div");
-          w.className = "cx-tl";
-          [...A.querySelectorAll(":scope > .hst")].forEach((e) => w.appendChild(e));
-          const box = document.createElement("div");
-          box.className = "cx-dos";
-          hd.before(box);
-          box.append(hd, w);
-        }
+        put("[data-hf]", V.clone(frame(best, V.themeOf(best), 1)));
+        E.forEach((x, n) => {
+          const th = V.themeOf(x);
+          put(`[data-hl="${n}"]`, sign(SHW_ID[th].n.split(" ")[0], { ...V.ED[th] }, 13, 200, 2));
+          put(`[data-hq="${n}"]`, cv(68, 130, (c) => V.cut(c, hofLook(x), 33, 34, 129, 2, null, isW(x) ? "#fff2b0" : SHW_ID[th].a)));
+        });
       } catch (e) {
-        console.error("[canal10] ficha", e);
+        console.error("[canal10] histórico", e);
       }
-      return r;
+      sync();
     };
   }
 
@@ -684,15 +777,15 @@
   // ================= 6. GUIA DO PARTICIPANTE =================
   const GU = [
     { n: "Primeiros passos", c: "#2fd06a", th: 7, l: "Comece por aqui", p: "Você não precisa saber tudo agora. O jogo mostra cada regra quando ela aparece.", a: [[70, 1.5], [150, 2], [230, 1.5]],
-      it: [["📺", "Modo História", "Primeira temporada guiada: a pauta da produção ensina fazendo."], ["🎛️", "Modo Livre", "Tudo liberado desde o começo. A pauta vira extras opcionais."], ["🎬", "Pauta", "No canto da Werk Room: a tarefa atual e a próxima ação."], ["🗺️", "O que fazer aqui", "Tecla M na Werk Room: atividades por Competição, Social e Informações."], ["📖", "Este guia", "Abra pelo 📖 no alto da tela sempre que precisar."]] },
+      it: [["📺", "Modo História", "A primeira temporada com dicas curtas, uma por vez, no lugar certo. Dá para pular."], ["🎛️", "Modo Livre", "Tudo liberado e nenhuma dica na tela: a ajuda fica aqui e no mapa."], ["❗", "Queen com !", "Ela quer falar com você. Vá até ela quando quiser."], ["🗺️", "O que fazer aqui", "Tecla M ou 🗺️ no alto: atividades por Competição, Social e Informações."], ["📖", "Este guia", "Abra pelo 📖 no alto da tela sempre que precisar."]] },
     { n: "O programa", c: "#e8203a", th: 10, l: "Dez queens, uma coroa", p: "A temporada tem até oito episódios. Em cada um, todas competem e, quase sempre, uma vai embora.", a: [[38, 1], [72, 1.5], [150, 2], [228, 1.5], [262, 1]],
       it: [["🏠", "1. Werk Room", "Você se prepara e conversa com as rivais."], ["⚡", "2. Mini Challenge", "Um jogo rápido. A vencedora entra na prova principal com vantagem."], ["🎬", "3. Maxi Challenge", "A prova que decide a semana."], ["👠", "4. Passarela", "Look no tema, pose na marca."], ["⭐", "5. Jurados", "As notas viram vitória, elogio, bronca ou perigo."], ["💋", "6. Lip Sync", "As duas piores dublam para ficar."]] },
     { n: "Werk Room", c: "#ff9f1a", th: 4, l: "Quatro ações por episódio", p: "Ande até uma queen ou um móvel e aperte E. A tecla M mostra tudo o que dá para fazer, separado em Competição, Social e Informações.", a: [[70, 1.5], [150, 2], [226, 1.5]],
       it: [["💄", "Glam", "Na penteadeira. Melhora a sua passarela."], ["🎭", "Ensaio", "Melhora a sua nota na prova principal."], ["😴", "Descanso", "Recupera energia. Pouca energia derruba a prova."], ["🕹️", "Fliperama", "Treine um minijogo e ganhe ensaio extra."], ["💬", "Conversas", "Criam amizade, romance, aliança ou confusão."], ["📊", "Barra de baixo", "Amizades, desempenho, trajetórias, acordos e diário."]] },
     { n: "Desafios", c: "#ffd24a", th: 2, l: "Cada prova é um jogo", p: "As regras aparecem antes da primeira vez que você joga. Depois, é com você.", a: [[60, 1.5], [150, 2], [240, 1.5]],
-      it: [["⚡", "Mini", "Vencer rende +8 na prova principal."], ["🎬", "Maxi", "Dança, canto, comédia, atuação, maquiagem, costura e mais."], ["👥", "Em grupo", "A nota do grupo puxa a de cada uma, para cima ou para baixo."], ["⚖️", "Peso", "A prova vale 70% da avaliação. A passarela vale 30%."]] },
+      it: [["⚡", "Mini", "Vencer rende +8 na prova principal."], ["🎬", "Maxi", "Dança, canto, comédia, atuação, maquiagem, costura e mais."], ["👥", "Em equipe", "Algumas provas são em dupla ou equipe. A nota dela te puxa, mas quem é julgada é você."], ["⚖️", "Peso", "A prova vale 70% da avaliação. A passarela vale 30%."]] },
     { n: "Provas de palco", c: "#b04aff", th: 5, l: "Humor, atuação e música", p: "Antes de cada prova, um cartão diz o que está acontecendo, o que fazer, as teclas e o que conta na nota.", a: [[80, 1.5], [150, 2], [220, 1.5]],
-      it: [["🎭", "Comédia", "Monte o número por partes (premissa, voz, desenvolvimento, clímax, desfecho) e fale no tempo da risada."], ["🔥", "Roast", "Piadas sobre as colegas: coerência e timing valem mais que maldade."], ["🎬", "Atuação", "Crie a personagem e reaja com a emoção certa; segure para a intensidade."], ["🧟", "Terror", "Fuja do zumbi até a marca ✚ e atue o medo."], ["🎤", "Canto", "Altura certa, barras sustentadas e fôlego nos 💨."], ["💃", "Coreografia", "Monte a rotina e dance cada passo no tempo."]] },
+      it: [["🎬", "Edição", "Comédia e atuação começam na Ilha de Edição: um clipe de cada parte do roteiro, com pontas que combinem. Combos como “Bomba!” rendem mais."], ["🎭", "Comédia", "Espere a risada baixar e fale. Antes do final da piada, segure a pausa."], ["⚡", "Improviso", "Situação, imprevisto, reação e final: a reação certa para o imprevisto brilha."], ["🔥", "Roast", "Piadas sobre as colegas: coerência e timing valem mais que maldade."], ["🎬", "Atuação", "Leia a fala e reaja com a emoção certa; segure para a intensidade."], ["🧟", "Terror", "Fuja do zumbi até a marca ✚ e atue o medo."], ["🎤", "Canto", "Altura certa, barras sustentadas e fôlego nos 💨."], ["💃", "Coreografia", "Monte a rotina e dance cada passo no tempo."]] },
     { n: "Provas de criação", c: "#ffd24a", th: 6, l: "Costura, make e makeover", p: "Nas provas de criação, cada etapa é uma escolha e um pequeno jogo de mão firme.", a: [[90, 2], [210, 2]],
       it: [["🪡", "Costura", "Molde, tecido, cor, corte, costura e acabamento, com orçamento curto."], ["💄", "Maquiagem", "Base no tom do pescoço, olhos esfumados no ponto, contorno e delineado."], ["💞", "Makeover", "Escolha a convidada, vista as duas como dupla e maquie a convidada."], ["👗", "Look", "Combine com o tema e com as cores que já escolheu."]] },
     { n: "Passarela", c: "#ff4fa8", th: 1, l: "Pose na marca", p: "Depois da prova principal vem o desfile. Ele vale 30% da nota da semana.", a: [[150, 2]],
@@ -703,7 +796,7 @@
       it: [["😂", "Humor", "Comédia e improviso."], ["🎭", "Atuação", "Novelas e personagens."], ["💃", "Dança", "Coreografias e passos no ritmo."], ["🧵", "Costura", "Criação de looks e passarela."], ["👠", "Passarela", "Desfile, pose e presença."], ["💋", "Lip Sync", "A dublagem que salva a sua vaga."]] },
     { n: "Jurados", c: "#2a7ad8", th: 3, l: "O que cada nota quer dizer", p: "Depois da passarela, cada queen recebe um resultado. Ele soma pontos e mexe na sua fama.", a: [[70, 1.5], [150, 2], [230, 1.5]],
       it: [["WIN", "Vitória", "A melhor da semana."], ["HIGH", "Destaque", "Entre as melhores."], ["SAFE", "Salva", "Passou sem susto."], ["LOW", "Alerta", "Salva por pouco."], ["BOTTOM", "Perigo", "Entre as piores: vai dublar."]] },
-    { n: "Track record", c: "#2a7ad8", th: 3, l: "Seu histórico conta", p: "Cada colocação fica guardada. A trajetória pesa no lip sync, na vaga da final e na coroa.", a: [[70, 1.5], [150, 2], [230, 1.5]],
+    { n: "Desempenho", c: "#2a7ad8", th: 3, l: "Seu histórico conta", p: "Cada colocação fica guardada. A trajetória pesa no lip sync, na vaga da final e na coroa.", a: [[70, 1.5], [150, 2], [230, 1.5]],
       it: [["📊", "Onde ver", "📊 Desempenho, na barra de baixo."], ["📈", "Crescimento", "Quem melhora ao longo da temporada ganha pontos de crescimento."], ["💋", "Lip syncs", "Sobreviver a um lip sync também conta a seu favor."], ["📋", "Ficha", "Depois dos jurados, 📋 Ver minha ficha mostra de onde veio cada ponto."]] },
     { n: "Eliminação", c: "#8a1ad8", th: 11, l: "Apaga a luz", p: "As duas piores fazem o Lip Sync de Sobrevivência. Quem vence a dublagem sempre fica.", a: [[100, 2], [200, 2]],
       it: [["💋", "Dublagem", "Siga o ritmo. Amigas torcem por você e isso ajuda."], ["🏳️", "Brilho Duplo", "Raro: as duas foram bem e ninguém sai."], ["💔", "Apagão Duplo", "Raro: nenhuma convenceu e as duas saem."], ["🎥", "Confessionário", "Depois, conte a sua versão. O tom muda sua fama e suas relações."], ["👀", "Saiu?", "Você pode assistir ao resto da temporada."], ["⭐", "All Stars", "As duas melhores dublam, e a vencedora decide quem sai."]] },
@@ -743,7 +836,7 @@
     A.innerHTML = `<div class="cx cx-gui" data-k=ajuda data-l=rosa data-t="Como jogar" data-o="GUIA OFICIAL" data-th=${p.th} data-back="window.title()"><nav class=cx-idx aria-label="capítulos">${GU.map((x, n) => `<button type=button class="${n == GP ? "on" : ""}" aria-current=${n == GP} style="--c:${x.c}" onclick="CX.guia(${n})">${x.n}</button>`).join("")}</nav><article class="cx-pg cx-no" style="--c:${p.c}"><div class=cx-il></div><div class=cx-tx2><p class=cx-ch>Guia oficial do participante</p><h2 class=cxp aria-label="${esc(p.l)}"></h2><p class=cx-ld>${p.p}</p><div class=cx-cds>${p.it.map(([i, t, x]) => `<div>${LB[i] ? `<span class="pill ${i}">${LB[i]}</span>` : `<i aria-hidden=true>${i}</i>`}<span><b>${t}</b>${x}</span></div>`).join("")}</div><footer><button type=button aria-label="página anterior" onclick="CX.guia(${GP - 1})">◀</button><span>página ${GP + 1} de ${GU.length}</span><button type=button aria-label="próxima página" onclick="CX.guia(${GP + 1})">▶</button></footer></div></article></div>`;
     if (has) {
       A.querySelector(".cx-il").appendChild(V.clone(guArt(GP)));
-      A.querySelector(".cxp").appendChild(sign(p.l, { ...LT.papel, r: [p.c, X8.mix(p.c, "#000000", 0.35)] }, innerWidth > 760 ? 24 : 20, Math.min(720, innerWidth - 60), 2));
+      A.querySelector(".cxp").appendChild(sign(p.l, { ...LT.papel, r: [p.c, X8.mix(p.c, "#000000", 0.35)] }, 24, Math.min(720, innerWidth - 60), 2));
       const on = A.querySelector(".cx-idx .on");
       on && on.scrollIntoView && on.scrollIntoView({ block: "nearest", inline: "center" });
     }
@@ -790,7 +883,7 @@
     else if (PZT == "video")
       b = `${pzTogN("cine", "Cenas cinematográficas", "entradas do elenco, vitórias, críticas, eliminações e reviravoltas")}${pzTogN("motion", "Transições e movimento", "vinhetas, trocas de canal e tremor da câmera")}${pzTogN("fx", "Flashes e estática", "clarões, flashes da plateia e chuvisco")}${pzTogN("crt", "Filtro de TV antiga", "linhas de varredura também durante o jogo")}${row("Tela cheia", "também com a tecla F11 do navegador", fs ? "LIGADO" : "DESLIGADO", fs, "fsTog()")}`;
     else
-      b = `<div class=pz-keys><p><kbd>WASD</kbd><kbd>↑←↓→</kbd><span>andar (${TOUCH ? "toque" : "clique"} no chão também funciona)</span></p><p><kbd>E</kbd><kbd>Espaço</kbd><kbd>Enter</kbd><span>interagir e confirmar nas provas</span></p><p><kbd>Esc</kbd><span>voltar, fechar ou abrir esta tela</span></p><p>👥 📊 🧭 📋 📰<span>na barra de baixo: amizades, desempenho, trajetórias, acordos e diário</span></p></div>`;
+      b = `<div class=pz-keys><p><kbd>WASD</kbd><kbd>↑←↓→</kbd><span>andar (${"clique"} no chão também funciona)</span></p><p><kbd>E</kbd><kbd>Espaço</kbd><kbd>Enter</kbd><span>interagir e confirmar nas provas</span></p><p><kbd>Esc</kbd><span>voltar, fechar ou abrir esta tela</span></p><p>👥 📊 🧭 📋 📰<span>na barra de baixo: amizades, desempenho, trajetórias, acordos e diário</span></p></div>`;
     return `<div class=pz-card role=dialog aria-modal=true aria-label="Ajustes"><div class=pz-h><button class="btn sm ghost" onclick=optsClose() aria-label="voltar">✕</button><b class=cx-aj aria-label="Ajustes"></b><span>${ins ? "PAUSA" : "MENU"}</span></div><div class=pz-tabs role=tablist>${Object.entries(T)
       .map(([k, l]) => `<button type=button role=tab aria-selected=${PZT == k} class="${PZT == k ? "on" : ""}" onclick="opts('${k}')">${l}</button>`)
       .join("")}</div><div class=pz-b>${b}</div></div>`;
@@ -805,7 +898,7 @@
         v();
         i.addEventListener("input", v);
       });
-      if (t && has) t.appendChild(sign("Ajustes", LT.tv, innerWidth > 760 ? 25 : 18, 400, 2));
+      if (t && has) t.appendChild(sign("Ajustes", LT.tv, 25, 400, 2));
       return r;
     };
   }

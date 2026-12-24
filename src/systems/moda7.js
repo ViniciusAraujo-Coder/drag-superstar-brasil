@@ -672,7 +672,7 @@ GAMES.transf7 = function (o, done) {
 };
 // ficha do cartão de intro, ajuda do painel e habilidade
 try {
-  MG4S.transf7 = { ic: "💞", n: "Transformação em Dupla", cat: "criacao", obj: "Monte dois looks que formem uma dupla e transforme a sua convidada a tempo.", r: ["Escolha quem você vai transformar.", "Vista as duas: diferentes, mas ligadas por algum elemento.", "Na transformação, pare o marcador na faixa verde."], k: [["◀ ▶", "trocar peça"], ["E", "parar o marcador"]], t: [["toque", "trocar peça"], ["toque", "parar o marcador"]], demo: "make", go: "MÃOS À OBRA!", rk: ["Dupla de capa", "Dupla afinada", "Dupla desencontrada"] };
+  MG4S.transf7 = { ic: "💞", n: "Transformação em Dupla", cat: "criacao", obj: "Monte dois looks que formem uma dupla e transforme a sua convidada a tempo.", r: ["Escolha quem você vai transformar.", "Vista as duas: diferentes, mas ligadas por algum elemento.", "Na transformação, pare o marcador na faixa verde."], k: [["◀ ▶", "trocar peça"], ["E", "parar o marcador"]], demo: "make", go: "MÃOS À OBRA!", rk: ["Dupla de capa", "Dupla afinada", "Dupla desencontrada"] };
   MG4SV["transf7:fam"] = { n: "Drag Família", obj: "Vista você e alguém da família como dupla e transforme-a a tempo." };
 } catch (e) {}
 if (typeof SKMAP != "undefined") SKMAP.transf7 = ["cos", "a faixa verde da transformação fica maior"];

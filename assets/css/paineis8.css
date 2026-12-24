@@ -161,25 +161,4 @@ u em, .rb u em, .mot u em { border-radius: 99px; background-image: linear-gradie
 .tl-hdt b em { color: #fff; text-shadow: none; background: #b3128f; }
 .p8-go .btn, .pie-t .btn { font: 20px/1 VT323, monospace; color: #fff; padding: 8px 14px; letter-spacing: 0; }
 
-@media (max-width: 860px) {
-  .p8-a, .p8-p { grid-template-columns: minmax(0, 1fr); }
-  .p8-as { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 700px) {
-  #panel .pb { padding: 4px 12px 16px; }
-  .p8-q { width: 70px; transform: translate(-50%, -24px); }
-  .p8-q:hover { transform: translate(-50%, -24px); }
-  .p8-q .px { width: 48px; height: 48px; }
-  .p8-me .px { width: 62px; height: 62px; }
-  .p8-me { transform: translate(-50%, -31px); }
-  .p8-c { padding: 16px 14px; }
-  .p8-ac { flex-wrap: wrap; }
-  .p8-ac > div:nth-child(2) { flex: 1 1 180px; }
-  .p8-ac .btn { flex: 1 1 100%; }
-  .pie-h .px { width: 84px; height: 84px; }
-  .pie-h .p8-m { grid-template-columns: minmax(0, 1fr) 34px; }
-  .pie-h .p8-m > span { display: none; }
-  .pie-b { grid-template-columns: 1fr 1fr; }
-  .p8-to { grid-template-columns: repeat(2, 1fr); }
-}
 @media (prefers-reduced-motion: reduce) { .p8-w svg g.on { animation: none; } }

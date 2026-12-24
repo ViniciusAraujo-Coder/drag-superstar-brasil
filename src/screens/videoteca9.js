@@ -840,7 +840,7 @@
   // 8.0: o mesmo cálculo que a temporada vai usar ao começar (sem reservar o número)
   const nextN = () => {
     try {
-      return snPeek(false, [1, 2, 3].find((n) => !load(n)) || 1);
+      return typeof f19Prox == "function" ? f19Prox(false) : snPeek(false, [1, 2, 3].find((n) => !load(n)) || 1);
     } catch (e) {
       return 1;
     }
@@ -945,9 +945,9 @@
           w = won(C[0]),
           i = themeOf(C[0]);
         return {
-          k: "rep", key: "rep" + ss, T: thOf(i), cast: C, hero: 0, old: 1, no: UP(snLbl(C[0])), foot: "REPRISE", sn: String(snN(C[0])), st: C[0].as ? "AS" : "TEMP",
+          k: "rep", key: "rep" + ss, T: thOf(i), cast: C, hero: 0, old: 1, no: UP(snLbl(C[0])), foot: "REPRISE", sn: snN(C[0]) == null ? "—" : String(snN(C[0])), st: C[0].as ? "AS" : "TEMP",
           seal: w ? "CAMPEÃ" : "REPRISE", sealC: w ? "#ffd24a" : "#5a5a70", sealT: w ? "#14031f" : "#ffffff",
-          name: SHW_ID[i].n, kick: snLbl(C[0]) + " · reprise", sub: w ? `👑 ${C[0].n} levou a coroa` : "Você saiu antes da coroação", txt: "Já foi ao ar. Abra o encarte e reveja quem chegou até onde.", faces: C, btn: "📖 Abrir o encarte", act: () => booklet(ss),
+          name: SHW_ID[i].n, kick: snLbl(C[0]) + " · reprise", sub: w ? `👑 ${C[0].n} levou a coroa` : "Você saiu antes da coroação", txt: "Já foi ao ar. A fita dela está no Hall da Fama, com o elenco e o desempenho de cada uma.", faces: C, btn: "🏆 Ver no Hall da Fama", act: () => CX.go("hof"),
         };
       });
   }
@@ -976,16 +976,6 @@
     r.getContext("2d").drawImage(c, 0, 0);
     return r;
   }
-  // encarte da fita: o elenco da temporada e onde cada uma terminou
-  function booklet(ss, from) {
-    const it = repShelf(hofl(), []).find((x) => x.key == "rep" + ss);
-    if (!it) return title();
-    gm("full");
-    A.innerHTML = `<div class="cx vt-bk" data-k=enc data-t="${esc(it.name)}" data-o="${esc(snLbl(it.cast[0]))}" data-th=${it.T.bg} data-back="${from == "hof" ? "hofV()" : "window.title()"}" style="--a:${it.T.a}"><div class=vt-bk-c></div><div><p class=vt-kick>${snLbl(it.cast[0])} · encarte</p><p class=vt-sub>${esc(it.sub)}</p><ol>${it.cast
-      .map((q) => `<li class="${won(q) ? "win" : ""}">${av({ ...q, id: 999 }, 56)}<span><b>${esc(q.n)}${q.me ? " <em>você</em>" : ""}</b><small>${posTxt(q)} · ${q.wins || 0} ${q.wins == 1 ? "vitória" : "vitórias"}</small></span></li>`)
-      .join("")}</ol></div></div>`;
-    A.querySelector(".vt-bk-c").appendChild(clone(part(it, "c")));
-  }
 
   // ================= 7. MENU E NAVEGAÇÃO =================
   const KEYS = [
@@ -993,12 +983,14 @@
     ["g", "🏅 Conquistas", "CX.go('conq')"],
     ["y", "🎵 Minhas músicas", "CX.go('mus')"],
     ["b", "❓ Como jogar", "CX.go('ajuda')"],
+    ["p", "📺 Central da Franquia", "f19Central()"],
+    ["", "🧪 Galeria de provas", "lab24()"],
   ];
   const now = () => VT.S[VT.sh],
     at = () => VT.ix[now().k] || 0;
   // TV desligada: o vidro reflete a sala (janela, abajur e uma peruca no suporte)
   function standby() {
-    A.innerHTML = `<div class="vt vt-off"><canvas class=vt-room></canvas><button type=button class="btn vt-pw"><i aria-hidden=true></i><span>Ligar a TV</span></button><p>clique, toque ou aperte qualquer tecla</p></div>`;
+    A.innerHTML = `<div class="vt vt-off"><canvas class=vt-room></canvas><button type=button class="btn vt-pw"><i aria-hidden=true></i><span>Ligar a TV</span></button><p>clique ou aperte qualquer tecla</p></div>`;
     const c = A.querySelector(".vt-room");
     if (!c || !c.getContext) return;
     const h = 200,
@@ -1128,7 +1120,7 @@
       it.del ? `<button type=button class="btn sm ghost vt-del" onclick="VT.del(${it.del})">🗑️ Apagar fita</button>` : ""
     }</div>${one ? `<p class=vt-warn>As 3 fitas estão ocupadas. Começar outra temporada grava por cima da fita 1${saveOk(one) ? ` (${esc(one.Q[one.S.me].n)})` : ""}.</p>` : ""}`;
     const T = it.k == "new" ? { ...it.T, r: ["#ffffff", "#e8dcc4"], o: "#14031f", x: "#7a6a50" } : it.T,
-      low = innerHeight < 660 || innerWidth <= 760;
+      low = innerHeight < 660;
     el.querySelector(".vt-name").appendChild(clone(logo(T, innerWidth <= 1180 ? 106 : 128, low ? 34 : T.ln.length > 2 ? 58 : 46)));
   }
   const move = (d) => {
@@ -1202,7 +1194,7 @@
     menu, zap, shelf, move, power, off: powerOff,
     busy: () => FX.on,
     // ferramentas para as telas internas (canal10.js)
-    X: { ED, SP, ink, logo, fit, scene, cut, cover, part, clone, fx, snow, wob, lines, glints, rays, once, themeOf, won, byPlace, esc, blip, POSE }, booklet,
+    X: { rep: repShelf, ED, SP, ink, logo, fit, scene, cut, cover, part, clone, fx, snow, wob, lines, glints, rays, once, themeOf, won, byPlace, esc, blip, POSE },
     tap(n) {
       if (FX.on) return;
       if (now().L[n].lock) return sfx("tick");

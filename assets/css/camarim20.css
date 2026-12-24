@@ -1,0 +1,48 @@
+/* 15.0 · Camarim Vermelho (All Stars): o painel embaixo do cenário */
+#game #app .cv-p { display: flex; flex-direction: column; gap: 8px; }
+#game #app .cv-hd { display: flex; justify-content: space-between; align-items: center; gap: 14px; padding-bottom: 4px; border-bottom: 2px solid #ff2d55; }
+#game #app .cv-hd b { flex: none; white-space: nowrap; font: 12px/1.2 "Press Start 2P", monospace; color: #ffb0c8; text-shadow: 2px 2px 0 #000; }
+#game #app .cv-hd > span { flex: none; white-space: nowrap; font-size: 18px; color: #ffd24a; text-align: right; }
+#game #app .cv-g { display: flex; justify-content: space-between; gap: 16px; }
+#game #app .cv-l { display: flex; flex: none; align-items: center; gap: 6px; }
+#game #app .cv-l em { white-space: nowrap; font-style: normal; font-size: 17px; color: #cdb8ec; margin-right: 4px; }
+#game #app .cv-ch { flex: none; white-space: nowrap; display: flex; align-items: center; gap: 4px; padding: 2px 8px 2px 2px; background: #1a0410; box-shadow: inset 0 0 0 2px #4a0c22; cursor: pointer; }
+#game #app .cv-ch.w { box-shadow: inset 0 0 0 2px #ffd24a; }
+#game #app .cv-ch.b { box-shadow: inset 0 0 0 2px #c8213f; }
+#game #app .cv-ch i { font-style: normal; font-size: 17px; color: #fff; }
+#game #app .cv-f { min-height: 0; text-align: left; }
+#game #app .cv-f p { display: flex; gap: 8px; margin: 2px 0; font-size: 18px; line-height: 1.2; color: #f1e6ff; }
+#game #app .cv-f p > span { flex: none; width: 22px; text-align: center; }
+#game #app .cv-f p.pv { color: #9a8cc0; font-style: italic; }
+#game #app .cv-f p:last-child { color: #fff; }
+#game #app .cv-ac p { margin: 2px 0; font-size: 18px; color: #f1e6ff; }
+#game #app .cv-d { text-align: left; padding: 8px 10px; background: linear-gradient(120deg, #2a0614, #12030c); box-shadow: inset 0 0 0 2px #ff2d55, 0 4px 0 #0008; }
+#game #app .cv-dh { display: flex; gap: 10px; align-items: flex-start; justify-content: flex-start; }
+#game #app .cv-dh > :first-child { flex: none; margin: 0; }
+#game #app .cv-dh > div { flex: 1; min-width: 0; }
+#game #app .cv-dh b { font-size: 20px; color: #ffd24a; }
+#game #app .cv-dh p { margin: 2px 0 0; font-size: 20px; color: #fff; }
+#game #app .cv-est { margin-left: 8px; padding: 0 6px; font-size: 15px; color: #ffb0c8; box-shadow: inset 0 0 0 1px #ff6f9a; }
+#game #app .cv-op { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 8px; }
+#game #app .cv-o { display: grid; grid-template-columns: 26px 1fr; gap: 0 6px; align-items: center; padding: 6px 8px; text-align: left; font: inherit; color: #fff; background: #1a0410; border: 0; box-shadow: inset 0 0 0 2px #6b1a34; cursor: pointer; }
+#game #app .cv-o:hover, #game #app .cv-o:focus-visible { background: #3a0a1e; box-shadow: inset 0 0 0 2px #ffb0c8; outline: none; }
+#game #app .cv-o span { grid-row: span 2; font-size: 20px; text-align: center; }
+#game #app .cv-o b { font-size: 18px; font-weight: 400; color: #fff; }
+#game #app .cv-o i { font-style: normal; font-size: 15px; line-height: 1.1; color: #b9a6d6; }
+#game #app .cv-res { margin-top: 6px; }
+#game #app .cv-res p { margin: 2px 0; font-size: 19px; color: #f1e6ff; }
+#game #app .cv-bt { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
+#game #app .cv-lem { margin: 6px 0; padding: 6px 10px; background: #1a0410; box-shadow: inset 4px 0 0 #ff2d55; }
+#game #app .cv-lem p { margin: 2px 0; font-size: 18px; color: #f1e6ff; }
+#game #app .cv-rx { margin-bottom: 8px; }
+#game #app .cv-rx > b { display: block; margin-bottom: 4px; color: #ffb0c8; }
+#game #app .cv-rx p { display: flex; gap: 6px; align-items: center; margin: 2px 0; font-size: 18px; }
+#game #app .cv-who { flex: 1; font-size: 18px; color: #e6dcff; text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#game #app .cv-cnt { flex: none; font-size: 18px; color: #ffd24a; }
+#game #app .cv-mid { height: 168px; overflow: hidden; }
+#game #app .cv-op { grid-template-columns: 1fr; gap: 4px; margin-top: 6px; }
+#game #app .cv-o { display: flex; gap: 8px; align-items: center; padding: 3px 10px; font-size: 18px; }
+#game #app .cv-o span { font-size: 18px; }
+#game #app .cv-dh p { margin: 0; font-size: 19px; }
+#game #app .cv-d { padding: 6px 10px; }
+#game #app details.l17-r > summary { cursor: pointer; font-size: 19px; color: #ffd24a; }

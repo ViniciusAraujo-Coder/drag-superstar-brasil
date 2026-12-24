@@ -41,18 +41,6 @@
 #tf7 .tf7-why li { padding: 4px 10px; background: #1a0530; border-left: 4px solid var(--gd); }
 #tf7 .tf7-why li.ruim { border-left-color: #ff4d6d; }
 #tf7 .tf7-note { margin: 0; font-size: 17px; color: var(--txt3); text-align: center; }
-@media (max-width: 720px) {
-  #tf7 { padding: 6px; }
-  #tf7 .tf7 { padding: 10px; gap: 8px; }
-  #tf7 .tf7-cands { grid-template-columns: 1fr; }
-  #tf7 .tf7-c { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; text-align: left; gap: 2px 10px; }
-  #tf7 .tf7-c img { width: 48px; height: 96px; }
-  #tf7 .tf7-fig { width: 112px; height: 224px; }
-  /* em pé, a prévia dupla ocupa a largura: vistas e barra descem para baixo dela */
-  #wd6 .wd-stage:has(.wd-duo) { display: flex; flex-direction: column; align-items: stretch; }
-  #wd6 .wd-duo { justify-content: center; padding: 0 0 4px; }
-  #wd6 .wd-stage:has(.wd-duo) .wd-views { justify-content: center; }
-}
 
 /* === ATELIÊ === */
 /* Ateliê de Criação (costura7) e Make de Conceito (make7 / mk7Face) · src/games/atelie7.js
@@ -74,7 +62,7 @@
 .a7 .s5 .at-tw { height: 112px; }
 .a7-cat .at-cm span { white-space: normal; }
 .a7 .a7-dot { width: 44px; height: 44px; margin: auto; border: 3px solid #000; box-shadow: inset 0 4px 0 #ffffff55, inset 0 -4px 0 #00000044; }
-.a7 .a7-fth { width: 64px; height: 64px; margin: auto; image-rendering: pixelated; }
+.a7 .a7-fth { flex: none; width: 64px; height: 64px; margin: auto; object-fit: contain; image-rendering: pixelated; }
 .a7-con .at-tw { height: 72px; align-items: center; }
 .a7 .a7-pal { display: inline-flex; gap: 2px; }
 .a7 .a7-pal i { width: 10px; height: 10px; border: 1px solid #000; }
@@ -92,31 +80,12 @@
 .a7-why li.y::before { content: "✔"; color: #1a8a4a; }
 .a7-why li.n::before { content: "✘"; color: #c01f3a; }
 .a7 .a7-sew .at-cv { height: clamp(170px, 38vh, 300px); }
-@media (max-width: 760px) {
-  .a7 .a7-face { width: min(220px, 56vw); height: min(220px, 56vw); }
-  .a7.a7-mk .at-stage { flex-direction: column; }
-  .a7.a7-mk .at-chips { flex-direction: row; max-width: none; }
-  .a7 .a7-ctl { min-height: 0; }
-  .a7 .a7-pad.n3, .a7 .a7-pad.n5 { max-width: none; }
-  .a7 .a7-pad.n1 button { width: 72px; height: 72px; font-size: 30px; }
-  .a7 .at-mesa { grid-template-columns: minmax(0, 1fr); }
-  .a7 .at-mesa .a7-pad { flex-direction: row; justify-content: center; }
-  .a7 .at-cv, .a7 .a7-sew .at-cv { height: 190px; }
-  .a7-why { font-size: 16px; }
-  .a7 .at-c .a7-tr { display: none; }
-  .a7 .s5 .at-tw { height: 86px; }
-}
 
 .a7 .a7-ctl { flex-direction: column; gap: 14px; }
 .a7-cmp { display: flex; gap: 12px; }
 .a7-cmp span { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 18px; color: var(--txt2, #cdb8ec); }
 .a7-cmp i { width: 56px; height: 56px; border: 3px solid #000; box-shadow: 3px 3px 0 #000; }
 .a7-ficha .at-row { grid-template-columns: 170px minmax(0, 1fr) 40px; }
-@media (max-width: 760px) {
-  .a7 .a7-face { width: min(300px, 76vw); height: min(300px, 76vw); }
-  .a7-ficha .at-row { grid-template-columns: 136px minmax(0, 1fr) 32px; }
-  .a7-cmp i { width: 44px; height: 44px; }
-}
 /* === HUMOR === */
 /* comédia (montar o número) e atuação: #h7 por cima do palco; .build/.res cobrem, .live é uma faixa embaixo */
 .h7 { position: absolute; left: 0; right: 0; top: var(--hudh, 44px); bottom: var(--barh, 0px); z-index: 25; display: flex; align-items: center; justify-content: center; padding: 8px; color: #fff; font: 18px/1.15 VT323, monospace; pointer-events: none; }
@@ -212,18 +181,6 @@
 .h7-p { font: 22px "Press Start 2P", VT323, monospace; color: #7a0f4a; }
 .h7-ft .btn { margin: 0; }
 .h7-why2 { margin: 6px 0 0; font-size: 17px; color: var(--txt2, #cdb8ec); }
-@media (max-width: 760px) {
-  .h7 { padding: 4px; }
-  .h7 .h7-box { height: 100%; padding: 8px; gap: 6px; overflow: auto; }
-  .h7-main { grid-template-columns: 1fr; gap: 8px; }
-  .h7-rot { padding: 6px 8px; gap: 3px; }
-  .h7-rot p { font-size: 17px; }
-  .h7-rack.n3 { grid-template-columns: 1fr; }
-  .h7-steps li { width: 18px; height: 18px; font-size: 13px; }
-  .h7-hk, .h7-live .h7-hk:has(.sm) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .h7-bars { grid-template-columns: 1fr; }
-  .h7-bar { grid-template-columns: 120px minmax(0, 1fr) 30px; }
-}
 
 /* === MÚSICA === */
 /* preparação do número (canto7/coreo7): um passo por vez, 3 cartões */
@@ -243,14 +200,6 @@
 .mx7o b { font-size: 20px; }
 .mx7o small { font-size: 16px; color: #c9c5ea; }
 .mx7o-lv { color: #ffd24a; letter-spacing: 2px; }
-@media (max-width: 560px) {
-  .mx7p-ops { grid-template-columns: 1fr; gap: 6px; }
-  .mx7o { display: grid; grid-template-columns: 40px 1fr auto; grid-template-areas: "i b l" "i s s"; align-items: center; justify-items: start; text-align: left; gap: 0 8px; padding: 6px 8px; }
-  .mx7o-ic { grid-area: i; font-size: 26px; }
-  .mx7o b { grid-area: b; }
-  .mx7o-lv { grid-area: l; }
-  .mx7o small { grid-area: s; }
-}
 /* "por que a nota" no painel do fim da prova */
 .mx7-why { margin: 6px 0 0; padding: 0; list-style: none; font-size: 18px; }
 .mx7-why li { padding: 2px 8px; border-left: 4px solid #3ddc97; background: #1a0530; margin-top: 3px; }
@@ -286,8 +235,127 @@
 .mx7t-mod b.no { color: #ff9f43; }
 .mx7t-oth { margin: 8px 0; font-size: 16px; color: #c9c5ea; text-align: center; }
 .mx7t-o { display: inline-block; margin: 0 4px; padding: 0 6px; background: #1a0530; border: 2px solid #000; }
-@media (max-width: 720px) {
-  .mx7t-grid { grid-template-columns: 1fr; }
-  .mx7t-my { grid-template-columns: 1fr; }
-  .mx7t-q img { width: 48px; height: 48px; }
-}
+
+/* 16.0 · divisão de funções enxuta: o número no botão é a aptidão dela naquela função */
+#app .mx7t-rl button { display: inline-flex; align-items: center; gap: 2px; min-width: 0; padding: 3px 5px; }
+#app .mx7t-rl button em { font-style: normal; font-size: 16px; opacity: .85; }
+#app .mx7t-rl button.on em { opacity: 1; }
+#app .mx7t-q.mud { box-shadow: inset 0 0 0 2px #ff9fd8; }
+#app .mx7t-q.me.mud { box-shadow: inset 0 0 0 2px #ffd24a, 0 0 0 2px #ff9fd8; }
+#app .mx7t-bar b { font-size: 22px; min-width: 2.2em; text-align: right; }
+#app .mx7t-bar b.ok { color: #3ddc97; }
+#app .mx7t-bar b.no { color: #ff9f43; }
+#app .mx7t-act { display: flex; gap: 10px; justify-content: center; margin-top: 10px; }
+/* 17.3 · comédia sem barra: a plateia de rostos mostra a risada; a pausa é um anel que fecha */
+.h7-plat { flex: 1; display: flex; justify-content: space-between; align-items: flex-end; height: 48px; padding: 4px 10px; background: linear-gradient(#1a0628, #0c0214); border: 3px solid #000; border-radius: 10px; box-shadow: inset 0 -10px 0 #00000055; }
+.h7-plat i { font-style: normal; font-size: 26px; line-height: 1; transition: transform 0.15s; }
+.h7-plat i.r { animation: h7-ri 0.22s ease-in-out infinite alternate; }
+.h7-plat i:nth-child(2n).r { animation-delay: 0.11s; }
+@keyframes h7-ri { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-7px) rotate(6deg); } }
+.h7-pz { flex: 1; height: 100px; display: flex; justify-content: center; }
+.h7-pz svg { height: 100%; overflow: visible; }
+.h7-pz .alvo { fill: none; stroke: #ffd24a77; filter: drop-shadow(0 0 4px #ffd24a); }
+.h7-pz .anel { fill: none; stroke: #fff; stroke-width: 3; }
+.h7-pz.ok .anel { stroke: #3ddc97; filter: drop-shadow(0 0 5px #3ddc97); }
+.h7-pz text { font-size: 26px; text-anchor: middle; }
+.h7-niv .h7-c .h7-ic { font-size: 30px; }
+/* 17.5: cartela de base (make7) — clique na amostra, compare com o pescoço */
+.a7 .a7-ctl.a7-tons { display: grid; grid-template-columns: auto auto; align-items: center; justify-content: center; column-gap: 26px; row-gap: 10px; min-height: 0; }
+.a7-tons .a7-cmp { flex-direction: column; align-items: center; gap: 4px; }
+.a7-tons .a7-split { display: flex; flex-direction: row; gap: 0; border: 3px solid #000; box-shadow: 4px 4px 0 #000; }
+.a7-tons .a7-split i { width: 52px; height: 104px; border: 0; box-shadow: none; }
+.a7-tons .a7-cmp small { font-size: 17px; color: var(--txt2, #cdb8ec); }
+.a7-tons .a7-vs { max-width: 130px; text-align: center; color: #ffd24a; line-height: 1; }
+.a7-cart { display: grid; grid-template-columns: auto repeat(5, 46px); grid-auto-rows: 46px; gap: 6px; align-items: center; }
+.a7-cart .a7-cx, .a7-cart .a7-cx2 { grid-row: 1; font-size: 16px; color: var(--txt2, #cdb8ec); align-self: end; }
+.a7-cart .a7-cx { grid-column: 2 / span 2; }
+.a7-cart .a7-cx2 { grid-column: 5 / span 2; text-align: right; }
+.a7-cart .a7-cr { grid-column: 1; font-size: 16px; color: var(--txt2, #cdb8ec); padding-right: 4px; white-space: nowrap; }
+.a7-tom { width: 46px; height: 46px; border: 3px solid #000; box-shadow: 3px 3px 0 #000; cursor: pointer; padding: 0; transition: transform 0.08s steps(2); }
+.a7-tom:hover { transform: translateY(-2px); outline: 2px dashed #fff8; }
+.a7-tom.on { outline: 4px solid #ffd24a; outline-offset: 1px; transform: scale(1.08); }
+.a7-tft { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.a7-apl { font: 22px VT323, monospace; padding: 6px 14px; background: #3ddc97; color: #0b0214; border: 3px solid #000; box-shadow: 3px 3px 0 #000; cursor: pointer; }
+.a7-apl kbd { font-size: 16px; margin-left: 6px; }
+/* 17.9: camarim da make — um palco de tamanho fixo (1040×540, igual a A7PALCO no atelie7.js) que escala inteiro para caber.
+   Assim as proporções são sempre as mesmas: espelho à esquerda, painel da etapa à direita (mesma altura), bancada embaixo. */
+.a7.a7-mk { padding: 6px; }
+.a7.a7-mk .at-box { width: 100%; height: 100%; max-height: none;
+  background: radial-gradient(ellipse 60% 70% at 50% 58%, #ffd24a14, #0000 70%), repeating-linear-gradient(90deg, #22072e 0 22px, #1e0629 22px 44px) !important; }
+.a7.a7-mk .at-steps { display: none; }
+.a7.a7-mk .at-main { position: relative; display: block; min-height: 0; overflow: hidden; }
+.a7-palco { position: absolute; left: 50%; top: 50%; width: 1040px; height: 540px; transform: translate(-50%, -50%) scale(var(--k, 1));
+  display: grid; grid-template-columns: 420px minmax(0, 1fr); grid-template-rows: 434px 74px 32px; column-gap: 26px; }
+
+/* espelho: moldura dourada com lâmpadas; os chips (conceito/cores) ficam presos na borda de cima */
+.a7.a7-mk .at-stage { position: relative; grid-column: 1; grid-row: 1; justify-content: flex-end; gap: 0; }
+.a7.a7-mk .a7-cam { display: flex; justify-content: center; padding: 0; background: none; overflow: visible; clip-path: none; }
+.a7-esp { position: relative; padding: 20px; background: linear-gradient(135deg, #f3cc66, #b98222 50%, #ecc055); border: 3px solid #000; box-shadow: 0 0 40px #ffd24a33, 6px 6px 0 #000; }
+.a7.a7-mk .a7-esp .a7-face { width: 360px; height: 360px; border: 3px solid #000; box-shadow: inset 0 0 0 2px #fff5; }
+.a7-face.a7-drag { cursor: none; touch-action: none; }
+.a7-vidro { position: absolute; inset: 20px; pointer-events: none; background: linear-gradient(125deg, #fff0 30%, #ffffff14 36%, #fff0 44%, #fff0 70%, #ffffff0e 74%, #fff0 78%); }
+.a7-luz { position: absolute; inset: 0; pointer-events: none;
+  --bulb: radial-gradient(circle, #fffbe6 0 3px, #ffd24a 4px 5px, #b0741c00 6px);
+  background: var(--bulb) 0 10px / 20px 36px repeat-y, var(--bulb) 100% 10px / 20px 36px repeat-y, var(--bulb) 10px 0 / 36px 20px repeat-x, var(--bulb) 10px 100% / 36px 20px repeat-x;
+  filter: drop-shadow(0 0 4px #fff3b0); animation: a7luz 2.4s steps(2) infinite; }
+@keyframes a7luz { 50% { filter: drop-shadow(0 0 8px #fff3b0) brightness(1.08); } }
+.a7.a7-mk .at-chips { position: absolute; z-index: 4; top: 0; left: 50%; transform: translateX(-50%); max-width: 100%; min-height: 0; flex-wrap: nowrap; white-space: nowrap; }
+.a7.a7-mk .at-chips span { background: #1a0526; box-shadow: inset 0 0 0 1px #ffd24a88; }
+
+/* painel da etapa: mesmo escuro/roxo do resto do jogo, filete dourado em cima, mesma altura do espelho */
+.a7.a7-mk .at-work { grid-column: 2; grid-row: 1; align-self: end; height: 406px; padding: 22px 24px 12px; gap: 14px; justify-content: center; overflow: hidden;
+  background: linear-gradient(#260a3c, #1a0629); border: 3px solid #000; box-shadow: inset 0 6px 0 #ffd24a, inset 0 0 0 2px #6b2f96, 6px 6px 0 #000; }
+.a7.a7-mk .a7-ctl { min-height: 0; flex: 1; gap: 18px; }
+.a7.a7-mk .at-ft { min-height: 40px; padding-top: 6px; overflow: hidden; }
+.a7.a7-mk .at-fb { flex: 1; text-align: center; font-size: 12px; }
+.a7-dica { display: grid; gap: 10px; justify-items: center; text-align: center; font-size: 22px; color: #e6dcff; }
+.a7-dica > b { font: 15px/1.3 "Press Start 2P", VT323, monospace; color: #ffd24a; font-weight: 400; text-shadow: 2px 2px 0 #000; }
+.a7-dica p { margin: 0; max-width: 460px; }
+.a7-dica kbd { padding: 0 5px; border: 2px solid #ffd24a; color: #ffd24a; background: #12061e; font: inherit; }
+.a7-dfila { display: flex; align-items: center; gap: 6px; }
+.a7-dfila span { display: grid; justify-items: center; gap: 2px; padding: 6px 8px; background: #ffffff0c; font-size: 16px; }
+.a7-dfila i { font-style: normal; font-size: 22px; color: #ffd24a; }
+.a7-dfila i.a7-d0 { color: #3ddc97; }
+.a7-dfila em { font-style: normal; color: #ffd24a; }
+.a7-mexe { color: #ffb4d8; }
+.a7-tk { font-size: 16px; color: var(--txt3, #9a86b8); }
+.a7-trn { display: flex; gap: 6px; align-items: center; font-size: 17px; color: #cdb8ec; }
+.a7-trn span { padding: 2px 8px; background: #12031c; border: 2px solid #000; box-shadow: inset 0 0 0 1px #6b2f96; }
+.a7-trn span.on { background: #ff2bd6; color: #fff; box-shadow: none; }
+.a7-trn em { font-style: normal; color: #ffd24a; }
+/* opções grandes */
+.a7.a7-mk .at-rack { gap: 14px; }
+.a7.a7-mk .at-c { min-height: 92px; }
+/* 18.0: retrato do conceito sempre quadrado (antes a moldura de 64 px espremia a imagem de 76 px e o rosto esticava) */
+.a7.a7-mk .a7-con .at-tw { width: 80px; height: 80px; }
+.a7.a7-mk .a7-con .a7-fth { flex: none; width: 76px; height: 76px; object-fit: contain; }
+.a7.a7-mk .a7-pad.n1 button { width: 110px; height: 110px; font-size: 44px; }
+/* cartela da base: comparação à esquerda, amostras à direita, botão embaixo */
+.a7.a7-mk .a7-ctl.a7-tons { grid-template-columns: auto auto; column-gap: 22px; row-gap: 14px; }
+.a7.a7-mk .a7-tons .a7-cmp { flex-direction: column; }
+.a7.a7-mk .a7-tons .a7-split i { width: 46px; height: 68px; }
+.a7.a7-mk .a7-cart { grid-template-columns: auto repeat(5, 46px); grid-auto-rows: 46px; gap: 6px; }
+.a7.a7-mk .a7-tom { width: 46px; height: 46px; }
+
+/* bancada: tampo laqueado com um compartimento por etapa (o aceso é a etapa de agora) */
+.a7-mesa { grid-column: 1 / -1; grid-row: 2; position: relative; display: flex; align-items: flex-start; justify-content: space-between; margin-top: 12px; padding: 7px 22px 0;
+  background: linear-gradient(#4a1640, #33102f 70%, #250a22); border: 3px solid #000; box-shadow: inset 0 3px 0 #ffd24a99, inset 0 -3px 0 #0006, 6px 6px 0 #000; }
+.a7-it { display: flex; gap: 10px; }
+.a7-it > span { position: relative; display: grid; place-items: center; width: 50px; height: 36px; font-size: 24px; background: #1a0518; border: 2px solid #000; box-shadow: inset 0 3px 0 #0008; filter: grayscale(0.8) brightness(0.7); }
+.a7-it > span small { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); margin-top: 2px; font-size: 14px; line-height: 1; color: #ffd24a; visibility: hidden; white-space: nowrap; }
+.a7-it > span.done { filter: none; opacity: 0.8; }
+.a7-it > span.done::after { content: "✔"; position: absolute; right: 1px; bottom: -2px; font-size: 13px; color: #3ddc97; text-shadow: 1px 1px 0 #000; }
+.a7-it > span.now { filter: none; background: #3a0d46; box-shadow: inset 0 0 0 2px #ffd24a, 0 0 12px #ffd24a88; }
+.a7-it > span.now small { visibility: visible; }
+.a7-deco { align-self: center; font-size: 22px; opacity: 0.9; }
+/* teclas: faixa discreta, separada das opções */
+.a7-teclas { grid-column: 1 / -1; grid-row: 3; align-self: end; margin: 0; text-align: center; font-size: 17px; color: #a993c9; }
+.a7-teclas:empty { visibility: hidden; }
+.a7-teclas kbd { padding: 0 5px; border: 2px solid #ffd24a; color: #ffd24a; background: #12061e; font: inherit; }
+/* na make as teclas já ficam na faixa de baixo: o painel geral de controles não aparece por cima */
+body:has(.a7-mk) #uxk { display: none !important; }
+/* demo do contorno no painel: o anel fecha sobre o ponto e fica verde quando encosta */
+.a7-anel { position: relative; display: grid; place-items: center; width: 96px; height: 96px; }
+.a7-anel b { display: grid; place-items: center; width: 32px; height: 32px; background: radial-gradient(circle closest-side, #ffd24a 0 calc(100% - 3px), #000 calc(100% - 3px) 100%, #0000 100%); color: #1a0629; font: 13px "Press Start 2P", monospace; padding-top: 2px; }
+.a7-anel i { position: absolute; left: 50%; top: 50%; width: 92px; height: 92px; background: radial-gradient(circle closest-side, #0000 0 calc(100% - 9px), #000 calc(100% - 9px) calc(100% - 7px), #fff calc(100% - 7px) calc(100% - 2px), #000 calc(100% - 2px) 100%, #0000 100%); transform: translate(-50%, -50%); animation: a7anel 1.6s steps(12) infinite; }
+@keyframes a7anel { 0% { width: 92px; height: 92px; } 70% { width: 44px; height: 44px; background: radial-gradient(circle closest-side, #0000 0 calc(100% - 9px), #000 calc(100% - 9px) calc(100% - 7px), #fff calc(100% - 7px) calc(100% - 2px), #000 calc(100% - 2px) 100%, #0000 100%); } 75%, 92% { width: 44px; height: 44px; background: radial-gradient(circle closest-side, #0000 0 calc(100% - 9px), #000 calc(100% - 9px) calc(100% - 7px), #3ddc97 calc(100% - 7px) calc(100% - 2px), #000 calc(100% - 2px) 100%, #0000 100%); } 100% { width: 92px; height: 92px; opacity: 0; } }

@@ -47,6 +47,9 @@ for (let s = 0; s < N; s++) {
   if (AS) { call("ASM=1"); }
   call("reset([])");
   call(`start(Math.floor(Math.random()*10))`);
+  // 13.0: RG=regra força a regra da temporada; ESP=1 põe um episódio especial em cada semana
+  if (process.env.RG) call(`(S.t18.rg="${process.env.RG}",S.t18.de=0,t18Arma())`);
+  if (process.env.ESP) call(`(()=>{const k=Object.keys(T18E).filter(k=>T18E[k].f.includes(S.as?"a":"c"));S.t18.esp={};k.forEach((x,n)=>S.t18.esp[n%6+1]=S.t18.esp[n%6+1]||x)})()`);
   if (SPEC) call("S.spec=1");
   flush();
   let steps = 0, last = "", same = 0, done = false;
@@ -65,7 +68,9 @@ for (let s = 0; s < N; s++) {
       const pref = cands.filter((c) => /^(maxi|lsyn|fv|untuck|go|finTalk|smkGo|smkNext|judge|werk|over|S\.spec|mini|nxt|asout|crownRes)/.test(c));
       act = Math.random() < 0.7 && pref.length ? pref[Math.floor(Math.random() * pref.length)] : cands[Math.floor(Math.random() * cands.length)];
       if (act.startsWith("over")) act = "over()";
-    } else if (SCN.startsWith("unt")) act = `ut(${Math.floor(Math.random() * 4)})`;
+      if (act.startsWith("q16Quadro")) act = "q16Quadro();optsClose()"; // 11.0: o quadro pausa o jogo até fechar
+    } else if (SCN == "unt16" && Math.random() < 0.85) act = "(()=>{const L=WD.ents.concat(WD.props).filter(p=>typeof p.use=='function');L[Math.floor(Math.random()*L.length)].use(WD)})()"; // 11.0: conversa nos Bastidores
+    else if (SCN.startsWith("unt")) act = `ut(${Math.floor(Math.random() * 4)})`;
     else if (SCN.startsWith("werk") || /werk/.test(SCN)) {
       if (EXPEL && Math.random() < EXPEL && S.qs.length > 2) {
         const o = S.qs.filter((x) => x != S.me);
@@ -102,7 +107,7 @@ for (let s = 0; s < N; s++) {
   stats.walks = (stats.walks || 0) + Object.keys(L.walk || {}).length;
   const byEp = {};
   // a saída real fica em S.hist (o flow4 adia elim() para depois da cena; S.qs muda mais tarde)
-  L.elims.forEach((e) => { e.gone = (e.ls || []).filter((i) => S && S.hist[i] && S.hist[i][e.ep] == "ELIM"); });
+  L.elims.forEach((e) => { e.gone = (e.t == "as" ? S.elo : e.ls || []).filter((i) => S && S.hist[i] && S.hist[i][e.ep] == "ELIM"); });
   L.elims.forEach((e) => {
     (byEp[e.ep] = byEp[e.ep] || []).push(e);
     if (e.t != "dx" && e.gone.includes(e.w)) V("vencedora saiu", `T${s} ep${e.ep}: w=${e.w} t=${e.t} gone=${e.gone}`);
@@ -136,7 +141,7 @@ for (let s = 0; s < N; s++) {
   if (S && S.win != null && !S.as) {
     const tot = S.qs.length;
     // posições: quem ficou em S.qs mas não é w/ru/th
-    const extra = S.qs.filter((x) => x != S.win && x != S.ru && x != S.th);
+    const extra = S.qs.filter((x) => x != S.win && x != S.ru && x != S.th && !(S.hist[x] || []).includes('3º'));
     if (extra.length) V("finalista sem colocação", `T${s}: qs=${S.qs} w=${S.win} ru=${S.ru} th=${S.th}`);
   }
 }
