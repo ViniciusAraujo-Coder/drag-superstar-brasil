@@ -887,7 +887,8 @@ function syFaceoff() {
     prev = (S.lph || []).filter((p) => (p[0] == a && p[1] == b) || (p[0] == b && p[1] == a)),
     rel = syRel(a, b),
     stat = (i) => (sv[i] ? `${sv[i]} lip ${sv[i] > 1 ? "syncs vencidos" : "sync vencido"}` : bt(i) > 1 ? `${bt(i)}º Bottom` : "primeiro lip sync"),
-    tag = prev.length ? `🔁 Revanche! Da última vez venceu ${nm1(prev[prev.length - 1][3])}.` : rel == "riv" ? "⚔️ Rivais frente a frente." : rel == "ally" || rel == "rom" ? "💔 Amigas obrigadas a dublar uma contra a outra." : "";
+    // 23.x: no All Stars as duas dublando venceram a semana; amigas dublando é momento, não tragédia (legado39.js)
+    tag = S.as && typeof lgTag == "function" ? lgTag(a, b) : prev.length ? `🔁 Revanche! Da última vez venceu ${nm1(prev[prev.length - 1][3])}.` : rel == "riv" ? "⚔️ Rivais frente a frente." : rel == "ally" || rel == "rom" ? "💔 Amigas obrigadas a dublar uma contra a outra." : "";
   h.insertAdjacentHTML("afterend", `<div class=syfo><span>${av(Q[a], 40)}<b>${nm1(a)}</b><small>${stat(a)}</small></span><i>VS</i><span>${av(Q[b], 40)}<b>${nm1(b)}</b><small>${stat(b)}</small></span>${tag ? `<p class=sm>${tag}</p>` : ""}</div>`);
 }
 

@@ -462,7 +462,7 @@ function j5Judge() {
   const bt = S.bt || bts;
   add(1600, (el) => {
     j5Ph(AS ? "Lip Sync pelo Legado" : "Lip Sync de Sobrevivência");
-    ap(el, j5Mad(AS ? `${j5Ns(S.ls)}: vocês vão dublar pelo legado. Quem vencer escolhe quem sai entre ${j5Ns(bt)}.${typeof cvOk == "function" && cvOk() ? " Mas antes… todas para o Camarim Vermelho." : ""}` : `${j5Ns(bt)}: uma de vocês vai brilhar… e a outra vai apagar a luz.`));
+    ap(el, j5Mad(AS ? `${j5Ns(S.ls)}: vocês vão dublar pelo legado. Quem vencer escolhe quem sai entre ${j5Ns(bt)}.${typeof cvOk == "function" && cvOk() ? " Mas antes… todas para os Bastidores. Conversem, negociem, implorem." : ""}` : `${j5Ns(bt)}: uma de vocês vai brilhar… e a outra vai apagar a luz.`));
     // a dupla do lip sync: um plano médio que fica (mesma ordem esquerda→direita no lip sync e na revelação)
     const pr = AS ? S.ls : bt,
       xs = pr.map(j5X);
@@ -472,7 +472,7 @@ function j5Judge() {
   add(1200, () => {
     $("#nb").innerHTML =
       (AS ? `<p class=sub>${S.ls.map((i) => Q[i].n).join(" e ")} disputam o Lip Sync pelo Legado.</p>` : `<p class=sub>${bt.map((i) => Q[i].n).join(" e ")}, é hora do Lip Sync.</p>`) +
-      (AS && typeof cvOk == "function" && cvOk() ? `<button class=btn onclick=lsyn()>🥂 Ir para o Camarim Vermelho</button>` : `<button class=btn onclick=lsyn()>${AS ? "💄" : "💋"} Lip Sync</button>`) +
+      (AS && typeof cvOk == "function" && cvOk() ? `<button class=btn onclick=lsyn()>🍷 Ir para os Bastidores</button>` : `<button class=btn onclick=lsyn()>${AS ? "💄" : "💋"} Lip Sync</button>`) +
       (typeof q16Btn == "function" ? q16Btn() : "") +
       (typeof scBtn == "function" ? scBtn() : "");
   });

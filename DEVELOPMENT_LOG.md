@@ -4,6 +4,42 @@ Formato: o mais recente primeiro. Cada versão diz **o que mudou, por quê e com
 
 ---
 
+## Em andamento (depois da 23.0.0) · Perfis de queen e elenco equilibrado
+
+- **Antes:** toda queen sorteada tinha o mesmo molde: 2 habilidades fortes, 3 médias (35–62) e 1 fraca, com soma quase sempre perto de 334. Mudava só *onde* ficavam os números altos, e em cerca de 3 de cada 10 elencos só 0 ou 1 queen era forte em passarela.
+- **Perfis (`PF`, core.js).** O estilo continua dizendo em que a queen é forte. O perfil diz com que formato, e cada formato muda *quantas* notas altas ela tem (valores aproximados, ±3):
+  - 👑 Favorita: 80 · 76 · 72 · 70 · 32 · 30 (boa em quatro, péssima em duas);
+  - 🎯 Especialista: 97 · 58 · 55 · 52 · 50 · 48 (uma imbatível, resto mediano);
+  - 🔄 Versátil: 64 · 62 · 60 · 60 · 58 · 56 (tudo na média);
+  - 🌱 Azarã: 78 · 70 · 62 · 56 · 50 · 44 (começa por baixo e cresce a cada semana);
+  - 🌪️ Oito ou Oitenta: 92 · 90 · 88 · 32 · 30 · 28 (três picos e três buracos);
+  - ✨ Competidora: 84 · 80 · 52 · 50 · 48 · 46 (duas forças e o resto na média).
+
+  **Todas têm a mesma soma, 360 (`PF_SOMA`).** Ninguém nasce mais forte: o perfil só distribui os pontos de outro jeito. A maior nota vai para a 1ª força do estilo, a 2ª para a 2ª força e as outras são sorteadas. Uma primeira versão com somas diferentes (de ~260 a ~430) deixava óbvio quem ia vencer e foi descartada. A segunda tinha soma igual, mas formatos parecidos demais ("duas fortes e o resto médio"). Cada elenco de 10 tem 2 favoritas, 2 azarãs, 2 especialistas, 1 versátil, 1 oito ou oitenta e 2 competidoras (`PFMIX`). A ficha da queen mostra o perfil.
+- **Elenco equilibrado (`pfEq`).** Toda habilidade tem pelo menos 2 queens fortes (75+). Ninguém perde pontos: uma queen com nota alta "sobrando" (numa habilidade que já tem 3+ fortes e que não é a 1ª força do estilo) troca essa nota de lugar com a habilidade que faltava, então soma e formato continuam iguais. No caso raro em que ninguém pode trocar, a queen com mais jeito sobe para 76–80 e a diferença sai espalhada das notas médias dela. Em 300 elencos sorteados, 0 ficaram sem duas fortes em alguma habilidade.
+- **O perfil age na prova (`pfNota`, vale também para a sua queen).**
+  - A Especialista ganha bônus na semana em que a prova pede o forte dela.
+  - A Azarã começa atrás (−3,5 no ep. 1) e cresce a cada episódio, até +9.
+  - A Oito ou Oitenta oscila muito de uma semana para outra.
+- **Medição (40 temporadas simuladas, formatos finais):** todos os perfis venceram. Azarã 11, Favorita 9, Oito ou Oitenta 8, Especialista 6, Competidora 3, Versátil 3. O episódio médio de saída ficou entre 4,5 e 5,3 para todos. As 10 queens do elenco inicial continuam iguais.
+
+## Em andamento (depois da 23.0.0) · All Stars com memória: deliberação no Untucked e consequências
+
+- **Deliberação dentro dos Bastidores.** O Camarim Vermelho deixou de ser um mapa separado: depois do júri, todas vão para a sala dos Bastidores (a mesma do Untucked, sala16.js), com as duas do batom no centro e as duas em risco nos cantos. As conversas, pedidos, promessas e cenas das IAs continuam as mesmas (camarim20.js); agora são até 6 cenas por noite. O painel encolhe quando não há conversa aberta.
+- **A noite termina na mesma sala.** No All Stars, depois do batom e do confessionário, não abre mais uma segunda sala: os Bastidores mostram a repercussão (balões e o cartão "Depois do batom") e seguem para o próximo episódio (`lgNoite`). O painel antigo de repercussão não aparece mais por cima do confessionário.
+- **Lip sync entre amigas não é tragédia.** O cara a cara lê a relação das duas: amigas, aliadas, rivais, ex-aliadas, respeito ou revanche. Também mostra que quem está em risco assiste ao próprio destino (`lgTag`). Durante a dublagem, as duas em risco reagem como quem espera a sentença e torcem por quem prometeu salvá-las (palco17.js).
+- **Cada batom deixa marca (`legado39.js`).** Depois da escolha, o jogo guarda em `S.pol.mem`:
+  - duelo, brinde (saíram mais amigas), abalo (a vencedora tirou a amiga da outra), respeito ou ferida entre rivais;
+  - culpa (tirou uma amiga), acerto (tirou uma rival), surpresa e ingratidão (tirou quem já a tinha salvado);
+  - luto para as amigas de quem saiu e trégua quando se salva uma rival.
+  As alianças de quem saiu acabam. Os momentos fortes entram na crônica ("Anteriormente").
+- **A memória muda o jogo.**
+  - Quem perdeu a amiga passa a jogar sozinha: cobra quem tirou, aceita aliança nova e, se pegar o batom, pesa a vingança.
+  - Quem sentiu culpa hesita. Quem foi ingrata ganha fama.
+  - Na deliberação há cenas novas: luto, culpa, debate entre duas salvas sobre quem deveria sair, as duas em risco frente a frente e as duas do batom combinando (ou não) como decidir.
+  - Na Werk Room elas comentam o que viveram, sempre depois do que envolve você.
+- **Confessionário com assuntos do All Stars.** Entram assuntos como "o nome que eu escrevi no batom" (amiga, rival ou estratégia), "perder o batom", "ficar nas mãos delas", "a amiga que eu perdi", "quem quebrou a palavra comigo" e "a promessa que eu quebrei", cada um com falas próprias nos 4 tons. No All Stars, "Bottom" não vira mais "dublei pela minha vida".
+
 ## Em andamento (depois da 23.0.0) · All Stars: Lip Sync pelo Legado, Camarim e Bastidores
 
 - **Depois do Lip Sync pelo Legado ninguém "perde".** As duas são do Top 2. O veredito agora mostra as duas iluminadas ("Quem venceu o Lip Sync pelo Legado?"): a vencedora ganha o batom e escolhe quem sai, a outra aparece como "Top 2 da semana". O "Apaga a luz" ficou só para as duas que estavam em risco (`shAsLegado` e o ramo `as` de `d5ElimShots`, em recap5.js). Na cena do palco a outra recebe aplausos em vez de ser marcada como derrotada (scenes.js, gamefx.js). A apresentação do lip sync fala em "duas vencedoras, um batom" (palco17.js).

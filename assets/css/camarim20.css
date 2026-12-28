@@ -55,3 +55,13 @@
 #game #app .cv-u .u16-o:not(.um) .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
 #game #app .cv-u .u16-o:not(.um) .btn small { display: block; margin-top: 2px; }
 #game #app .cv-u .cv-eu { margin: 0 0 4px; font-size: 19px; color: #cdb8ec; font-style: italic; }
+#game #app .cv-mid:not(:has(.cv-u)) { height: auto; min-height: 52px; max-height: 96px; } /* sem conversa aberta o painel encolhe e a sala aparece */
+/* 23.x · depois do batom: a repercussão na mesma sala dos Bastidores (legado39.js) */
+#app .lg-noite .lg-rx { list-style: none; margin: 8px 0 10px; padding: 0; display: grid; gap: 6px; }
+#app .lg-noite .lg-rx li { display: flex; align-items: center; gap: 10px; font-size: 19px; color: #f6eaff; text-align: left; }
+#app .lg-noite .lg-rx li > :first-child { flex: none; margin: 0; width: 30px !important; height: 30px !important; }
+#app .lg-noite .lg-rx li > :first-child * { width: 30px !important; height: 30px !important; }
+#game[data-mode="dock"] #app:has(.lg-noite) { max-height: 62%; overflow-y: auto; }
+#app .lg-noite .lg-rx { gap: 4px; margin: 6px 0; }
+#app .lg-noite .lg-rx b { color: #ffd24a; font-weight: 400; }
+#app .lg-noite .u16-l li { font-size: 18px; }

@@ -2,9 +2,10 @@
 // 🥂 CAMARIM VERMELHO · a política do All Stars (15.0)
 // =====================================================================
 // Ordem do episódio All Stars:
-//   júri (judge5: as 2 melhores com o batom, depois as 2 em risco) → CAMARIM VERMELHO (aqui) →
-//   Lip Sync pelo Legado → a vencedora escreve um nome no batom (asel/cvDecide) → revelação →
-//   eliminação → repercussão nos Bastidores (cvOut + untuck).
+//   júri (judge5: as 2 melhores com o batom, depois as 2 em risco) → DELIBERAÇÃO nos Bastidores (aqui; 23.x: a mesma
+//   sala do Untucked, sala16.js) → Lip Sync pelo Legado → a vencedora escreve um nome no batom (asel/cvDecide) →
+//   revelação → eliminação → confessionário → a noite termina na mesma sala (legado39.js: lgNoite).
+//   A memória do que aconteceu (luto, culpa, respeito, ingratidão…) e as cenas que nascem dela estão em legado39.js.
 // A regra não muda: só quem vence o lip sync escolhe, entre as 2 em risco. O que muda é COMO ela escolhe:
 // desempenho, ameaça, amizade, alianças, promessas, traições e o que ouviu no camarim.
 //
@@ -302,7 +303,9 @@ function cvT(fn, ms) {
     }
   }, ms);
 }
-const CV_SP = { w: [[136, 122], [184, 122]], b: [[52, 132], [268, 138]], me: [160, 146], cant: [[92, 70], [228, 72], [40, 96], [280, 150]], s: [[28, 72], [80, 66], [236, 104], [300, 124], [100, 150], [220, 150], [20, 116], [300, 150]] };
+// lugares na sala dos Bastidores (480×272): as duas com o batom no centro, as duas em risco cada uma num canto,
+// as salvas espalhadas pelo bar, pelo espelho e em volta do sofá; "cant" são os cantos das conversas em particular
+const CV_SP = { w: [[216, 236], [264, 236]], b: [[76, 244], [404, 244]], me: [240, 166], cant: [[120, 104], [360, 104], [136, 254], [344, 254]], s: [[52, 118], [84, 118], [404, 120], [160, 104], [320, 104], [120, 166], [360, 166], [300, 104]] };
 const cvE = (i) => WD && WD.ents.find((e) => e.id === i);
 function cvMove(i, x, y, fd) {
   const e = cvE(i);
@@ -403,7 +406,7 @@ function cvMundo() {
           dir: p0[1],
           fixed: 1,
           wander: safe ? 1 : 0,
-          zone: [Math.max(0, tx - 1), Math.max(3, ty - 1), Math.min(19, tx + 1), Math.min(9, ty)],
+          zone: [Math.max(0, tx - 1), Math.max(6, ty - 1), Math.min(29, tx + 1), Math.min(16, ty)],
           emo: () => cvEmo(i),
           label: () => cvLbl(i),
           use: () => cvFala(i),
@@ -412,15 +415,19 @@ function cvMundo() {
     });
   world({
     kind: "cv20",
-    rows: 10,
-    camTop: 0,
-    bg: cvBg,
+    cols: 30,
+    rows: 17,
+    fit: 1,
+    spd: 88,
+    bg: u16Bg,
     fx: cvFx,
+    top: u16Top,
     ents,
     props: [
-      { x: 252, y: 60, w: 60, h: 44, rr: 12, label: "🍸 Ficar no bar, de olho em tudo", use: () => cvBar() },
-      { x: 10, y: 44, w: 30, h: 10, rr: 12, label: "🎤 Porta do palco: encerrar o camarim", use: () => cvFim() },
+      { x: 20, y: 74, w: 100, h: 34, rr: 14, label: "🍸 Ficar no bar, de olho em tudo", use: () => cvBar() },
+      { x: 434, y: 18, w: 34, h: 62, rr: 13, label: "🎤 Ir para o palco: encerrar a deliberação", use: () => cvFim() },
     ],
+    pad: 1,
     btn: 1,
     hint: () => (cvMeOn() ? "Ande até uma queen e aperte E para conversar · conversas em particular só se ouvem de perto" : "Você assiste ao camarim de longe"),
   });
@@ -441,88 +448,11 @@ function cvLbl(i) {
 }
 
 // ---------- cenário ----------
-function cvBg(X, W) {
-  F(X, 0, 0, 320, 160, "#24050f");
-  for (let y = 56; y < 160; y += 16) for (let x = ((y / 16) % 2) * 16; x < 320; x += 32) F(X, x, y, 16, 16, "#2c0814");
-  // parede de veludo
-  for (let x = 0; x < 320; x += 8) {
-    F(X, x, 0, 8, 56, x % 16 ? "#5a0a1e" : "#4a0618");
-    F(X, x + (x % 16 ? 6 : 1), 0, 1, 56, x % 16 ? "#6e1428" : "#3a0412");
-  }
-  F(X, 0, 54, 320, 3, "#c8a030");
-  F(X, 0, 57, 320, 2, "#5a3a10");
-  // três espelhos de camarim com lâmpadas
-  [44, 128, 212].forEach((mx) => {
-    F(X, mx - 2, 14, 68, 30, "#8a6a10");
-    F(X, mx, 16, 64, 26, "#c8a030");
-    F(X, mx + 3, 19, 58, 20, "#2a1a3a");
-    F(X, mx + 3, 19, 58, 2, "#4a3a6a");
-    for (let k = 0; k < 6; k++) F(X, mx + 8 + k * 9 - k, 37 - k * 3, 6, 1, "#5a4a8a");
-    for (let k = 0; k < 7; k++) {
-      F(X, mx + 2 + k * 10, 12, 3, 3, "#ffe9a0");
-      F(X, mx + 2 + k * 10, 43, 3, 3, "#ffe9a0");
-    }
-    // bancada
-    F(X, mx - 6, 44, 76, 9, "#6b2a1a");
-    F(X, mx - 6, 44, 76, 2, "#b0601a");
-    F(X, mx + 6, 40, 3, 5, "#ff2d55");
-    F(X, mx + 6, 39, 3, 1, "#ffd6e0");
-    F(X, mx + 14, 41, 5, 4, "#c38bff");
-    F(X, mx + 48, 40, 4, 5, "#7ae0ff");
-    F(X, mx + 55, 42, 6, 3, "#ffd24a");
-  });
-  W.block(0, 0, 20, 3);
-  // porta do palco
-  F(X, 10, 16, 30, 38, "#140208");
-  F(X, 12, 18, 26, 36, "#3a0a18");
-  F(X, 33, 36, 2, 3, "#ffd24a");
-  F(X, 14, 8, 22, 7, "#140208");
-  F(X, 15, 9, 20, 5, "#ff2d55");
-  // tapete redondo
-  F(X, 96, 112, 128, 40, "#4a0c22");
-  F(X, 104, 108, 112, 48, "#4a0c22");
-  F(X, 100, 116, 120, 32, "#5e1430");
-  for (let x = 108; x < 212; x += 8) F(X, x, 131, 4, 1, "#c8a030");
-  // sofá de veludo
-  F(X, 108, 80, 104, 14, "#7a0c2a");
-  F(X, 108, 80, 104, 2, "#b02044");
-  F(X, 104, 88, 112, 14, "#a8163a");
-  F(X, 104, 88, 112, 2, "#d0305a");
-  F(X, 100, 82, 8, 22, "#7a0c2a");
-  F(X, 212, 82, 8, 22, "#7a0c2a");
-  for (let x = 118; x < 208; x += 22) F(X, x, 83, 2, 2, "#ffd24a");
-  F(X, 104, 102, 112, 2, "#3a0412");
-  W.block(6, 5, 8, 1);
-  // mesinha com champanhe
-  F(X, 150, 108, 20, 6, "#c8a030");
-  F(X, 156, 100, 8, 9, "#e8f4ff");
-  F(X, 158, 96, 2, 5, "#2a6a3a");
-  F(X, 162, 97, 2, 4, "#2a6a3a");
-  // bar
-  F(X, 256, 62, 56, 6, "#140208");
-  for (let k = 0; k < 7; k++) {
-    const c = ["#3ddc97", "#ffd24a", "#ff2bd6", "#7ae0ff", "#ff7a00", "#c38bff", "#ffffff"][k];
-    F(X, 260 + k * 7, 26, 4, 10, c);
-    F(X, 261 + k * 7, 23, 2, 3, c);
-  }
-  F(X, 256, 36, 56, 3, "#6b2a1a");
-  F(X, 256, 72, 56, 30, "#3a1a10");
-  F(X, 256, 70, 56, 4, "#8a5a3a");
-  for (let x = 260; x < 312; x += 10) F(X, x, 78, 1, 22, "#2a0f08");
-  F(X, 270, 64, 3, 6, "#ffd6e0");
-  F(X, 290, 63, 4, 7, "#e8f4ff");
-  W.block(16, 4, 4, 2);
-  // pufes
-  [[40, 150], [292, 112]].forEach(([x, y]) => {
-    F(X, x - 8, y - 6, 16, 9, "#c01f5a");
-    F(X, x - 8, y - 6, 16, 2, "#ff6fae");
-  });
-}
+// 23.x: a deliberação acontece nos próprios Bastidores (sala16.js). Antes era um mapa só dela, o Camarim Vermelho;
+// agora é uma sala só para a noite inteira, como no programa: o Untucked é onde se decide quem vai para o batom.
 function cvFx(X, t, W) {
-  if (typeof ntext == "function") ntext(X, "CAMARIM VERMELHO", 160, 10, 5, "#ffb0c8", "#ff2d55");
-  [44, 128, 212].forEach((mx, k) => glow(X, mx + 32, 28, 40, "#ffe9a0", 0.16 + 0.04 * Math.sin(t * 2.3 + k)));
-  glow(X, 160, 110, 70, "#ff2d55", 0.12);
-  glow(X, 284, 40, 30, "#c38bff", 0.14 + 0.05 * Math.sin(t * 1.7));
+  if (typeof u16Fx == "function") u16Fx(X, t, W);
+  glow(X, 240, 232, 70, "#ffd24a", 0.1 + 0.03 * Math.sin(t * 1.9)); // as duas com o batom ficam no meio da sala
   // silêncio e tensão: a sala escurece e só as duas ficam na luz
   if (W.spot && W.t < W.spot.u) {
     const a = Math.min(1, (W.spot.u - W.t) * 2, (W.t - W.spot.s) * 3);
@@ -673,7 +603,7 @@ function cvAuto() {
     cvT(() => cvAuto(), 1200);
     return 0;
   }
-  if ((c.nb || 0) >= 4) return 0; // no máximo 4 cenas das outras por noite
+  if ((c.nb || 0) >= 6) return 0; // no máximo 6 cenas das outras por noite (23.x: eram 4; a deliberação é o coração do episódio)
   const L = cvCands();
   if (!L.length) return 0;
   let r = Math.random() * L.reduce((a, x) => a + x.w, 0),
@@ -1145,7 +1075,7 @@ function cvPainel() {
   if (!c || c.fim || !A) return;
   let box = A.querySelector(".cv-p");
   if (!box) {
-    A.innerHTML = `<div class="cv-p"><div class=cv-hd><b>🥂 Camarim Vermelho</b><span class=cv-who>💄 ${c.w.map((i) => (i === S.me ? "Você" : cvN(i))).join(" e ")} · 😰 ${c.b.map((i) => (i === S.me ? "Você" : cvN(i))).join(" e ")}</span><span class=cv-cnt></span></div><div class=cv-mid></div><div class="c cv-bt"></div></div>`;
+    A.innerHTML = `<div class="cv-p"><div class=cv-hd><b>🍷 Bastidores · deliberação</b><span class=cv-who>💄 ${c.w.map((i) => (i === S.me ? "Você" : cvN(i))).join(" e ")} · 😰 ${c.b.map((i) => (i === S.me ? "Você" : cvN(i))).join(" e ")}</span><span class=cv-cnt></span></div><div class=cv-mid></div><div class="c cv-bt"></div></div>`;
     box = A.querySelector(".cv-p");
   }
   const put = (sel, h) => {
@@ -1430,3 +1360,5 @@ function cvTest(k) {
   if (k == "pesos" && S.bt) return S.ls.map((w) => S.bt.map((x) => `${cvN(w)}→${cvN(x)}: ${cvWhy(w, x, S.bt).s.toFixed(1)} ${cvWhy(w, x, S.bt).r.join(",")}`).join(" | ")).join("\n");
   return "cvTest('estado') · cvTest('pesos')";
 }
+if (typeof SCNL != "undefined") SCNL.cv20 = "BASTIDORES";
+if (typeof MUSK != "undefined" && MUSK.unt16) MUSK.cv20 = MUSK.unt16;

@@ -105,7 +105,13 @@ function l17Reage(bom) {
     e = l17E(i);
   e.em17 = bom ? P(["😱", "🤩", "👏"]) : P(["😬", "🫣"]);
   e.jy17 = bom ? 1 : 0;
-  say(i, bom ? P(["VAI, AMIGA!", "GENTE!", "Ela não fez isso!", "Eu estou GRITANDO!"]) : P(["Ai…", "Segura!", "Não para, não para!"]), 1);
+  // 23.x: no All Stars quem está em risco assiste ao próprio destino; ela torce por quem prometeu salvá-la
+  if (S.as && (S.bt || []).includes(i) && !L.p.includes(i)) {
+    const pm = typeof cvPmAb == "function" ? cvPmAb((m) => m.pa === i && m.k == "salvar" && m.ep === S.ep && L.p.includes(m.de))[0] : null;
+    e.em17 = pm ? "🙏" : P(["😰", "🙏", "🫣"]);
+    e.jy17 = 0;
+    say(i, pm ? P([`Vai, ${l17N(pm.de)}! Lembra do que você me disse!`, `Vai, ${l17N(pm.de)}, vai!`]) : P(["Meu destino está dançando ali.", "Eu nem sei para quem torcer.", "Não consigo respirar."]), 1);
+  } else say(i, bom ? P(["VAI, AMIGA!", "GENTE!", "Ela não fez isso!", "Eu estou GRITANDO!"]) : P(["Ai…", "Segura!", "Não para, não para!"]), 1);
   setTimeout(() => ((e.em17 = ""), (e.jy17 = 0)), 2600);
 }
 const l17Hold = (k, i, d) => {
@@ -403,7 +409,9 @@ function l17Show(st, rows, ttl) {
         j5Hold("wide", null, null, 1.2);
         ap(el, `<div class="pan pop l17-mu"><p>${l17Entre(a, b)}</p><b>🎵 ${L.tk.name}</b></div>`);
         const o = S.qs.filter((x) => !L.p.includes(x));
-        if (o.length) say(P(o), P(["Eu não consigo olhar.", "Boa sorte, meninas!", "Minhas unhas já eram.", "Começa logo, eu vou infartar!"]), 600);
+        const br = S.as ? o.filter((x) => (S.bt || []).includes(x)) : [];
+        if (br.length) say(P(br), P(["Eu tô assistindo o meu destino subir no palco.", "Uma delas vai escrever o meu nome. Ou não.", "Ninguém fala comigo agora."]), 600);
+        else if (o.length) say(P(o), P(["Eu não consigo olhar.", "Boa sorte, meninas!", "Minhas unhas já eram.", "Começa logo, eu vou infartar!"]), 600);
       },
       { auto: 1 },
     ],
