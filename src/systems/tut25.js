@@ -123,7 +123,8 @@ function t25Passos(k, vk) {
   return TUT25[vk] || TUT25[k] || null;
 }
 function t25Abre(k, vk, fim, forca) {
-  const P = t25Passos(k, vk);
+  let P = t25Passos(k, vk);
+  if (P && typeof pr35Passo == "function") P = pr35Passo(P); // 35.0: diz quanto a queen ensaiou
   if (!P || typeof ed21Coach != "function") return fim && fim(), false;
   // marcador escondido no #m: wblk() fica verdadeiro e todo jogo pausa enquanto o tutorial está aberto
   const m = document.getElementById("m"),

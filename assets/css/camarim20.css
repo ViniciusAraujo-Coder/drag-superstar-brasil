@@ -46,3 +46,12 @@
 #game #app .cv-dh p { margin: 0; font-size: 19px; }
 #game #app .cv-d { padding: 6px 10px; }
 #game #app details.l17-r > summary { cursor: pointer; font-size: 19px; color: #ffd24a; }
+/* 23.x · a conversa do Camarim no mesmo formato dos Bastidores (retrato grande, fala em destaque, opções com a explicação embaixo) */
+#game[data-mode="dock"] #app:not(:empty):has(.cv-u) { width: min(980px, calc(100% - 20px)); max-height: 48%; }
+#game #app .cv-mid:has(.cv-u) { height: auto; min-height: 168px; overflow: visible; }
+#game #app .cv-u { padding: 4px 2px 0; }
+#game #app .cv-u .u16-o:not(.um) { grid-template-columns: 1fr 1fr; }
+#game #app .cv-u .u16-o:not(.um) .btn { display: block; text-align: left; }
+#game #app .cv-u .u16-o:not(.um) .btn:last-child:nth-child(odd) { grid-column: 1 / -1; }
+#game #app .cv-u .u16-o:not(.um) .btn small { display: block; margin-top: 2px; }
+#game #app .cv-u .cv-eu { margin: 0 0 4px; font-size: 19px; color: #cdb8ec; font-style: italic; }

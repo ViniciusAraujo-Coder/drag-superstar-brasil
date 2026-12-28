@@ -47,6 +47,16 @@ Por isso a ordem importa e **os módulos da 3.0 e 3.1 vêm por último**. A aber
 | 7 | `src/modes/madame.js` | Modo Madame Lantejoula (sandbox de jurada) |
 | 8 | `src/systems/settings.js` | Configurações (`CFG`), pausa, avisos (`toast`), atalho Esc |
 | 9 | `src/systems/audio.js` | Mixer (música/efeitos/mestre), compressor, eco, efeitos (`sfx`) e trilha por cena |
+| 9c | `src/systems/chegada32.js` | Promo de looks e entrada em confessionário: frases por habilidade e temperamento (`CH33`), 17 cenários (`CF33`), tela pequena ampliada (`tela33`), retrato sem fundo (`ret33`) e a escolha da jogadora |
+| 9d | `src/systems/votos33.js` | Cenas de voto: elenco (`vt33Casa`), Miss Simpatia (`vt33Queridinha`), eliminadas (`vt33Juri`) e placas dos jurados (`shJurados33`) |
+| 9e | `src/games/palco33.js` (antes da trilha) | Motor comum `p33` (`pede`, `segura`, `batida`, `diz`, `acaba`) e as provas `veneno7` (só mini), `comercial7`, `marca7` e `fantoche33` (só mini). Também esconde a barra durante as provas (classe `jogo33`) |
+| 9e.1 | `src/games/imita34.js` | Show de Imitações (`comedia7`, variante imita). Cada famosa é um objeto de `IM34`: nome, roupa, bordão, respostas (`r`), trejeito (`m`) e adereços (`v`, `p`). No fim do arquivo, `SO_MAXI` tira dos minis as provas que só cabem como maxi |
+| 9e.2 | `src/games/humor35.js` | `roast7` (ficha, piada, desvio, gancho) e `cozinha7` (cinco tarefas em `CZ`). Piadas do roast em `RO35`: por temperamento, peruca e placar |
+| 9e.3 | `src/systems/equilibrio35.js` | Áreas (`EQ35.cat`) e pesos (`EQ35.w`) das provas principais; regras do sorteio por cima de `provas21.js`. `eq35Ver()` mostra a temporada |
+| 9e.4 | `src/systems/preparo35.js` (depois de todos os jogos) | `pr35()` soma o preparo em `skf`/`h7Sk`; `nerv35(k)` decide obstáculos e "deu branco". Só vale com `o.maxi` |
+| 9e.5 | `src/systems/reencontro38.js` (depois de preparo35) | Abertura do All Stars com histórico. `re38Marca` grava `q.re38` antes de `hof()` (provas vencidas `wt`, episódio de saída `sai`, crônica `ev` com o nome e a chave da outra queen). `re38Ficha(i)` monta a carreira só com o registrado (Hall, `re38`, `f19Fr`) e o perfil (coroa, vice, final, expulsa, injusta, veterana, cedo, meio). `re38Laco(a,b)`: mandou, mandada, coroaA/B, riv, rom, ali, final, mesma (crônica, mesma temporada, `dsb_rel`, rivais da franquia). Falas em `RE38P` (passado), `RE38M` (motivo), `RE38PAR` (conversa), `RE38R` (reação), por temperamento ou tom; `re38Pega` não repete na abertura e guarda as usadas por queen em `dsb_re38`. Cenas: `re38Retro` (bloco `rt` de `shEntra33`), `shReage38`, `shPar38`; `re38Abre` substitui `cineOpen` só com `S.as` e alguma veterana com ficha |
+| 9f | `assets/css/reality33.css` (último CSS) | Moldura dos quadros (`--luz33`, `--cetim33`, `--tacha33`) e a faixa das provas novas |
+| 9b | `src/systems/trilha31.js` (carrega por último) | As 24 músicas (`T31`: acordes, melodias, arranjo) e a banda que as toca (`mStep`) |
 | 10 | `src/render/fx.js` | Pós-processamento: luz, vinheta, tremor, clarões, cortinas de transição |
 | 11 | `src/systems/narrative.js` | Confessionário e narrativa da temporada |
 | 12 | `src/systems/progress.js` | Conquistas e talismãs |

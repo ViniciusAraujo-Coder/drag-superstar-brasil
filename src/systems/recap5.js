@@ -924,6 +924,24 @@ const D5H = {
   as: ["A vencedora do Legado escreveu um nome no batom. Quando eu apagar a luz, ele será revelado.", "Um nome foi escrito no batom. Apaguem a luz."],
   dd: ["Quando eu apagar a luz, vocês vão saber o que eu decidi. E talvez não seja o que esperam.", "Hoje eu não vou seguir o roteiro. Apaguem a luz.", "Eu olhei para as duas por muito tempo. Agora… apaguem a luz."],
 };
+// a música conta a eliminação: suspense → silêncio total no blecaute → a balada entra depois do nome.
+// d5Mus() cala; d5Mus("ballad") volta com a faixa. Pular a cena não quebra: a tela seguinte pede a música dela (auScene)
+function d5Mus(k) {
+  try {
+    if (!k) return AU.cur && mStop();
+    AU.want = k;
+    if (MUS && !MUTE && AU.cur != k) mPlay(k);
+  } catch (e) {}
+}
+// a faixa entra junto com o plano
+const d5Com = (sh, k) => {
+  const i0 = sh.init;
+  sh.init = function () {
+    d5Mus(k);
+    return i0 && i0.apply(this, arguments);
+  };
+  return sh;
+};
 // TENSÃO: o palco, as duas lado a lado, cortes de uma para a outra e o coração acelerando
 function shE5Tension(a, b) {
   const D = 3.3,
@@ -1013,9 +1031,9 @@ function shE5Host(line) {
     },
   };
 }
-// APAGA A LUZ: as luzes caem uma a uma; blecaute total e só o coração
+// APAGA A LUZ: as luzes caem uma a uma; blecaute total, sem música, e só o coração, cada vez mais devagar
 function shE5Black(a, b) {
-  const D = 2.5,
+  const D = 3,
     off = [0.6, 0.85, 1.1];
   return {
     lab: "Apaga a luz",
@@ -1031,6 +1049,7 @@ function shE5Black(a, b) {
         f = d4Foot(L),
         [xa, xb] = d5X2(L);
       off.forEach((o, k) => cAt(sh, "o" + k, t, o) && cSfx("lamp"));
+      if (cAt(sh, "mudo", t, off[2])) d5Mus();
       if (t >= off[2]) {
         X.fillStyle = "#000";
         X.fillRect(-L.W, -L.b, L.W * 3, L.b * 3);
@@ -1040,7 +1059,7 @@ function shE5Black(a, b) {
         cSpr(X, a, 0, 20, xa, f, s, 1, 0, 1, t < off[0] ? 0 : 0.85);
         cSpr(X, b, 0, 21, xb, f, s, 1, 0, 1, t < off[1] ? 0 : 0.85);
       }
-      sh._last = d4Beats(sh, t, [1.45, 1.95]);
+      sh._last = d4Beats(sh, t, [1.45, 2, 2.7]);
     },
     ui(X, t, L, sh) {
       if (t < off[2] + 0.3) {
@@ -1053,6 +1072,45 @@ function shE5Black(a, b) {
     },
   };
 }
+// 23.x · ALL STARS: o resultado do Lip Sync pelo Legado. As duas ficam na luz (as duas venceram a semana);
+// a vencedora ganha o holofote dourado e o batom, a outra fica com a luz rosa de Top 2. Ninguém apaga aqui.
+function shAsLegado(w, o) {
+  const tW = 1.1,
+    D = 4.6;
+  return {
+    lab: "Lip Sync pelo Legado",
+    d: D,
+    jump: tW + 0.4,
+    init: () => cSfx("roll"),
+    bg(X, t, L) {
+      cBgStage(X, t, L);
+      X.fillStyle = "rgba(0,0,0,0.55)";
+      X.fillRect(-L.W, -L.b, L.W * 3, L.b * 3);
+    },
+    draw(X, t, L, sh) {
+      const s = d4FS(L),
+        f = d4Foot(L),
+        [xa, xb] = d5X2(L);
+      cCone(X, xa, -20, f + 4, 70 * s, t >= tW ? "#ffd24a" : "#ffffff", t >= tW ? 0.5 : 0.32);
+      cCone(X, xb, -20, f + 4, 64 * s, t >= tW ? "#ff6fae" : "#ffffff", 0.32);
+      cSpr(X, w, 0, t > tW + 0.2 ? cPose(w) : 20, xa, f, s, 1, 0, 1, 0);
+      cSpr(X, o, 0, 20, xb, f, s, 1, 0, 1, 0);
+      if (cAt(sh, "w", t, tW)) {
+        cSfx("win");
+        CINE.fl = 0.3;
+        cPart("conf", 50, xa, L.h * 0.1, { w: L.W * 0.16 });
+      }
+    },
+    ui(X, t, L) {
+      const ty = L.h * 0.14,
+        [xa, xb] = d5X2(L);
+      cStamp(X, L, t, 0.2, "QUEM VENCEU O LIP SYNC PELO LEGADO?", L.W / 2, ty, "#ffffff", L.fs(L.land ? 34 : 24));
+      cStamp(X, L, t, tW + 0.1, `💄 ${cNm(w)}`, L.W / 2, ty + L.fs(L.land ? 52 : 40), "#ffd24a", L.fs(L.land ? 48 : 34));
+      cStamp(X, L, t, tW + 0.6, "ganha o batom e escolhe quem sai", L.W / 2, ty + L.fs(L.land ? 92 : 72), "#ffe9a8", L.fs(L.land ? 24 : 18));
+      cStamp(X, L, t, tW + 1.1, `${d5N1(o).toUpperCase()} · TOP 2 DA SEMANA`, L.W / 2, L.land ? L.h * 0.9 : L.h * 0.8, "#ff6fae", L.fs(L.land ? 30 : 22));
+    },
+  };
+}
 // REVELAÇÃO: no escuro, um holofote acende em quem fica; depois, uma luz fria e fraca em quem sai
 function shE5Reveal(w, l, a, b, as) {
   const tW = 0.8,
@@ -1062,7 +1120,7 @@ function shE5Reveal(w, l, a, b, as) {
     lab: "A revelação",
     d: D,
     jump: tL + 0.6,
-    init() {},
+    init: () => d5Mus(), // quem adiantou o blecaute também chega aqui em silêncio
     cam(t, L) {
       const [xa, xb] = d5X2(L),
         xw = w === a ? xa : xb,
@@ -1101,6 +1159,7 @@ function shE5Reveal(w, l, a, b, as) {
       }
       if (cAt(sh, "c", t, tW + 0.25)) cPart(as ? "spark" : "conf", as ? 20 : 60, xw, L.h * 0.1, { w: L.W * 0.18 });
       if (cAt(sh, "l", t, tL)) cSfx("bottom");
+      if (cAt(sh, "m", t, tL + 0.9)) d5Mus("ballad");
       if (t > tL && Math.random() < 0.08) cPart("dust", 1, xl + R(-14, 14) * s, f - R(10, 60) * s);
     },
     ui(X, t, L) {
@@ -1493,16 +1552,24 @@ function d5ElimShots(w, l, t) {
         D4.inj.post = [];
       }
       out.push(d5ElimFb("pair", a, b), shE5Tension(a, b), shE5Host(P(D5H.dd)), shE5Black(a, b), shStage(a, b, t));
-      if (t == "ds") out.push(shGold(a, b));
-      else out.push(shRx(cineGoneRx(a, b), "Na Werk Room…", "AS DUAS?!", "#b9b3c9"), shExit2(a, b));
+      if (t == "ds") out.push(d5Com(shGold(a, b), "dsave"));
+      else out.push(d5Com(shRx(cineGoneRx(a, b), "Na Werk Room…", "AS DUAS?!", "#b9b3c9"), "dx"), shExit2(a, b));
     } else if (l != null && Q[l] && Q[w]) {
-      const as = t == "as",
-        pa = as ? w : a,
-        pb = as ? l : b;
-      if (!as) out.push(d5ElimFb("pair", a, b), shE5Tension(a, b));
-      out.push(shE5Host(P(as ? D5H.as : D5H.n)), shE5Black(pa, pb), shE5Reveal(w, l, pa, pb, as));
+      const as = t == "as";
+      if (!as) out.push(d5ElimFb("pair", a, b), shE5Tension(a, b), shE5Host(P(D5H.n)), shE5Black(a, b), shE5Reveal(w, l, a, b, false));
+      else {
+        // 23.x · All Stars: as duas do lip sync venceram a semana. Primeiro a vencedora do Legado ganha o batom
+        // (a outra continua iluminada, como Top 2); depois o blecaute é das DUAS EM RISCO, e a luz só apaga
+        // para quem teve o nome escrito no batom.
+        const o = ls.length == 2 ? ls.find((i) => i !== w) : null,
+          bt = ((S && S.bt) || []).filter((i) => i != null && Q[i]),
+          fica = bt.find((i) => i !== l),
+          [pa, pb] = fica != null ? (bt.indexOf(l) < bt.indexOf(fica) ? [l, fica] : [fica, l]) : [w, l];
+        if (o != null && Q[o]) out.push(shAsLegado(w, o));
+        out.push(shE5Host(P(D5H.as)), shE5Black(pa, pb), shE5Reveal(fica != null ? fica : w, l, pa, pb, true));
+      }
       out.push(d5ElimFb("ally", w) || d5ElimFb("bond", l));
-      out.push(shRx(cineGoneRx(l), "Na Werk Room…", "Apagou a luz…", "#ff2d55"), shE5Track(l), shE5Exit(l, d5ExitStyle(l, w), w));
+      out.push(d5Com(shRx(cineGoneRx(l), "Na Werk Room…", "Apagou a luz…", "#ff2d55"), "ballad"), shE5Track(l), shE5Exit(l, d5ExitStyle(l, w), w));
     }
   } catch (e) {
     console.error("[recap] eliminação", e);

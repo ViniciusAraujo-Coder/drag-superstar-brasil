@@ -135,7 +135,7 @@ ${it("🕹️", "Fliperama", "Treinar um minijogo · 1 ação", walk("/Fliperama
 <section class=g9m-c style="--c:#3a9aff"><h3>📊 INFORMAÇÕES</h3><p class=g9m-next>Ler não gasta ações.</p><ul>
 ${it("📊", "Desempenho", "talentos, energia e semanas", "g9MapClose();tabO('des')", "Abrir")}
 ${it("👥", "Amizades", "como cada queen se sente com você", "g9MapClose();tabO('ami')", "Abrir")}
-${it("🧭", "Trajetórias", "como cada concorrente vem indo", "g9MapClose();tabO('tra')", "Abrir")}
+${it("🏆", "Ranking", "a colocação de cada queen, episódio a episódio", "g9MapClose();tabO('tra')", "Abrir")}
 ${it("📋", "Acordos", "alianças, uniões e pactos", "g9MapClose();tabO('aco')", "Abrir")}
 ${it("📖", "Guia da Tina", "rever qualquer explicação, treinar e consultar as regras", "g9MapClose();g9Guia(0)", "Abrir")}
 </ul></section></div></div>`;

@@ -522,10 +522,7 @@ function t18Cartas(cb) {
   if (S.ep === T.de) F.push(t18CartaRegra, t18CartaObj);
   if (T.nov.length && !(S.ep === T.de && T.rg == "segredo" && T.nov.length < 2))
     F.push((n) => t18Carta({ c: T18R[T.rg].c, ic: "🗓️", sup: S.fn ? "Grande Final" : `Episódio ${S.ep + 1} · ${T18R[T.rg].n}`, tt: "O que mudou", li: T.nov.slice(0, 5), go: "Entendi ▸" }, n));
-  if (S.fn && T.vt)
-    F.push((n) =>
-      t18Carta({ c: T18R.juri.c, ic: "🗳️", sup: "As eliminadas decidem", tt: "Os votos", tx: ["Cada voto soma na nota da final."], li: T.vt.L.map(([x, f]) => ["💄", `${nm1(x)} votou em <b>${f === S.me ? "você" : nm1(f)}</b>.`]) }, n),
-    );
+  if (S.fn && T.vt) F.push((n) => vt33Juri(n)); // 33: cada voto é um momento (votos33.js)
   if (T.protEu === S.ep)
     F.push((n) =>
       t18Carta({ c: T18R.madrinha.c, ic: "🫶", sup: "Madrinha da semana", tt: "Quem você protege?", tx: ["Você venceu. Ela não vai ao lip sync esta semana, aconteça o que acontecer."], op: S.qs.filter((x) => x !== S.me).map((i) => [nm1(i), rl(i), () => ((T.prot = { ep: S.ep, i, por: S.me }), t18Rel(i, 90)), i]) }, n),

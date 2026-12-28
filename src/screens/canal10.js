@@ -798,7 +798,7 @@
     { n: "Jurados", c: "#2a7ad8", th: 3, l: "O que cada nota quer dizer", p: "Depois da passarela, cada queen recebe um resultado. Ele soma pontos e mexe na sua fama.", a: [[70, 1.5], [150, 2], [230, 1.5]],
       it: [["WIN", "Vitória", "A melhor da semana."], ["HIGH", "Destaque", "Entre as melhores."], ["SAFE", "Salva", "Passou sem susto."], ["LOW", "Alerta", "Salva por pouco."], ["BOTTOM", "Perigo", "Entre as piores: vai dublar."]] },
     { n: "Desempenho", c: "#2a7ad8", th: 3, l: "Seu histórico conta", p: "Cada colocação fica guardada. A trajetória pesa no lip sync, na vaga da final e na coroa.", a: [[70, 1.5], [150, 2], [230, 1.5]],
-      it: [["📊", "Onde ver", "📊 Desempenho, na barra de baixo."], ["📈", "Crescimento", "Quem melhora ao longo da temporada ganha pontos de crescimento."], ["💋", "Lip syncs", "Sobreviver a um lip sync também conta a seu favor."], ["📋", "Ficha", "Depois dos jurados, 📋 Ver minha ficha mostra de onde veio cada ponto."]] },
+      it: [["🏆", "Onde ver", "🏆 Ranking, na barra de baixo."], ["📈", "Crescimento", "Quem melhora ao longo da temporada ganha pontos de crescimento."], ["💋", "Lip syncs", "Sobreviver a um lip sync também conta a seu favor."], ["📋", "Ficha", "Depois dos jurados, 📋 Ver minha ficha mostra de onde veio cada ponto."]] },
     { n: "Eliminação", c: "#8a1ad8", th: 11, l: "Apaga a luz", p: "As duas piores fazem o Lip Sync de Sobrevivência. Quem vence a dublagem sempre fica.", a: [[100, 2], [200, 2]],
       it: [["💋", "Dublagem", "Siga o ritmo. Amigas torcem por você e isso ajuda."], ["🏳️", "Brilho Duplo", "Raro: as duas foram bem e ninguém sai."], ["💔", "Apagão Duplo", "Raro: nenhuma convenceu e as duas saem."], ["🎥", "Confessionário", "Depois, conte a sua versão. O tom muda sua fama e suas relações."], ["👀", "Saiu?", "Você pode assistir ao resto da temporada."], ["⭐", "All Stars", "As duas melhores dublam, e a vencedora decide quem sai."]] },
     { n: "Alianças", c: "#ff4fa8", th: 9, l: "Relacionamentos: amigas, rivais e segredos", p: "Cada queen tem amizade própria com você. Conversando, você descobre história, sonhos, medos e, com muita confiança, segredos.", a: [[110, 2], [190, 2]],
@@ -869,7 +869,7 @@
         ins && !S.spec && S.ph == "show"
           ? `<p class=sm>Durante o episódio o jogo não salva. Ele salva sozinho no começo de cada episódio e quando você salva na Werk Room.</p>`
           : ins && !S.spec
-            ? `<button class="btn big" onclick="save();toast('Temporada salva na fita ${S.slot}.','💾')">Salvar agora</button>`
+            ? `<button class="btn big" onclick="save();toast('Temporada salva.','💾')">Salvar agora</button>`
             : ""
       }${promo ? `<button class="btn ghost" onclick="optsClose();setTimeout(shwPromo,60)">Rever a promo da temporada</button>` : ""}${
         ins && !S.spec && S.ph == "show"

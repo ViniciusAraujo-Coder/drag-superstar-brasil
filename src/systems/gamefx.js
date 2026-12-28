@@ -693,7 +693,11 @@ function gfxInsDraw(dt) {
     const r = le0.apply(this, arguments);
     try {
       if (Q[w] && !(typeof ce == "function" && ce().f))
-        camInsert({ id: w, title: "SALVA PELO LIP SYNC!", sub: Q[w].n, fr: 33, part: "bust", dur: 2.4, col: "#ff2bd6", react: Q[l] ? [[l, "😭", "Não… não acredito."]] : [] });
+        camInsert(
+          S.as // 23.x: no All Stars ninguém é "salva" pelo lip sync; a vencedora ganha o batom e a outra continua Top 2
+            ? { id: w, title: "O BATOM É DELA!", sub: Q[w].n, fr: 33, part: "bust", dur: 2.4, col: "#ffd24a", react: Q[l] ? [[l, "👏", "Parabéns. A semana foi das duas."]] : [] }
+            : { id: w, title: "SALVA PELO LIP SYNC!", sub: Q[w].n, fr: 33, part: "bust", dur: 2.4, col: "#ff2bd6", react: Q[l] ? [[l, "😭", "Não… não acredito."]] : [] },
+        );
     } catch (err) {
       console.error(err);
     }

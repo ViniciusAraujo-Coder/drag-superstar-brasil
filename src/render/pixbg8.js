@@ -1331,7 +1331,7 @@ function pxCrown(X, x, y, sc, col, gem) {
     X.fillRect(Math.round(x + 3 * sc), Math.round(y + 3 * sc), sc, sc);
   }
 }
-const pxPromoT = () => /Promo|Como funciona|Capa/.test((typeof CINE != "undefined" && CINE.title) || "");
+const pxPromoT = () => /Promo|Como funciona|Capa/.test((typeof CINE != "undefined" && CINE.ttl) || "");
 // selo do canal na faixa preta de cima e letreiro correndo na de baixo
 function pxBug(X, L) {
   const lb = Math.round(L.h * 0.055 * cOut(CINE.in / 0.4));
@@ -1341,7 +1341,7 @@ function pxBug(X, L) {
     promo = pxPromoT(),
     ep = S && S.qs ? (typeof ce == "function" && ce() && ce().f ? "FINAL" : "EP " + ((S.ep || 0) + 1)) : "",
     lab = promo ? "ESTREIA" : "AO VIVO",
-    tag = (typeof snLbl == "function" && S && S.qs ? pxUp(snLbl()).replace("TEMPORADA ", "T") : "") + (ep && !promo ? " · " + ep : "");
+    tag = [S && S.qs && snN(S) != null ? pxUp(snLbl()).replace("TEMPORADA ", "T") : "", promo ? "" : ep].filter(Boolean).join(" · ");
   let x = L.W - 14;
   const w2 = pxTextW(tag, sc),
     w1 = pxTextW(lab, sc);
@@ -1359,33 +1359,7 @@ function pxBug(X, L) {
   x -= w1 + (promo ? 4 : 10) * sc + 8 * sc;
   pxCrown(X, x - 7 * sc, y, sc, "#ffd24a", "#ff2bd6");
   pxText(X, "DSB", x - 9 * sc, y + sc, "#ffd24a", sc, "right");
-  // letreiro de notícias (só no ar, fora da promo)
-  if (promo || !S || !S.qs) return;
-  const by = L.b + 50 - lb,
-    bh = L.H - by;
-  if (bh < 7 * sc + 4) return;
-  const tk = PXB.tick || (PXB.tick = pxTicker());
-  const tw = pxTextW(tk, sc) + 40 * sc,
-    off = (performance.now() / 1000) * 40 * sc,
-    maxW = L.W * 0.6;
-  X.save();
-  X.beginPath();
-  X.rect(12, by, maxW, bh);
-  X.clip();
-  X.fillStyle = "#ffd24a";
-  X.fillRect(12, by + Math.round((lb - 7 * sc) / 2), 3 * sc, 5 * sc);
-  for (let x0 = 12 + 6 * sc - (off % tw); x0 < maxW + 12; x0 += tw) pxText(X, tk, x0, by + Math.round((lb - 5 * sc) / 2), "#e9e6ff", sc);
-  X.restore();
-}
-function pxTicker() {
-  try {
-    const n = S.qs.length,
-      nm = S.qs.slice(0, 6).map((i) => pxUp(Q[i].n)),
-      out = [pxUp(typeof snLbl == "function" ? snLbl() : "TEMPORADA"), n + " QUEENS NA DISPUTA", "QUEM FICA E QUEM APAGA A LUZ?", "TORCIDA: " + nm.join(" · "), "FICA E BRILHA!"];
-    return out.join("   ●   ");
-  } catch (e) {
-    return "DRAG SUPERSTAR BRASIL   ●   FICA E BRILHA!";
-  }
+  // o letreiro de notícias saiu das cenas: competia com a fala (chegada32.js)
 }
 if (typeof cineDraw == "function") {
   const cd0 = cineDraw;
@@ -1403,14 +1377,6 @@ if (typeof cineDraw == "function") {
       }
     } catch (e) {}
     return r;
-  };
-}
-// a lista de nomes do letreiro muda a cada temporada
-if (typeof cinePlay == "function") {
-  const cp0 = cinePlay;
-  cinePlay = function () {
-    if (!CINE.on) PXB.tick = null;
-    return cp0.apply(this, arguments);
   };
 }
 

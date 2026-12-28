@@ -93,13 +93,263 @@ const partTxt=x=>`${snLbl(x)}: ${posTxt(x)}`;
 const hofLook=q=>q&&q.ul?{...q,o:{...(q.o||{}),...q.ul}}:q;
 const posShort=x=>(x.pl||'').includes('Venc')?'👑 Vencedora':(x.pl||'').includes('Expulsa')?'🚫 Expulsa':x.pos!=null&&x.pos!=='—'?x.pos+'º lugar':x.pl||'—';
 const tgTag=x=>`<span class="tg ${x.as?'as':'cl'}">${snTag(x)}${x.as?' ⭐':''}</span>`;
-allst=function(){INS=0;scene('title');gm('full');const G=hofQ(),L=Object.values(G).sort((a,b)=>b.crowns-a.crowns||b.wins-a.wins);SEL=SEL.filter(k=>typeof k=='string'&&G[k]);
- const card=g=>{const q=g.last,on=SEL.includes(g.k);return`<div class="asc${on?' on':''}" onclick="tgK('${g.k}')"><span class=asc-ck>✔</span>${av({...hofLook(q),id:900},84,g.crowns?1:0)}<b class=asc-n>${q.n}</b><div class=chips>${g.crowns?`<span class=chip>👑 ${g.crowns}</span>`:''}<span class=chip>⭐ ${g.wins} ${g.wins==1?'vitória':'vitórias'}</span><span class=chip>🎬 ${g.e.length}x</span></div><ul class=asl>${g.e.map(x=>`<li>${tgTag(x)}<span>${posShort(x)}</span></li>`).join('')}</ul><button class="btn sm ghost" onclick="event.stopPropagation();qHistV('${g.k}','allst')">📜 Histórico</button></div>`};
- const grp=[['👑 Campeãs',L.filter(g=>g.crowns)],['✨ Finalistas',L.filter(g=>!g.crowns&&g.e.some(x=>/Finalista/.test(x.pl||'')||(x.pos!=null&&x.pos<=4)))],['💄 Outras queens',[]]];grp[2][1]=L.filter(g=>!grp[0][1].includes(g)&&!grp[1][1].includes(g));
- A.innerHTML=`<h2>⭐ All Stars</h2><p class=sub>Escolha até 10 queens. As 2 melhores da semana disputam o lip sync e quem vence escolhe, com o batom, quem vai embora.</p>
- <div class=asbar><b>Elenco: ${SEL.length}/10</b><span class=asbar-av>${SEL.map(k=>G[k]?av({...hofLook(G[k].last),id:902},34):'').join('')}</span><span style=flex:1></span><button class="btn sm ghost" onclick=window.title()>Voltar</button><button class=btn ${SEL.length?'':'disabled'} onclick="asGo()">Começar ▶</button></div>
- ${grp.filter(x=>x[1].length).map(([t,l])=>`<h3 class=ash>${t} <span class=sm>(${l.length})</span></h3><div class=asgrid>${l.map(card).join('')}</div>`).join('')}`};
-const tgK=k=>{const i=SEL.indexOf(k);i<0?SEL.length<10&&SEL.push(k):SEL.splice(i,1);allst()};
+// 23.x · Hall da Fama do All Stars organizado: filtro por temporada e por perfil, ordem por temporada,
+// pedido do público, coroas ou vitórias. Cada cartão diz em uma linha por onde ela passou, o que venceu
+// e por que voltaria. Tudo sai do Hall (hofQ), das vitórias por prova gravadas (re38) e do pedido do público (a19Dem).
+const AS39 = { s: "all", p: "all", m: null };
+const as39Esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const as39Fim = (x) => !/Em disputa/.test(x.pl || "");
+const as39Venc = (x) => (x.pl || "").includes("Venc");
+const as39Exp = (x) => /Expulsa/.test(x.pl || "");
+const as39Fin = (x) => as39Venc(x) || /Finalista/.test(x.pl || "") || (x.pos != null && +x.pos <= 4);
+const as39Pl = (n, um, v) => `${n} ${n == 1 ? um : v}`;
+// tamanho de cada elenco guardado no Hall, para saber quem saiu cedo
+function as39Elenco() {
+  const n = {};
+  hofl().forEach((x) => (n[x.ss] = (n[x.ss] || 0) + 1));
+  return n;
+}
+// números de uma participação (ou da carreira): vitórias, tops e bottoms (vezes no lip sync de eliminação)
+function as39Num(es) {
+  const hr = es.flatMap((x) => x.hr || []),
+    tem = es.some((x) => (x.hr || []).some(Boolean));
+  return {
+    v: es.reduce((a, x) => a + (x.wins || 0), 0),
+    t: tem ? hr.filter((p) => p == "HIGH" || p == "TOP" || p == "TOP2").length : null,
+    b: tem ? hr.filter((p) => p == "BOTTOM" || p == "ELIM").length : null,
+  };
+}
+const as39NumH = (n) =>
+  `<div class=as39-nm><span><b>${n.v}</b>${n.v == 1 ? "vitória" : "vitórias"}</span><span><b>${n.t == null ? "–" : n.t}</b>${n.t == 1 ? "top" : "tops"}</span><span><b>${n.b == null ? "–" : n.b}</b>${n.b == 1 ? "bottom" : "bottoms"}</span></div>`;
+const AS39P = [
+  ["all", "Todas", () => 1],
+  ["coroa", "👑 Campeãs", (g) => g.crowns > 0],
+  ["final", "✨ Finalistas", (g) => !g.crowns && g.e.some(as39Fin)],
+  ["vet", "⭐ Veteranas de All Stars", (g) => g.e.some((x) => x.as)],
+  ["cedo", "🥀 Saíram cedo", (g, N) => !g.crowns && g.e.every((x) => !as39Fin(x)) && g.e.some((x) => !as39Exp(x) && x.pos != null && +x.pos >= (N[x.ss] || 10) - 2)],
+];
+// o motivo de voltar é o que o público mais destaca nela (a19Dem.mot), dito com os dados dela
+function as39Mot(d) {
+  const ac = (re) => d.st.find((x) => re.test(x));
+  return (
+    {
+      "Rivalidade": ac(/^Revanche/),
+      "Eliminação controversa": "Saiu cedo demais e quer justiça",
+      "Redenção": `Merecia mais que o ${d.pos}º lugar`,
+      "História inacabada": ac(/^Terminar/),
+      "Campeã querida": "A campeã que o público ama",
+      "Popularidade": "Uma das favoritas do público",
+      "Talento": "Talento de sobra para a coroa",
+      "Momentos marcantes": "Deixou momentos inesquecíveis",
+    }[d.mot] || d.st[0]
+  );
+}
+// 23.x · por que o público pede a volta dela: as razões do cálculo de pedido (a19Dem.parte), em ordem de peso,
+// cada uma dita com os dados do jogo (popularidade, colocação, rivais, história, momentos, como ela saiu)
+function as39PopRk(L) {
+  const r = {};
+  L.slice()
+    .sort((a, b) => b.pop - a.pop)
+    .forEach((d, i) => (r[d.k] = i + 1));
+  return r;
+}
+function as39Razoes(d, g, prk, max) {
+  if (!d) return [];
+  const pn = d.n.split(" ")[0],
+    E = (s) => as39Esc(s),
+    mom = d.mom.filter((m) => m.includes(d.n) || m.includes(pn)).slice(-1)[0] || d.mom.slice(-1)[0],
+    ult = g && g.e.slice().reverse().find((x) => x.re38),
+    out = ult && (ult.re38.ev || []).find((e) => (e.k == "elim" || e.k == "as") && e.eu == "a" && e.o && !e.cut),
+    saiu = out ? (out.k == "as" ? ` (foi escrita no batom por ${E(out.o.n.split(" ")[0])})` : ` (perdeu o lip sync para ${E(out.o.n.split(" ")[0])})`) : "",
+    wins = g ? g.wins : 0,
+    camp = g && g.e.filter(as39Venc),
+    R = {
+      "Popularidade": d.pop >= 55 && ["💗", "Popularidade", `${d.pop} de 100${prk && prk[d.k] ? ` (${prk[d.k] == 1 ? "a mais querida" : `a ${prk[d.k]}ª mais querida`} do Hall)` : ""}`],
+      "Eliminação controversa": d.inj >= 0.45 && ["⚖️", "Saída polêmica", `o público achou injusta a eliminação dela${saiu}`],
+      "Redenção": d.parte["Redenção"] > 0 && ["🔁", "Merecia mais", `nunca passou do ${d.pos}º lugar${wins ? `, mesmo com ${as39Pl(wins, "vitória", "vitórias")}` : ""}`],
+      "Momentos marcantes": d.mom.length > 0 && ["📺", "Momento marcante", mom ? `“${E(mom)}”` : "deixou cenas que o público lembra"],
+      "Rivalidade": d.riv.length > 0 && ["⚔️", "Rivalidade", `contas a acertar com ${E(d.riv[0])}${d.riv.length > 1 ? ` e mais ${d.riv.length - 1}` : ""}`],
+      "História inacabada": !!d.arc && ["📖", "História inacabada", `“${E(d.arc)}” ficou sem final`],
+      "Campeã querida": d.parte["Campeã querida"] > 0 && ["👑", "Campeã querida", `venceu ${camp && camp[0] ? snLbl(camp[0]) : "a temporada"} e o público quer ver de novo`],
+      "Talento": d.tal >= 58 && ["🎤", "Talento", `habilidades de quem briga pela coroa (média ${d.tal})`],
+    };
+  const peso = { ...d.parte, "Popularidade": Math.max(0, (d.pop - 50) * 0.6), "Talento": Math.max(0, (d.tal - 55) * 0.8) };
+  const L = Object.keys(R)
+    .filter((k) => R[k])
+    .sort((a, b) => (peso[b] || 0) - (peso[a] || 0))
+    .slice(0, max || 3)
+    .map((k) => R[k]);
+  // o que segura o pedido: quem já voltou ao All Stars perde um pouco do apelo de novidade (a19Dem: -5 por volta)
+  if (d.vezes > 0) L.push(["⏳", "Já voltou antes", `esteve em ${as39Pl(d.vezes, "All Stars", "All Stars")}, e parte do público quer ver caras novas`, "neg"]);
+  return L;
+}
+const as39Nivel = (v) => (v >= 85 ? "altíssimo" : v >= 70 ? "alto" : v >= 50 ? "médio" : "baixo");
+const as39Medidor = (d) => `<div class=as39-me><span>Pedido do público: <b>${as39Nivel(d.dem)}</b></span><span class=as39-br2><span style="width:${Math.max(4, Math.min(100, d.dem))}%"></span></span></div>`;
+const as39RazH = (L) => (L.length ? `<ul class=as39-rz>${L.map(([ic, t, x, neg]) => `<li${neg ? " class=neg" : ""}><i>${ic}</i><span><b>${t}:</b> ${x}</span></li>`).join("")}</ul>` : "");
+// a faixa do cartão: o melhor resultado da carreira dela
+function as39Faixa(g) {
+  const c = g.e.filter(as39Venc);
+  if (c.length) return ["ouro", c.length > 1 ? `👑 ${c.length}x campeã` : `👑 Campeã · ${snLbl(c[0])}`];
+  const f = g.e.filter((x) => !as39Exp(x) && x.pos != null).sort((a, b) => a.pos - b.pos)[0];
+  if (f) return [+f.pos <= 4 ? "rosa" : "lilas", `${f.pos}º lugar · ${snLbl(f)}`];
+  if (g.e.some(as39Exp)) return ["cinza", "🚫 Expulsa"];
+  return ["lilas", snLbl(g.e[0])];
+}
+const as39Res = (x) => (as39Venc(x) ? "👑 Campeã" : as39Exp(x) ? "🚫 Expulsa" : x.pos != null ? `${x.pos}º lugar` : /Finalista/.test(x.pl || "") ? "Finalista" : "Eliminada");
+function as39Cartao(g, D) {
+  const q = g.last,
+    on = SEL.includes(g.k),
+    d = D[g.k],
+    [fc, ft] = as39Faixa(g),
+    cheio = !on && SEL.length >= 10;
+  return `<article class="as39-c ${fc}${on ? " on" : ""}">
+  <div class=as39-fx>${ft}</div>${d && d.dem >= 75 ? `<span class=as39-q title="O público pede muito a volta dela">🔥 pedida</span>` : ""}
+  <div class=as39-av onclick="as39Ver('${g.k}')" title="Ver a história">${av({ ...hofLook(q), id: 900 }, 96, g.crowns ? 1 : 0)}</div>
+  <b class=as39-n>${as39Esc(q.n)}</b>
+  ${as39NumH(as39Num(g.e))}
+  <div class=as39-bt><button type=button class="as39-pk${on ? " on" : ""}" ${cheio ? "disabled" : ""} onclick="tgK('${g.k}')">${on ? "✔ No elenco" : cheio ? "Elenco cheio" : "+ Escolher"}</button><button type=button class=as39-hb onclick="as39Ver('${g.k}')">📖 História</button></div></article>`;
+}
+// ---------- a história dela, numa janela por cima da tela ----------
+function as39Ver(k) {
+  AS39.m = k;
+  const G = hofQ(),
+    g = G[k];
+  let m = document.getElementById("as39m");
+  if (!g) return m && m.remove();
+  if (!m) {
+    m = document.createElement("div");
+    m.id = "as39m";
+    m.onclick = (e) => e.target == m && as39Fecha();
+    document.body.appendChild(m);
+  }
+  let d = null;
+  try {
+    d = typeof a19Dem == "function" ? a19Dem().find((x) => x.k == k) : null;
+  } catch (e) {}
+  const q = g.last,
+    on = SEL.includes(k),
+    [fc, ft] = as39Faixa(g);
+  // relações guardadas entre temporadas (rivais, amigas, romance)
+  let rel = [];
+  try {
+    rel = Object.entries(relM())
+      .filter(([kk]) => kk.split("|").includes(k))
+      .map(([kk, e]) => [e.n[kk.split("|").find((x) => x != k)] || "?", e])
+      .filter(([, e]) => e.riv || e.qq || (e.rom || 0) >= 70 || e.r > 600 || e.r < 200)
+      .slice(0, 4)
+      .map(([n, e]) => {
+        const [ic, t] = relLab(e);
+        return `<span>${ic} ${t} de <b>${as39Esc(n)}</b></span>`;
+      });
+  } catch (e) {}
+  const temps = g.e
+    .slice()
+    .reverse()
+    .map((x) => {
+      const r = x.re38 || {},
+        out = (r.ev || []).find((e) => (e.k == "elim" || e.k == "as") && e.eu == "a" && e.o && !e.cut),
+        n = as39Num([x]),
+        linhas = [];
+      if ((r.wt || []).length) linhas.push(`🏆 Venceu ${r.wt.map((t) => `“${as39Esc(t)}”`).join(", ")}`);
+      if (out) linhas.push(out.k == "as" ? `💄 Saiu pelo batom de ${as39Esc(out.o.n)}` : `💡 Saiu no lip sync contra ${as39Esc(out.o.n)}`);
+      if ((x.aw || []).length) linhas.push(`🎖️ ${x.aw.map(as39Esc).join(" · ")}`);
+      const trilha = (x.hr || []).some(Boolean) ? `<div class=as39-tk>${x.hr.map((p, e) => (p ? `<i class="p-${p}" title="Episódio ${e + 1}: ${LB[p] || p}">${LB[p] || p}</i>` : "")).join("")}</div>` : "";
+      return `<li class="${as39Venc(x) ? "w" : ""}${x.as ? " as" : ""}"><header><b>${snLbl(x)}</b><span>${as39Res(x)}</span></header><p class=as39-mn>${as39Pl(n.v, "vitória", "vitórias")}${n.t != null ? ` · ${as39Pl(n.t, "top", "tops")} · ${as39Pl(n.b, "bottom", "bottoms")}` : ""}</p>${linhas.map((l) => `<p>${l}</p>`).join("")}${trilha}</li>`;
+    })
+    .join("");
+  m.innerHTML = `<div class="as39-md ${fc}" role=dialog aria-modal=true aria-label="História de ${as39Esc(q.n)}"><button class=as39-x onclick=as39Fecha() aria-label=Fechar>✕</button>
+  <div class=as39-mh>${av({ ...hofLook(q), id: 903 }, 110, g.crowns ? 1 : 0)}<div><span class=as39-fx>${ft}</span><h3>${as39Esc(q.n)}</h3>${q.c ? `<i>“${as39Esc(q.c)}”</i>` : ""}${as39NumH(as39Num(g.e))}</div></div>
+  ${d ? `<div class=as39-pq><b>Por que o público quer ela de volta</b>${as39Medidor(d)}${as39RazH(as39Razoes(d, g, as39PopRk(a19Dem()), 5)) || `<p>“${as39Esc(as39Mot(d))}”</p>`}</div>` : ""}
+  ${rel.length ? `<div class=as39-rl>${rel.join("")}</div>` : ""}
+  <ol class=as39-ts>${temps}</ol>
+  <div class=as39-ma><button class=btn ${!on && SEL.length >= 10 ? "disabled" : ""} onclick="tgK('${k}')">${on ? "✔ No elenco (tirar)" : "+ Escolher para o elenco"}</button></div></div>`;
+}
+function as39Fecha() {
+  AS39.m = null;
+  const m = document.getElementById("as39m");
+  m && m.remove();
+}
+window.addEventListener("keydown", (e) => e.key == "Escape" && AS39.m && (e.stopPropagation(), as39Fecha()), true);
+// elenco sugerido: as mais pedidas pelo público até completar 10
+function as39Sugere() {
+  try {
+    const G = hofQ();
+    a19Dem()
+      .filter((d) => G[d.k])
+      .forEach((d) => SEL.length < 10 && !SEL.includes(d.k) && SEL.push(d.k));
+  } catch (e) {}
+  allst();
+}
+allst = function () {
+  INS = 0;
+  scene("title");
+  gm("full");
+  const G = hofQ(),
+    N = as39Elenco(),
+    D = {};
+  let DL = [];
+  SEL = SEL.filter((k) => typeof k == "string" && G[k]);
+  try {
+    if (typeof a19Dem == "function") (DL = a19Dem().filter((d) => G[d.k])).forEach((d) => (D[d.k] = d));
+  } catch (e) {}
+  // temporadas terminadas, da mais nova para a mais antiga
+  const TS = {};
+  Object.values(G).forEach((g) => g.e.filter(as39Fim).forEach((x) => (TS[x.ss] = x)));
+  const temps = Object.values(TS).sort((a, b) => (b.ss || 0) - (a.ss || 0)),
+    campDe = (ss) => Object.values(G).find((g) => g.e.some((x) => x.ss == ss && as39Venc(x)));
+  if (AS39.s != "all" && !TS[AS39.s]) AS39.s = "all";
+  const pf = (AS39P.find((p) => p[0] == AS39.p) || AS39P[0])[2],
+    foco = AS39.s == "all" ? null : +AS39.s,
+    L = Object.values(G).filter((g) => pf(g, N) && (foco == null || g.e.some((x) => x.ss == foco))),
+    pos = (g, ss) => {
+      const x = g.e.find((y) => y.ss == ss);
+      return !x ? 99 : as39Venc(x) ? 0 : as39Exp(x) ? 98 : x.pos != null ? +x.pos : 50;
+    };
+  // sem filtro, cada queen aparece na temporada mais recente dela; com filtro, o elenco inteiro da temporada
+  const sec = foco != null ? temps.filter((t) => t.ss == foco) : temps;
+  let corpo = sec
+    .map((t) => {
+      const l = L.filter((g) => foco != null || g.e.filter(as39Fim).slice(-1)[0]?.ss == t.ss).sort((a, b) => pos(a, t.ss) - pos(b, t.ss));
+      if (!l.length) return "";
+      return `<section class=as39-s><h3 class="${t.as ? "as" : ""}"><i></i><span>${snLbl(t)}</span><i></i></h3><div class=as39-g>${l.map((g) => as39Cartao(g, D)).join("")}</div></section>`;
+    })
+    .join("");
+  if (!L.length) corpo = `<p class=as39-vz>Nenhuma queen por aqui. Tente outro filtro.</p>`;
+  const PRK = as39PopRk(DL),
+    sug = DL.slice(0, 6),
+    sugH =
+      sug.length && AS39.s == "all" && AS39.p == "all"
+        ? `<section class=as39-sg><header><div><h3>✨ O público quer ver de volta</h3><p>As queens mais pedidas e o motivo de cada pedido, pelo que aconteceu nas temporadas delas.</p></div><button type=button class=btn onclick=as39Sugere() ${SEL.length >= 10 ? "disabled" : ""}>Completar o elenco com as sugestões</button></header><div class=as39-sl>${sug
+            .map((d, n) => {
+              const on = SEL.includes(d.k),
+                g = G[d.k],
+                [fc, ft] = as39Faixa(g);
+              return `<article class="as39-si ${fc}${on ? " on" : ""}"><header><span class=as39-rk>${n + 1}º</span><span class=as39-sv onclick="as39Ver('${d.k}')" title="Ver a história">${av({ ...hofLook(g.last), id: 904 }, 56, d.crowns ? 1 : 0)}</span><div><b>${as39Esc(d.n)}</b><small>${ft}</small></div></header>${as39Medidor(d)}${as39RazH(as39Razoes(d, g, PRK, 3)) || `<p class=as39-rz0>“${as39Esc(as39Mot(d))}”</p>`}<div class=as39-bt><button type=button class="as39-pk${on ? " on" : ""}" onclick="tgK('${d.k}')" ${!on && SEL.length >= 10 ? "disabled" : ""}>${on ? "✔ No elenco" : "+ Escolher"}</button><button type=button class=as39-hb onclick="as39Ver('${d.k}')">📖 História</button></div></article>`;
+            })
+            .join("")}</div></section>`
+        : "";
+  const aba = (v, t, s) => `<button type=button class="as39-tab${AS39.s == v ? " on" : ""}" onclick="AS39.s='${v}';allst()"><b>${t}</b>${s ? `<small>${s}</small>` : ""}</button>`;
+  A.innerHTML = `<div class=as39><h2>⭐ All Stars</h2><p class=sub>Escolha até 10 queens. As 2 melhores da semana disputam o lip sync e quem vence escolhe, com o batom, quem vai embora.</p>
+  <div class=asbar><b>Elenco: ${SEL.length}/10</b><span class=asbar-av>${SEL.map((k) => (G[k] ? `<span onclick="tgK('${k}')" title="Tirar ${as39Esc(G[k].last.n)}">${av({ ...hofLook(G[k].last), id: 902 }, 34)}</span>` : "")).join("")}</span>${SEL.length ? `<button type=button class=as39-lp onclick="SEL=[];allst()">limpar</button>` : ""}<span style=flex:1></span><button class="btn sm ghost" onclick=window.title()>Voltar</button><button class=btn ${SEL.length ? "" : "disabled"} onclick="asGo()">Começar ▶</button></div>
+  ${sugH}
+  <nav class=as39-tabs>${aba("all", "Todas as temporadas", `${Object.keys(G).length} queens`)}${temps.map((t) => aba(t.ss, snLbl(t), campDe(t.ss) ? "👑 " + as39Esc(campDe(t.ss).last.n.split(" ")[0]) : "")).join("")}</nav>
+  <div class=as39-fl>${AS39P.map(([k, l]) => `<button type=button class="as39-f${AS39.p == k ? " on" : ""}" onclick="AS39.p='${k}';allst()">${l}</button>`).join("")}</div>
+  ${corpo}</div>`;
+  if (AS39.m) as39Ver(AS39.m);
+};
+// marcar/desmarcar sem a lista pular de volta para o topo
+const tgK = (k) => {
+  const i = SEL.indexOf(k);
+  i < 0 ? SEL.length < 10 && SEL.push(k) : SEL.splice(i, 1);
+  let el = A;
+  while (el && el.scrollHeight <= el.clientHeight + 1) el = el.parentElement;
+  const se = document.scrollingElement,
+    y = el ? el.scrollTop : 0,
+    y2 = se ? se.scrollTop : 0;
+  allst();
+  if (el) el.scrollTop = y;
+  if (se) se.scrollTop = y2;
+};
 function asGo(){const G=hofQ(),L=SEL.filter(k=>G[k]).map(k=>{const q={...G[k].last};delete q.hr;delete q.pos;delete q.aw;delete q.me;delete q.ul;q.uid=G[k].k.startsWith('n:')?G[k].k:q.uid;return q});SEL=[];pick(L,1)}
 function qHistV(k,back){gm('full');const g=hofQ()[k];if(!g)return back=='allst'?allst():hofV();const q=g.last;
  A.innerHTML=`<h2>📜 Histórico</h2><div class=hsthd>${av({...q,id:901},110,g.crowns?1:0)}<div class=hsthd-t><b class=asc-n style=font-size:26px>${q.n}</b><span class=sm>${q.p||''}</span>${q.c?`<i class=sm>“${q.c}”</i>`:''}<div class=chips style=justify-content:flex-start>${g.crowns?`<span class=chip>👑 ${g.crowns} ${g.crowns==1?'coroa':'coroas'}</span>`:''}<span class=chip>⭐ ${g.wins} ${g.wins==1?'vitória':'vitórias'}</span><span class=chip>🎬 ${g.e.length} ${g.e.length>1?'temporadas':'temporada'}</span></div></div></div>
@@ -117,6 +367,88 @@ const cvc=(k,d)=>{CQ.cv=CQ.cv||{};const n=k=='bd'?4:OP[k][1].length,cur=civO(CQ)
  A.insertAdjacentHTML('beforeend',`<div class=cvw><div class=cvp>${av({o:o},130)}<b class=asc-n>${b.nome||CQ.r}</b><span class=chip>${b.ident||''} · ${b.pron||''}</span><p class=sm>Assim ${CQ.n} aparece fora do drag: nas conversas, nos Bastidores e nas fichas. A pele é a mesma da queen; a identidade fica na aba Dados.</p><button class="btn sm ghost" onclick=cvr()>🎲 Voltar ao automático</button></div><div class=cvo>${CVK.map(([k])=>opt(k)).join('')}</div></div>`)}}
 
 try{document.head.insertAdjacentHTML('beforeend',`<style>
+.as39 .asbar-av>span{cursor:pointer}
+.as39-lp{font:inherit;font-size:16px;color:#c9b8e8;background:none;border:0;text-decoration:underline;cursor:pointer}
+.as39-sg{background:linear-gradient(135deg,#4a1076,#2a0845 60%);border:3px solid #000;box-shadow:0 0 0 2px var(--gd) inset,4px 4px 0 #000;padding:12px 14px;margin:6px 0 14px;text-align:left}
+.as39-sg>header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.as39-sg>header>div{flex:1;min-width:220px}
+.as39-sg h3{margin:0;color:var(--gd);font-size:14px;text-shadow:2px 2px 0 #000}
+.as39-sg header p{margin:4px 0 0;font-size:18px;color:#d9c8f5}
+.as39-sl{display:grid;grid-template-columns:repeat(auto-fill,minmax(350px,1fr));gap:10px}
+.as39-si{--fx:#7b4cc2;display:flex;flex-direction:column;gap:7px;background:#14031fc0;border:2px solid #000;box-shadow:0 0 0 2px var(--fx) inset;padding:10px 12px}
+.as39-si.ouro{--fx:#ffd24a}.as39-si.rosa{--fx:#ff2bd6}.as39-si.cinza{--fx:#888}
+.as39-si.on{background:#3d1066d0;box-shadow:0 0 0 3px var(--gd) inset}
+.as39-si>header{display:flex;align-items:center;gap:10px}
+.as39-si>header>div{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.05}
+.as39-si b{font-size:21px;color:#fff;font-weight:normal}.as39-si header small{font-size:16px;color:#d9c8f5}
+.as39-rk{flex:none;font-family:'Press Start 2P',monospace;font-size:11px;color:var(--gd)}
+.as39-sv{cursor:pointer;line-height:0}.as39-sv>*{width:56px!important;height:56px!important}
+.as39-me{display:flex;flex-direction:column;gap:3px}
+.as39-me span{font-size:16px;color:#c9b8e8}.as39-me span b{color:#ffb36b;font-size:16px}
+.as39-br2{display:block;height:10px;background:#0009;border:2px solid #000}.as39-br2>span{display:block;height:100%;background:linear-gradient(90deg,#ff2bd6,#ffb36b)}
+.as39-rz{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.as39-rz li{display:flex;gap:7px;align-items:flex-start;font-size:17px;line-height:1.15;color:#e9dcff}
+.as39-rz li i{flex:none;font-style:normal;width:20px;text-align:center}
+.as39-rz b{color:#ffd9f4;font-size:17px;font-weight:normal}
+.as39-rz li.neg{color:#a99bc4}.as39-rz li.neg b{color:#c9b8e8}
+.as39-rz0{margin:0;font-size:17px;font-style:italic;color:#ffd9f4}
+.as39-si .as39-bt{margin-top:auto}
+.as39-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 8px;margin:4px 0 2px}
+.as39-tab{flex:none;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:120px;font:inherit;color:#e9dcff;background:linear-gradient(#3a0f63,#22073a);border:3px solid #000;box-shadow:0 0 0 2px #6b3aa3 inset,3px 3px 0 #000;padding:7px 14px 6px;cursor:pointer}
+.as39-tab b{font-family:'Press Start 2P',monospace;font-size:10px;font-weight:normal;letter-spacing:1px}
+.as39-tab small{font-size:16px;color:#c9b8e8}
+.as39-tab:hover{background:linear-gradient(#4a1680,#2b0a4a)}
+.as39-tab.on{background:linear-gradient(#ffe27a,#e8a923);color:#2a0845;box-shadow:0 0 0 2px #fff6 inset,3px 3px 0 #000,0 0 18px #ffd24a66}
+.as39-tab.on small{color:#4a1d00}
+.as39-fl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 6px}
+.as39-f{font:inherit;font-size:17px;color:#e9dcff;background:#14031fcc;border:2px solid #ffffff30;border-radius:20px;padding:1px 12px;cursor:pointer}
+.as39-f:hover{border-color:#ffffff80}.as39-f.on{background:var(--pk);border-color:#fff;color:#fff}
+.as39-s h3{display:flex;align-items:center;gap:14px;margin:26px 0 12px;color:var(--gd);font-size:18px;text-shadow:3px 3px 0 #000}
+.as39-s h3 i{flex:1;height:4px;background:linear-gradient(90deg,transparent,var(--gd));box-shadow:0 2px 0 #000}
+.as39-s h3 i:last-child{background:linear-gradient(90deg,var(--gd),transparent)}
+.as39-s h3.as{color:#fff}.as39-s h3.as i{background:linear-gradient(90deg,transparent,var(--pk))}.as39-s h3.as i:last-child{background:linear-gradient(90deg,var(--pk),transparent)}
+.as39-sub{margin:0 0 10px;text-align:center;color:#c9b8e8;font-size:18px;min-height:4px}.as39-sub b{color:var(--gd);font-weight:normal}
+.as39-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.as39-c{--fx:#7b4cc2;position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;padding:0 10px 10px;text-align:center;background:radial-gradient(ellipse 70% 40% at 50% 30%,#ffffff26,transparent 70%),linear-gradient(#3b0f68,#1b0530);border:3px solid #000;box-shadow:0 0 0 2px var(--fx) inset,4px 4px 0 #000}
+.as39-c.ouro,.as39-md.ouro{--fx:#ffd24a}.as39-c.rosa,.as39-md.rosa{--fx:#ff2bd6}.as39-c.cinza,.as39-md.cinza{--fx:#888}
+.as39-c.on{background:radial-gradient(ellipse 70% 40% at 50% 30%,#ffd24a40,transparent 70%),linear-gradient(#4d1585,#260843);box-shadow:0 0 0 4px var(--gd) inset,4px 4px 0 #000,0 0 22px #ffd24a55}
+.as39-fx{display:block;align-self:stretch;margin:0 -10px 2px;padding:5px 6px;background:var(--fx,#7b4cc2);color:#1a0430;font-size:17px;line-height:1;border-bottom:3px solid #000}
+.as39-c.lilas .as39-fx,.as39-c.cinza .as39-fx,.as39-md.lilas .as39-fx,.as39-md.cinza .as39-fx{color:#fff}
+.as39-q{position:absolute;top:32px;right:6px;font-size:14px;background:#ff6a00;color:#fff;border:2px solid #000;padding:0 5px}
+.as39-av{line-height:0;cursor:pointer;filter:drop-shadow(3px 4px 0 #0008)}.as39-av>*{width:96px!important;height:96px!important}
+.as39-n{font-size:23px;line-height:1;color:#fff;text-shadow:2px 2px 0 #000}
+.as39-nm{display:flex;justify-content:center;gap:4px;align-self:stretch}
+.as39-nm span{flex:1;display:flex;flex-direction:column;align-items:center;background:#0007;border:2px solid #000;padding:3px 2px 2px;font-size:14px;color:#c9b8e8;line-height:1}
+.as39-nm b{font-family:'Press Start 2P',monospace;font-size:13px;font-weight:normal;color:#fff;margin-bottom:3px}
+.as39-nm span:first-child b{color:var(--gd)}.as39-nm span:last-child b{color:#ff7a9a}
+.as39-bt{display:flex;gap:6px;align-self:stretch;margin-top:auto}
+.as39-pk,.as39-hb{flex:1;font:inherit;font-size:17px;border:2px solid #000;padding:4px 4px;cursor:pointer;box-shadow:2px 2px 0 #000}
+.as39-pk{background:var(--pk);color:#fff}.as39-pk:hover{filter:brightness(1.15)}
+.as39-pk.on{background:var(--gd);color:#2a0845}.as39-pk:disabled{background:#444;color:#aaa;cursor:default}
+.as39-hb{background:#14031f;color:#e9dcff}.as39-hb:hover{background:#2a0845}
+.as39-vz{margin:30px 0;text-align:center;font-size:20px;color:#c9b8e8}
+#as39m{position:fixed;inset:0;z-index:300;background:#0a0112cc;display:flex;align-items:center;justify-content:center;padding:20px}
+.as39-md{--fx:#7b4cc2;position:relative;width:min(620px,100%);max-height:100%;overflow:auto;background:linear-gradient(#34105a,#1b0530);border:3px solid #000;box-shadow:0 0 0 3px var(--fx) inset,6px 6px 0 #000;padding:16px 18px;text-align:left;color:#e9dcff;font-family:VT323,monospace}
+.as39-x{position:absolute;top:8px;right:8px;font:inherit;font-size:20px;background:#14031f;color:#fff;border:2px solid #000;width:32px;height:32px;cursor:pointer}
+.as39-mh{display:flex;gap:14px;align-items:center}
+.as39-mh>div{flex:1;display:flex;flex-direction:column;gap:5px}
+.as39-mh .as39-fx{margin:0;align-self:flex-start;padding:4px 8px;border:2px solid #000}
+.as39-mh h3{margin:0;font-size:16px;color:#fff;text-shadow:2px 2px 0 #000}
+.as39-mh i{font-size:18px;color:#c9b8e8}
+.as39-pq{margin:12px 0 0;background:#ff2bd61a;border-left:5px solid var(--pk);padding:8px 10px;display:flex;flex-direction:column;gap:6px}
+.as39-pq>b{font-size:17px;color:var(--pk);font-weight:normal}.as39-pq p{margin:0;font-size:20px;font-style:italic;color:#fff}
+.as39-rl{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.as39-rl span{font-size:17px;background:#14031f;border:2px solid #000;padding:1px 8px}.as39-rl b{font-weight:normal;color:#fff}
+.as39-ts{list-style:none;margin:12px 0 0;padding:0 0 0 14px;border-left:3px solid #ffffff30;display:flex;flex-direction:column;gap:10px}
+.as39-ts li{position:relative;background:#14031f99;border:2px solid #000;padding:8px 10px}
+.as39-ts li::before{content:"";position:absolute;left:-23px;top:12px;width:12px;height:12px;background:var(--pk);border:2px solid #000}
+.as39-ts li.w::before{background:var(--gd)}.as39-ts li.w{box-shadow:0 0 0 2px var(--gd) inset}
+.as39-ts header{display:flex;justify-content:space-between;gap:8px;font-size:20px}.as39-ts header b{color:#fff;font-weight:normal}.as39-ts header span{color:var(--gd)}
+.as39-ts p{margin:3px 0 0;font-size:17px;line-height:1.15}.as39-ts p.as39-mn{color:#c9b8e8}
+.as39-tk{display:flex;flex-wrap:wrap;gap:3px;margin-top:6px}
+.as39-tk i{font-style:normal;font-size:13px;padding:1px 5px;border:1px solid #000;background:#555;color:#fff}
+.as39-tk .p-WIN{background:#e8a923;color:#000}.as39-tk .p-HIGH,.as39-tk .p-TOP,.as39-tk .p-TOP2{background:#3a8dde}.as39-tk .p-LOW{background:#a35d9a}.as39-tk .p-BOTTOM{background:#d43a5a}.as39-tk .p-ELIM,.as39-tk .p-EXP,.as39-tk .p-DES{background:#111}
+.as39-ma{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:14px}
 .asgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;margin:6px 0 10px}
 .asc{position:relative;background:#2a0845;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:12px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:7px;cursor:pointer;text-align:center}
 .asc:hover{background:#34105a}.asc.on{background:#3d1066;box-shadow:inset 0 0 0 4px var(--gd),4px 4px 0 #000}

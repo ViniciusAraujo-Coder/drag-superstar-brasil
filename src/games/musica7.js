@@ -245,7 +245,7 @@ GAMES.canto7 = function (o, cb) {
       fac = dk == "facil",
       dif = dk == "dificil";
     g.dk = dk;
-    g.W = Math.max(0.07, (0.115 + 0.035 * skL) * (it == "contida" ? 1.25 : it == "explosiva" ? 0.8 : 1) * (fac ? 1.35 : dif ? 0.82 : 1));
+    g.W = Math.max(0.07, (0.105 + 0.06 * skL) * (it == "contida" ? 1.25 : it == "explosiva" ? 0.8 : 1) * (fac ? 1.35 : dif ? 0.82 : 1));
     g.mult = (it == "contida" ? 0.9 : it == "explosiva" ? 1.15 : 1) * (fac ? 0.93 : dif ? 1.06 : 1);
     g.pm = (1 + 0.3 * skA) * (it == "explosiva" ? 1.25 : 1) * (role == "voz" ? 1.15 : role == "apoio" ? 0.9 : 1);
     g.drain = (0.16 * (1 + (st == "balada" ? 0.12 : 0) + (ag == "show" ? 0.1 : 0) + (it == "explosiva" ? 0.12 : 0))) / (1 + 0.3 * skD);
@@ -331,6 +331,31 @@ GAMES.canto7 = function (o, cb) {
     t += b;
     N.push({ k: "hold", t, d: b * 2, l: 0 });
     t += b * 2;
+    // 35.0: obstáculos na pauta. Quanto menos voz e menos ensaio, mais aparecem. Ficam só onde dá para desviar.
+    const nv = Math.max(0, Math.min(1, (typeof nerv35 == "function" ? nerv35("lip") : 0) + (dif ? 0.15 : fac ? -0.2 : 0))),
+      cant = N.filter((n) => n.k != "cue" && n.k != "ad").sort((x, y) => x.t - y.t),
+      vaga = [];
+    cant.forEach((n, i) => {
+      const s = cant[i + 1];
+      if (n.k == "br") {
+        // na respiração, uma ou duas linhas ficam sujas: respire desviando
+        const lv = i ? cant[i - 1].l : 1, fica = s && s.l != null ? s.l : 1;
+        vaga.push([{ k: "ob", t: n.t + n.d * 0.2, d: n.d * 0.6, l: lv == fica ? (lv + 1) % 3 : lv }]);
+        if (nv > 0.45) vaga[vaga.length - 1].push({ k: "ob", t: n.t + n.d * 0.2, d: n.d * 0.6, l: [0, 1, 2].find((x) => x != fica && x != (lv == fica ? (lv + 1) % 3 : lv)) });
+        return;
+      }
+      if (!s || s.l == null || s.l == n.l) return;
+      const a = Math.max(n.t + (n.d || 0) + 0.16, s.t - 1.6), z = s.t - g.W - 0.1;
+      if (N.some((x) => x.k == "ad" && x.t < z && x.t + x.d > a)) return; // no ad-lib, só os pontinhos
+      if (z - a < 0.14) return;
+      // dois tipos: a linha antiga suja (mude logo) ou a linha nova suja no começo (espere abrir). Sempre sobra um caminho.
+      const meio = a + (z - a) * 0.55;
+      vaga.push(z - a >= 0.4 && Math.random() < 0.6 ? [{ k: "ob", t: a, d: meio - a - 0.06, l: s.l }, { k: "ob", t: meio + 0.12, d: z - meio - 0.12, l: n.l }] : [{ k: "ob", t: a, d: z - a, l: n.l }]);
+    });
+    const nOb = PR35.on ? Math.round(nv * 14) : 0;
+    vaga.sort(() => Math.random() - 0.5).slice(0, nOb).forEach((L) => L.forEach((x) => N.push(Object.assign(x, { n: P(["MICROFONIA", "PIGARRO", "RETORNO MUDO", "SALTO PRESO"]) }))));
+    if (nOb && vaga.length) N.push({ k: "cue", t: 0.4, txt: "⚠ DESVIE DOS BLOCOS!" });
+    g.ob = 0;
     g.notes = N;
     g.end = t + 1.2;
   };
@@ -430,9 +455,10 @@ GAMES.canto7 = function (o, cb) {
       acc = ns.reduce((a, n) => a + (n.q || 0), 0) / Math.max(1, ns.length),
       ag = g.ch.ag.k,
       hiB = g.hi == "ok" ? 10 : g.hi == "fail" ? -8 : 0;
-    const p = Math.round(mx7Cl(acc * 70 * g.mult + g.P * 15 + g.fit * 10 + hiB + Math.min(8, g.adOk * 1.2) - g.adBad * 1.5 - g.cr * 5 - g.brMiss * 2 - g.off * 0.7, 0, 100));
+    const p = Math.round(mx7Cl(acc * 70 * g.mult + g.P * 15 + g.fit * 10 + hiB + Math.min(8, g.adOk * 1.2) - g.adBad * 1.5 - g.cr * 5 - g.brMiss * 2 - g.off * 0.7 - (g.ob || 0) * 5, 0, 100));
     const L = [
       [acc >= 0.85 ? "afinação e tempo impecáveis" : acc >= 0.6 ? "afinação boa, algumas entradas perdidas" : "muitas notas perdidas ou desafinadas", (acc - 0.65) * 40],
+      g.ob >= 2 ? [`tropeçou em ${g.ob} imprevistos no meio da música`, -g.ob * 5] : null,
       g.cr ? [`faltou fôlego: a voz falhou ${g.cr}x`, -g.cr * 6] : g.brOk >= 2 ? ["respiração bem administrada", 4] : null,
       ag == "seguro" ? ["final seguro, sem nota alta", -1] : g.hi == "ok" ? ["o agudo arrepiou a bancada", 10] : ["o agudo não saiu", -9],
       [g.fit >= 0.9 ? `${g.ch.st.n.toLowerCase()} combinou com o desafio` : g.fit <= 0.6 ? `${g.ch.st.n.toLowerCase()} destoou do desafio` : "", (g.fit - 0.75) * 30],
@@ -536,6 +562,20 @@ GAMES.canto7 = function (o, cb) {
           continue;
         }
         if (n.k == "ad") continue;
+        if (n.k == "ob") {
+          if (!n.j && now >= n.t && now <= n.t + n.d && g.lane == n.l) {
+            n.j = 1;
+            g.ob++;
+            g.combo = 0;
+            g.B = Math.max(0.05, g.B - 0.22);
+            g.crT = 0.22; // perde um instante de voz
+            pres(-0.08);
+            snd("miss");
+            typeof fxShake == "function" && fxShake(3, 0.25);
+            gFB(g, n.n + "!", "#ff2d55", 0.6);
+          }
+          continue;
+        }
         if (n.act) {
           if (hd && now < n.t + n.d) {
             if (g.lane == n.l) {
@@ -618,6 +658,17 @@ GAMES.canto7 = function (o, cb) {
             X.fillStyle = "#ffd24a";
             X.fillRect(px2 - 3, y0 + h / 2 - 3, 6, 6);
           }
+          continue;
+        }
+        if (n.k == "ob") {
+          // bloco listrado de perigo
+          const by = ly(n.l) - lh / 2 + 5, bh = lh - 10, bw = Math.max(12, b2 - a);
+          X.fillStyle = "#12031c";
+          X.fillRect(a - 2, by - 2, bw + 4, bh + 4);
+          X.fillStyle = n.j ? "#6a2a44" : "#ff2d55";
+          X.fillRect(a, by, bw, bh);
+          X.fillStyle = "#12031c";
+          for (let s = 0; s < bw; s += 12) X.fillRect(a + s, by, Math.min(5, bw - s), bh);
           continue;
         }
         const y = ly(n.l),

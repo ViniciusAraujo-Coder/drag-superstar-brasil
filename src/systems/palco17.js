@@ -325,6 +325,13 @@ const L17SI = {
 function l17Entre(a, b) {
   const n = (i) => (S.lph || []).filter((p) => p.includes(i)).length,
     v = [a, b].find((i) => n(i) >= 2);
+  // 23.x: no All Stars as duas venceram a semana; ninguém sai deste lip sync, ele vale o batom
+  if (S.as && !ce().f) {
+    if (psHas(S.pa, a, b)) return "As duas são aliadas. Só uma vai segurar o batom.";
+    if (psHas(S.pr, a, b)) return "Rivais desde o começo. Quem vencer decide o destino de outra queen.";
+    if (v != null) return `${l17N(v)} já dublou pelo legado antes. Quer o batom de novo.`;
+    return "Duas vencedoras, uma música, um batom.";
+  }
   if (psHas(S.pa, a, b)) return "As duas são aliadas. Uma vai ter que mandar a outra embora.";
   if (psHas(S.pr, a, b)) return "Rivais desde o começo. Hoje não tem mediadora.";
   if (v != null) return `${l17N(v)} já esteve aqui antes. E ficou.`;

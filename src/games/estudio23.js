@@ -1237,7 +1237,7 @@ function gFilme23(o, cb) {
     el.querySelectorAll(".h7-hk .h7-c").forEach((bt) => (bt.onclick = (ev) => (ev.stopPropagation(), escolhe(+bt.dataset.i))));
   };
   const relogio = (s) => {
-    g.td0 = g.td = s * (AS ? 0.8 : 1) * (1 + 0.2 * h7Sk(PR.big ? "hum" : "atu"));
+    g.td0 = g.td = s * (AS ? 0.8 : 1) * (1 + 0.35 * h7Sk(PR.big ? "hum" : "atu"));
   };
   const escolhe = (i) => {
     if (g.ph == "tom" || g.ph == "take2") tomPick(i);

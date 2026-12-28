@@ -99,6 +99,41 @@ const U16COMO = {
     caótica: ["Eu tô ótima! Perdi um cílio dentro do copo, mas ótima!"],
   },
 };
+// 23.x · All Stars: as duas do Top 2 venceram a semana; uma ganhou o batom no Lip Sync pelo Legado (asw), a outra não (ast2).
+// Quem esteve em risco não dublou: ficou porque o nome dela não foi escrito no batom (asb).
+Object.assign(U16COMO, {
+  asw: {
+    doce: ["Eu ganhei o batom e perdi o sono, {m}. Escrever aquele nome doeu em mim também."],
+    raiz: ["Venci o lip sync, fiz a escolha. Não volto atrás. Mas não durmo feliz."],
+    festeira: ["Venci o Legado! Mas não me pede para comemorar alto, tem gente chorando ali."],
+    dramática: ["Eu segurei um destino nas mãos hoje, {m}. Nas MINHAS mãos."],
+    vaidosa: ["Era óbvio que o batom ia ficar comigo. A parte difícil foi escolher o nome."],
+    misteriosa: ["Todo mundo quer saber por que eu escrevi aquele nome. Ninguém vai saber."],
+    debochada: ["Ganhei o batom. Agora metade da sala me ama e a outra metade finge."],
+    caótica: ["Eu venci o lip sync e na hora do batom tremi tanto que quase escrevi o meu nome!"],
+  },
+  ast2: {
+    doce: ["Eu venci a semana, {m}. Só não venci a dublagem. Tá tudo bem… quase."],
+    raiz: ["Top 2 é Top 2. O batom ficou com ela hoje; semana que vem eu busco."],
+    festeira: ["Fui uma das melhores da semana! Perdi o lip sync, mas ganhei o salão."],
+    dramática: ["Eu tinha o discurso pronto para quando segurasse o batom. Guardei para a próxima."],
+    vaidosa: ["Perder o lip sync para ela? Foi a música. Eu ainda sou a melhor da semana."],
+    misteriosa: ["Não ganhei o batom. E talvez tenha sido melhor assim: não tenho sangue nas mãos."],
+    debochada: ["Venci a semana e fiquei sem o batom. Dei um presente para ela, né?"],
+    caótica: ["Eu estava no Top 2! Dancei, rodei, perdi uma unha e o lip sync. Mas que semana!"],
+  },
+  asb: {
+    doce: ["Eu fiquei olhando para o batom, {m}. Quando apareceu o outro nome, eu nem consegui respirar."],
+    raiz: ["Não dependeu de mim. É isso que mais dói. Semana que vem eu não dou chance."],
+    festeira: ["Fiquei! Alguém me deve um drink pelo susto."],
+    dramática: ["O meu destino ficou nas mãos de outra queen. Nunca mais, {m}. Nunca mais."],
+    vaidosa: ["Não escreveram o meu nome porque sabem o que iam perder. Simples."],
+    misteriosa: ["Eu sei por que o meu nome não estava naquele batom. E ela sabe que eu sei."],
+    debochada: ["Fiquei. Agora eu devo um favor, e eu odeio dever favor."],
+    caótica: ["Eu fiquei? Eu fiquei! Alguém me lembra o que eu prometi lá no camarim?"],
+  },
+});
+const u16AS = () => !!(S && S.as && !(typeof ce == "function" && ce().f));
 // como ela reage a uma resposta sua: acertou o jeito de falar com ela, ou não
 const U16RE = {
   doce: { boa: ["Obrigada, {m}. Eu precisava ouvir isso.", "Ai, vem cá. Abraço. Agora."], ruim: ["…Nossa. Eu não esperava isso de você.", "Tá. Eu vou ali pegar uma água."] },
@@ -307,7 +342,7 @@ function u16Topicos(i) {
   if (f.fl == "salvou") add("fl", "“Você carregou aquela equipe.”", "reconhecer o trabalho dela", () => u16Resp(i, "Alguém tinha que segurar. Minhas costas é que sabem.", [["Os jurados viram. Eu vi.", "elo"], ["Da próxima, me chama.", "aco"], ["Carregou e quer medalha?", "joc"]]));
   if (f.luto != null && !D["l" + i]) add("luto", `“Você está sentindo a falta da ${nm1(f.luto)}.”`, "consolar", () => u16Resp(i, `A cadeira da ${nm1(f.luto)} está ali, vazia. Ninguém teve coragem de sentar.`, [["Ela não ia querer te ver assim. Vem cá.", "aco"], [`Um brinde à ${nm1(f.luto)}.`, "joc"], ["É uma competição. Alguém sai.", "ver"]]));
   // sempre possível
-  const st = f.win ? "win" : f.bot ? "bot" : f.low ? "low" : f.hi ? "hi" : "safe";
+  const st = u16AS() && f.p == "WIN" ? "asw" : u16AS() && f.p == "TOP2" ? "ast2" : u16AS() && f.bot ? "asb" : f.win ? "win" : f.bot ? "bot" : f.low ? "low" : f.hi ? "hi" : "safe";
   add("como", f.win ? "Dar os parabéns" : f.bot ? "Saber como ela está" : "“Como você está depois de hoje?”", f.win ? "ela venceu a semana" : f.bot ? "ela quase foi embora" : "", () =>
     u16Resp(
       i,
@@ -454,8 +489,10 @@ function u16Papo(a, b) {
   if (w === S.me) add("winme", S.me, "Viu quem ganhou hoje?", "Vi. E ela está bem ali, fala baixo.");
   if (fa.win) add("gan", null, "Eu ganhei. Eu GANHEI.", "É a quarta vez que você me conta, {a}.");
   if (g != null) add("g", g, "Está estranho sem a {x}.", P(["Ela deixou um batom na pia. Ninguém teve coragem de mexer.", "Amanhã tem uma cadeira a menos. É isso que me pega."]));
-  if (fa.bot) add("bot", null, "A minha perna ainda está tremendo.", q > 0 ? "Dá a mão. Pronto. Já passou." : "Toma uma água.");
-  if (fb.bot) add("bot2", null, "Você dublou como se a casa estivesse pegando fogo.", "E estava, {a}. Na minha cabeça, estava.");
+  if (fa.bot) add("bot", null, u16AS() ? "Eu fiquei olhando para aquele batom sem piscar." : "A minha perna ainda está tremendo.", q > 0 ? "Dá a mão. Pronto. Já passou." : "Toma uma água.");
+  // no All Stars quem esteve em risco não dublou: a conversa é sobre o batom
+  if (fb.bot) add("bot2", null, u16AS() ? "Você sabia que o seu nome não ia estar no batom?" : "Você dublou como se a casa estivesse pegando fogo.", u16AS() ? "Eu não sabia de nada, {a}. Eu rezei." : "E estava, {a}. Na minha cabeça, estava.");
+  if (u16AS() && fa.p == "TOP2") add("t2", null, "Eu estava a uma dublagem de segurar o batom.", "E venceu a semana mesmo assim. Isso ninguém tira.");
   if (fa.cap == "ruim") add("cap", null, "Eu fui uma péssima capitã?", q > 0 ? "Você foi uma capitã cansada. É diferente." : "Quer a resposta com gelo ou sem?");
   if (S.tm && S.tm[a] === S.tm[b] && S.t16 && S.t16.r) add("eq", null, S.t16.r[S.tm[a]].pos == 1 ? "A gente funcionou hoje, né?" : "O que deu errado com a gente hoje?", S.t16.r[S.tm[a]].pos == 1 ? "Funcionou. Ninguém pisou no pé de ninguém." : "Todo mundo querendo o meio do palco.");
   [
@@ -861,7 +898,7 @@ function u16Mini(c) {
       u16Dlg(Object.assign({ i: a, tag: U16TX[c.k] }, o));
     };
   if (c.k == "desabafo") {
-    const t = fa.luto != null ? `Eu e a ${nm1(fa.luto)} combinamos de chegar juntas na final. Agora sou só eu e a mala dela na minha cabeça.` : fa.bot ? "Desculpa, gente. Eu estou segurando desde o palco. Eu achei que ia embora sem me despedir de ninguém." : fa.ult != null ? "Vocês sabem o que é ficar ali parada, ouvindo todos os nomes, menos o seu? Eu sei. Desde a escola." : "Tem dia que eu não sei o que estou fazendo aqui.";
+    const t = fa.luto != null ? `Eu e a ${nm1(fa.luto)} combinamos de chegar juntas na final. Agora sou só eu e a mala dela na minha cabeça.` : fa.bot ? (u16AS() ? "Desculpa, gente. Eu passei o lip sync inteiro sabendo que o meu nome podia estar naquele batom." : "Desculpa, gente. Eu estou segurando desde o palco. Eu achei que ia embora sem me despedir de ninguém.") : fa.ult != null ? "Vocês sabem o que é ficar ali parada, ouvindo todos os nomes, menos o seu? Eu sei. Desde a escola." : "Tem dia que eu não sei o que estou fazendo aqui.";
     return dp({
       hu: 2,
       t,

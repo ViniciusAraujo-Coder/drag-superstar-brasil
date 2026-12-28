@@ -106,10 +106,10 @@ function tlTrack(i, mode) {
     if (fin) cls += " fin";
     if (k == S.ep && !tlDone(k) && alive) cls += " now";
     tip = `${fin ? "Final" : "Ep. " + (k + 1)} · ${tlTitle(k)}: ${R2 ? R2.n : gone ? "—" : k < N ? "não competiu" : "ainda vai acontecer"}${e1 ? " · " + e1.t : ""}`;
-    out += `<li class="${cls}" title="${tip.replace(/"/g, "'")}">${e1 ? `<i class=tl-ev aria-hidden=true>${e1.ic}</i>` : ""}<b>${R2 ? (mode == "big" ? LB[r] || R2.t : LBS[r] || R2.t) : fin && !gone ? "♛" : ""}</b>${mode == "big" ? `<small>${fin ? "F" : k + 1}</small>` : ""}<span class=sr>${tip}</span></li>`;
+    out += `<li class="${cls}" title="${tip.replace(/"/g, "'")}">${e1 ? `<i class=tl-ev aria-hidden=true>${e1.ic}</i>` : ""}<b>${R2 ? (mode ? LB[r] || R2.t : LBS[r] || R2.t) : fin && !gone ? "♛" : ""}</b>${mode == "big" ? `<small>${fin ? "F" : k + 1}</small>` : ""}<span class=sr>${tip}</span></li>`;
     if (R2 && R2.c == "out") gone = true;
   }
-  return `<ol class="tl-track${mode == "big" ? " big" : ""}">${out}</ol>`;
+  return `<ol class="tl-track${mode ? " " + mode : ""}">${out}</ol>`;
 }
 // cartão de uma queen: quem é, como está, o caminho grande e os momentos
 function tlCard(i, compact) {
@@ -126,9 +126,9 @@ function tlCard(i, compact) {
     ].filter((x) => x[1]);
   return `<div class="tl-card${compact ? " cmp" : ""} st-${st.c}"><div class=tl-hd>${av(Q[i], 64, S.win === i ? 1 : 0)}<div class=tl-hdt><b>${Q[i].n}${i == S.me ? " <em>você</em>" : ""}</b><span class=tl-tp>${tlTemp(i)}</span><span class="tl-stt ${st.c}">${st.t}</span></div></div>${
     ic.length ? `<div class=tl-sum>${ic.map(([a, n, l, c]) => `<span class="tl-k ${c}"><i>${a}</i><b>${n}</b><small>${l}</small></span>`).join("")}</div>` : `<p class=tl-none>${tlEps() ? "Uma temporada discreta até aqui: sem top e sem bottom." : "A temporada está só começando."}</p>`
-  }${tlTrack(i, "big")}${mo.length ? `<ol class=tl-mo>${mo.map((e) => `<li><i>${e.ic}</i><small>${tlFin(tlEpOf(e)) ? "Final" : "Ep. " + (tlEpOf(e) + 1)}</small><span>${e.t || ""}</span></li>`).join("")}</ol>` : ""}</div>`;
+  }${mo.length ? `<ol class=tl-mo>${mo.map((e) => `<li><i>${e.ic}</i><small>${tlFin(tlEpOf(e)) ? "Final" : "Ep. " + (tlEpOf(e) + 1)}</small><span>${e.t || ""}</span></li>`).join("")}</ol>` : ""}</div>`;
 }
-const TL_LEG = `<p class=tl-leg aria-label="legenda"><span><i class="tl-n win"><b>♛</b></i>venceu</span><span><i class="tl-n top"><b>▲</b></i>top</span><span><i class="tl-n safe"><b></b></i>salva</span><span><i class="tl-n low"><b>▼</b></i>quase</span><span><i class="tl-n btm"><b>♪</b></i>lip sync</span><span><i class="tl-n out"><b>✖</b></i>saiu</span></p>`;
+const TL_LEG = `<p class="tl-leg tl-leg2" aria-label="legenda">${[["win", "VIT", "venceu o desafio"], ["top", "ALTA", "entre as melhores"], ["safe", "OK", "salva"], ["low", "BAIXA", "entre as piores"], ["btm", "RISCO", "dublou para ficar"], ["out", "FORA", "saiu"]].map(([c, t, d]) => `<span><i class="tl-n ${c}"><b>${t}</b></i>${d}</span>`).join("")}</p>`;
 
 // aba do painel: o elenco em linhas; toque numa queen para abrir o cartão dela
 let TSEL = null;
@@ -151,18 +151,29 @@ function tlHead() {
     N = tlEps();
   let o = "";
   for (let k = 0; k < C; k++) o += `<li class="${k < N ? "on" : ""}${k == S.ep ? " now" : ""}${tlFin(k) ? " fin" : ""}" title="${tlTitle(k).replace(/"/g, "'")}">${tlFin(k) ? "♛" : k + 1}</li>`;
-  return `<div class=tl-row0><span>Episódio</span><ol>${o}</ol></div>`;
+  return `<div class=tl-row0><span>Episódio</span><ol>${o}</ol><em>pontos</em></div>`;
 }
 {
-  PSUB.tra = "o caminho de cada queen até a final";
+  PSUB.tra = "a colocação de cada queen, episódio a episódio";
   PANE.tra = function () {
     const { inn, out } = tlOrder(),
       L = inn.concat(out);
     if (TSEL == null || !L.includes(TSEL)) TSEL = L.includes(S.me) ? S.me : L[0];
-    const row = (i) => {
-      const st = tlStatus(i);
-      return `<li><button type=button class="tl-q${i == TSEL ? " on" : ""} st-${st.c}" aria-pressed=${i == TSEL} onclick="TSEL=${i};sideR()">${av(Q[i], 32, S.win === i ? 1 : 0)}<span class=tl-nm><b>${i == S.me ? "Você" : nm1(i)}</b><small>${st.c == "in" ? (tlEps() ? tlRank(i) + "º" : "") : st.c == "crown" ? "👑" : st.c == "gold" ? (S.ru === i ? "vice" : "3º") : ""}</small></span>${tlTrack(i)}</button></li>`;
-    };
+    // 23.x: linha do ranking maior: colocação em destaque, rosto, nome, o resultado escrito de cada episódio e os pontos
+    const N = tlEps(),
+      pts = (x) => (S.hist[x] || []).slice(0, N).reduce((a, p) => a + (PT[p] || 0), 0),
+      lugar = (i) => {
+        const st = tlStatus(i);
+        if (st.c == "crown") return "👑";
+        if (st.c == "gold") return S.ru === i ? "2º" : "3º";
+        if (st.c == "in") return N ? tlRank(i) + "º" : "–";
+        return inn.length + out.indexOf(i) + 1 + "º";
+      },
+      row = (i) => {
+        const st = tlStatus(i),
+          lg = lugar(i);
+        return `<li><button type=button class="tl-q${i == TSEL ? " on" : ""} st-${st.c}${i == S.me ? " eu" : ""}" aria-pressed=${i == TSEL} onclick="TSEL=${i};sideR()"><span class="tl-ps${lg == "👑" || lg == "1º" ? " p1" : ""}">${lg}</span>${av(Q[i], 40, S.win === i ? 1 : 0)}<span class=tl-nm><b>${i == S.me ? "Você" : nm1(i)}</b></span>${tlTrack(i, "row")}<span class=tl-pt>${pts(i)}</span></button></li>`;
+      };
     return `<div class=tl-wrap><div class=tl-board>${tlHead()}${inn.length ? `<h4 class=tl-g>${S.win != null ? "A final" : "Na disputa"} <small>${inn.length}</small></h4><ol class=tl-list>${inn.map(row).join("")}</ol>` : ""}${
       out.length ? `<h4 class="tl-g off">Apagaram a luz <small>${out.length}</small></h4><ol class="tl-list gone">${out.map(row).join("")}</ol>` : ""
     }</div><aside class=tl-side>${TSEL != null ? tlCard(TSEL) : ""}${TL_LEG}</aside></div>`;
@@ -198,3 +209,46 @@ function tlStrip(i) {
     return r;
   };
 }
+
+// 23.x · o ranking (antes "Trajetórias") em tamanho de leitura: linhas mais altas, resultados escritos
+try {
+  document.head.insertAdjacentHTML(
+    "beforeend",
+    `<style>
+.tl-wrap{grid-template-columns:minmax(0,1fr) 290px}
+.tl-row0{grid-template-columns:200px minmax(0,1fr) 44px;gap:8px;padding:0 10px 6px 6px}
+.tl-row0>span{font-size:8px}
+.tl-row0 li{font:18px/1 VT323,monospace;color:#7d68a0}
+.tl-row0 li.on{color:#e9dcff}
+.tl-row0 em{font:15px/1 VT323,monospace;color:#9a86b8;text-align:center;font-style:normal}
+.tl-list{gap:5px}
+.tl-q,.tl-list .tl-q{grid-template-columns:34px 40px 110px minmax(0,1fr) 44px;gap:8px;padding:5px 10px 5px 6px;border-radius:6px}
+.tl-q .px{width:40px!important;height:40px!important;grid-column:2;grid-row:1}
+.tl-ps{grid-column:1;grid-row:1}
+.tl-leg2{display:flex!important;flex-direction:column;gap:5px}
+.tl-leg2 span{display:flex!important;align-items:center;gap:8px;font-size:17px;width:auto!important}
+.tl-leg2 .tl-n{position:static!important;flex:0 0 56px!important;width:56px!important;height:auto!important;display:flex;justify-content:flex-start}.tl-leg2 .tl-n::before{display:none}
+.tl-leg2 .tl-n>b{width:auto!important;min-width:48px;height:22px!important;padding:0 4px;border-radius:4px;font:15px/1 VT323,monospace!important;margin:0!important}
+.tl-leg2 .tl-n.safe>b{background:#4e4560}
+.tl-q.eu{box-shadow:inset 0 0 0 2px var(--pk)}
+.tl-q.eu.on,.tl-q.on{box-shadow:inset 0 0 0 3px var(--gd)}
+.tl-ps{display:flex;align-items:center;justify-content:center;height:30px;font:20px/1 VT323,monospace;color:#fff;background:#14031f;border:2px solid #000;border-radius:4px}
+.tl-ps.p1{background:linear-gradient(#ffe27a,#e8a923);color:#2a0845}
+.tl-list.gone .tl-ps{color:#8a7a9a}
+.tl-nm b{font-size:21px}
+.tl-pt{font:20px/1 VT323,monospace;color:var(--gd);text-align:center}
+.tl-list.gone .tl-pt{color:#8a7a9a}
+.tl-track.row .tl-n{height:30px}
+.tl-track.row .tl-n>b{width:auto;min-width:44px;height:24px;padding:0 4px;border-radius:4px;font:16px/1 VT323,monospace;letter-spacing:0}
+.tl-track.row .tl-n.win>b{min-width:46px;height:26px;font-size:16px}
+.tl-track.row .tl-n.safe>b{background:#4e4560;color:#e8e0f5}
+.tl-track.row .tl-n.low>b{font-size:16px}
+.tl-track.row .tl-n.btm>b,.tl-track.row .tl-n.top>b,.tl-track.row .tl-n.brz>b{font-size:16px}
+.tl-track.row .tl-n.none>b,.tl-track.row .tl-n.todo>b{min-width:0;width:10px;height:10px;padding:0}
+.tl-track.row .tl-n.off>b{min-width:0;width:6px;height:6px;padding:0}
+.tl-track.row .tl-n.fin.todo>b{min-width:0;width:26px;height:26px;font-size:18px}
+.tl-g{font-size:13px!important}
+.p8-rkl .btn{margin-top:6px}
+</style>`,
+  );
+} catch (e) {}

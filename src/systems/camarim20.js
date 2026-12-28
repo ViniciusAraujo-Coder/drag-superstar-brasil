@@ -564,7 +564,7 @@ function cvPlay(b) {
   b.ln.forEach(([i, t]) => {
     const dd = d;
     cvT(() => {
-      if (cvIn(i)) say(i, ouviu ? t : "…", 1);
+      if (cvIn(i) && !CVX.dlg) say(i, ouviu ? t : "…", 1); // 23.x: não fala por cima da sua conversa
     }, dd);
     d += Math.max(2300, 1000 + t.length * 48);
   });
@@ -668,7 +668,8 @@ function cvCands() {
 function cvAuto() {
   const c = cvS().cv;
   if (!c || c.fim) return 0;
-  if (CVX.busy) {
+  // 23.x: enquanto você conversa, as outras esperam (antes as cenas delas falavam por cima da sua conversa)
+  if (CVX.busy || CVX.dlg) {
     cvT(() => cvAuto(), 1200);
     return 0;
   }
@@ -722,7 +723,7 @@ function cvLobbyCena(s, x, w, contra) {
   let t;
   if (contra) {
     const fofoca = Math.random() < 0.35;
-    t = fofoca ? `A ${xs} fala de você quando você sai do camarim. Só tô avisando.` : cvP([`${cvN(w)}, pensa bem. A ${xs} já tem ${cvVit(x)}. Ela chega na final.`, `Se você deixar a ${xs} passar, ela não te poupa depois.`]);
+    t = fofoca ? `A ${xs} fala de você quando você sai do camarim. Só tô avisando.` : cvP([S.stars[x] ? `${cvN(w)}, pensa bem. A ${xs} já tem ${cvVit(x)}. Ela chega na final.` : `${cvN(w)}, pensa bem. A ${xs} ainda não venceu nada aqui e tá com fome. Isso é perigoso.`, `Se você deixar a ${xs} passar, ela não te poupa depois.`]);
     if (fofoca && cvAff(x, w) >= 0) cvLi(s, w, x, "fala de você", "boato");
     cvInc(w, x, -Math.max(3, 8 + cvAff(w, s) * 0.08));
     c.ment[x] = s;
@@ -878,6 +879,7 @@ function cvFala(i) {
   if (WD && WD.me) WD.ctrl = 0;
   const e = cvE(i);
   if (e && WD && WD.me) e.dir = e.x > WD.me.x ? 1 : 2;
+  if (typeof BUB != "undefined") for (const k in BUB) delete BUB[k]; // só a conversa de vocês na tela
   if (abre) say(i, abre, 1);
   CVX.dlg = { i, abre, op: op.slice(0, 3), res: null };
   cvPainel();
@@ -950,7 +952,7 @@ function cvOpPedir(w) {
     },
   });
   if ((S.stars[me] || 0) > (S.stars[o] || 0)) op.push({ ic: "🏆", t: "Lembrar das suas vitórias", d: `Você tem ${cvVit(me)}; ${cvN(o)} tem ${cvVit(o)}.`, f: pede("comp", `Eu tenho ${cvVit(me)}. A ${cvN(o)} tem ${cvVit(o)}.`) });
-  else op.push({ ic: "🎯", t: `Apontar ${cvN(o)} como ameaça maior`, d: `Lembrar do que ${cvN(o)} já conquistou: ${cvVit(o)}.`, f: pede("ameaca", `Se a ${cvN(o)} ficar, ela vem atrás de você.`) });
+  else op.push({ ic: "🎯", t: `Apontar ${cvN(o)} como ameaça maior`, d: S.stars[o] ? `Lembrar do que ${cvN(o)} já conquistou: ${cvVit(o)}.` : `${cvN(o)} ainda não venceu aqui, e quem chega com fome é perigosa.`, f: pede("ameaca", `Se a ${cvN(o)} ficar, ela vem atrás de você.`) });
   op.push({
     ic: "🐍",
     t: `Dizer que ${cvN(o)} falou mal dela`,
@@ -1155,19 +1157,24 @@ function cvPainel() {
   put(".cv-cnt", cvMeOn() ? (rest > 0 ? `${rest} conversa${rest > 1 ? "s" : ""}` : "Hora do palco") : "Você assiste");
   let mid;
   if (d) {
+    // 23.x: a conversa no mesmo formato dos Bastidores: retrato grande, papel dela na noite, a fala em destaque
+    // e as opções com a explicação embaixo; a resposta aparece no mesmo quadro
     const i = d.i,
-      r = d.res;
-    mid = `<div class=cv-d><div class=cv-dh>${av(Q[i], 40)}<p><b>${cvN(i)}:</b> “${d.abre || "…"}”</p></div>${
+      r = d.res,
+      rr = cvRole(i),
+      tag = rr == "w" ? "💄 TEM O BATOM" : rr == "b" ? "😰 EM RISCO" : "🥂 SALVA ESTA NOITE",
+      fala = (q, t) => (q === S.me ? `<p class="u16-n cv-eu">Você: “${t}”</p>` : `<p class=u16-t>${q === i ? "" : `<b>${cvN(q)}:</b> `}“${t}”</p>`);
+    mid = `<div class="u16-d cv-u"><div class=u16-p>${av(Q[i], 96, rr == "b" ? 2 : 0)}<b>${cvN(i)}</b><small>${typeof rl == "function" ? rl(i) : ""}</small></div><div class=u16-f><span class=u16-tag>${tag}</span>${
       r
-        ? `<div class=cv-res>${(r.ln || []).map(([q, t]) => `<p><b>${q === S.me ? "Você" : cvN(q)}:</b> ${t}</p>`).join("")}</div>`
-        : `<div class=cv-op>${d.op.map((o, k) => `<button class=cv-o title="${(o.d || "").replace(/"/g, "&quot;")}" onclick=cvOp(${k})><span>${o.ic}</span>${o.t}</button>`).join("")}</div>`
-    }</div>`;
+        ? `${(r.ln || []).map(([q, t]) => fala(q, t)).join("")}<div class="u16-o um"><button type=button class=btn onclick=cvSeg()>Seguir ▸</button></div>`
+        : `${d.abre ? `<p class=u16-t>“${d.abre}”</p>` : ""}<div class=u16-o>${d.op.map((o, k) => `<button type=button class="btn sm" onclick=cvOp(${k})><b>${o.ic} ${o.t}</b>${o.d ? `<small>${o.d}</small>` : ""}</button>`).join("")}</div>`
+    }</div></div>`;
   } else {
     const f = c.feed.slice(-2);
     mid = `<div class=cv-f>${f.map((x) => `<p><span>${x.ic}</span>${x.t}</p>`).join("")}</div>`;
   }
   put(".cv-mid", mid);
-  put(".cv-bt", d ? (d.res ? `<button class=btn onclick=cvSeg()>Seguir</button>` : "") : `${cvMeOn() ? "" : `<button class="btn ghost" onclick=cvAuto()>▶ Próxima conversa</button>`}<button class=btn onclick=cvFim()>🎤 Ir para o palco</button>${cvAcordos().length ? `<button class="btn ghost sm" onclick=cvAcoV()>📒 Acordos</button>` : ""}`);
+  put(".cv-bt", d ? "" : `${cvMeOn() ? "" : `<button class="btn ghost" onclick=cvAuto()>▶ Próxima conversa</button>`}<button class=btn onclick=cvFim()>🎤 Ir para o palco</button>${cvAcordos().length ? `<button class="btn ghost sm" onclick=cvAcoV()>📒 Acordos</button>` : ""}`);
 }
 function cvAcordos() {
   const p = cvS(),

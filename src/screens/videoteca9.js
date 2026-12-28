@@ -834,27 +834,19 @@
   }
   // cada edição já tem o seu elenco: quem está na capa é quem entra no jogo
   const castOf = (i) => VT.casts[i] || (VT.casts[i] = gen(10).map((q) => ({ ...q, uid: newUid() })));
-  const vol = (i) => String(i + 1).padStart(2, "0");
   const won = (q) => /Venc/.test(q.pl || "");
   const byPlace = (a, b) => won(b) - won(a) || (a.pos || 99) - (b.pos || 99);
-  // 8.0: o mesmo cálculo que a temporada vai usar ao começar (sem reservar o número)
-  const nextN = () => {
-    try {
-      return typeof f19Prox == "function" ? f19Prox(false) : snPeek(false, [1, 2, 3].find((n) => !load(n)) || 1);
-    } catch (e) {
-      return 1;
-    }
-  };
+  // número só na fita que já foi ao ar (snN); gravação em andamento, tema da estante e fita virgem ficam sem
   function keepShelf(sv) {
     const L = sv.map(([n, d]) => {
-      if (!saveOk(d)) return { k: "bad", key: "bad" + n, T: SP.bad, no: "FITA " + n, foot: "NAO REPRODUZ", sn: String(n), st: "ERRO", name: "Fita danificada", kick: `Fita ${n}`, sub: "Não dá para continuar", txt: "O conteúdo desta fita não pode ser lido. Apague para liberar o espaço.", del: n };
+      if (!saveOk(d)) return { k: "bad", key: "bad" + n, T: SP.bad, no: "DEFEITO", foot: "NAO REPRODUZ", sn: "!", st: "ERRO", name: "Fita danificada", kick: "Defeito", sub: "Não dá para continuar", txt: "O conteúdo desta fita não pode ser lido. Apague para liberar o espaço.", del: n };
       const s = d.S,
         i = themeOf(s),
         me = d.Q[s.me];
       return {
         k: "save", key: ["sv", n, s.sn, s.ep, me.n, i].join("|"), T: thOf(i), cast: d.Q, hero: s.me, rec: 1, show: 1, del: n,
-        no: UP(snLbl(s)), foot: s.spec ? "ASSISTINDO" : "GRAVANDO", seal: s.fn ? "GRANDE|FINAL" : "EP|" + (s.ep + 1), sn: String(snN(s)), st: s.as ? "AS" : "TEMP",
-        name: SHW_ID[i].n, kick: `${snLbl(s)} · fita ${n}`,
+        no: UP(snLbl(s)), foot: s.spec ? "ASSISTINDO" : "GRAVANDO", seal: s.fn ? "GRANDE|FINAL" : "EP|" + (s.ep + 1), sn: snN(s) == null ? "REC" : String(snN(s)), st: s.as ? "AS" : "TEMP",
+        name: SHW_ID[i].n, kick: snLbl(s),
         sub: `${s.fn ? "Grande Final" : "Episódio " + (s.ep + 1)} · ${s.qs.length} queens na disputa`,
         txt: s.spec ? `${me.n} apagou a luz, mas a temporada continua no ar.` : `${me.n} continua de onde parou.`,
         faces: s.qs.map((x) => d.Q[x]).filter(Boolean), me, btn: "▶ Continuar", air: "De volta ao ar", act: () => cont(n),
@@ -874,17 +866,17 @@
     return P(free.length ? free : all);
   }
   // a fita lacrada é a única que se escolhe; as doze edições ficam na estante para o sorteio
-  function newShelf(nn) {
+  function newShelf() {
     const SE = [["ESTREIA", "#e8203a", "#ffffff"], ["EDIÇÃO|DE OURO", "#ffd24a", "#14031f"], ["SEM|CORTES", "#14031f", "#ffffff"]];
     return [
-      { k: "rnd", key: "rnd", T: SP.rnd, no: "INEDITA", sn: "?", st: "VOL", foot: "LACRADA", name: "Temporada Inédita", kick: `Vai ao ar como Temporada ${nn}`, sub: "Nem a emissora sabe o que tem nesta fita.", txt: "O tema e o elenco são sorteados na hora, entre as doze edições da estante. As três últimas que foram ao ar ficam de fora.", btn: "▶ Sortear e começar", fresh: 1, act: () => ((drawTheme.v = drawTheme()), spin()) },
+      { k: "rnd", key: "rnd", T: SP.rnd, no: "INEDITA", sn: "?", st: "VOL", foot: "LACRADA", name: "Temporada Inédita", kick: "Fita lacrada", sub: "Nem a emissora sabe o que tem nesta fita.", txt: "O tema e o elenco são sorteados na hora, entre as doze edições da estante. As três últimas que foram ao ar ficam de fora.", btn: "▶ Sortear e começar", fresh: 1, act: () => ((drawTheme.v = drawTheme()), spin()) },
     ].concat(
       ED.map((e, i) => {
         const C = castOf(i),
           z = SE[i % 5 == 1 ? 1 : i % 5 == 3 ? 2 : 0];
         return {
-          k: "ed", lock: 1, key: "ed" + i + "|" + C[0].uid, i, T: thOf(i), cast: C, hero: i % 10, no: "VOL " + vol(i), sn: vol(i), st: "VOL", seal: z[0], sealC: z[1], sealT: z[2],
-          name: SHW_ID[i].n, kick: `Tema sorteado · Temporada ${nn}`, sub: SHW_ID[i].s, txt: e.d, faces: C, show: 1, air: "Estreia · Temporada " + nn,
+          k: "ed", lock: 1, key: "ed" + i + "|" + C[0].uid, i, T: thOf(i), cast: C, hero: i % 10, no: "EDICAO", sn: "", st: "TEMA", seal: z[0], sealC: z[1], sealT: z[2],
+          name: SHW_ID[i].n, kick: "Tema sorteado", sub: SHW_ID[i].s, txt: e.d, faces: C, show: 1, air: "Estreia · " + SHW_ID[i].n,
           act: () => {
             VT.theme = i;
             pick(C);
@@ -951,24 +943,23 @@
         };
       });
   }
-  function spShelf(H, nn) {
+  function spShelf(H) {
     const ok = H.length >= 3,
       top = ok ? Object.values(hofQ()).sort((a, b) => b.crowns - a.crowns || b.wins - a.wins).slice(0, 5).map((x) => x.last) : castOf(1);
     return [
       { k: "all", key: "all" + ok + top.map((q) => q.n).join(), T: { ...SP.all, lay: "v5" }, cast: top, hero: 0, sil: ok ? null : "#0a0416", no: "ESPECIAL", foot: "O RETORNO", st: "AS", seal: ok ? "ELAS|VOLTAM" : "EM|BREVE", name: "All Stars", kick: "Especial", sub: "As duas melhores dublam. A vencedora segura o batom.", txt: ok ? "Monte um elenco com até 10 queens das suas temporadas." : "Termine uma temporada: o All Stars abre quando houver queens no Hall da Fama.", btn: "⭐ Montar o elenco", act: ok ? () => allst() : null },
       { k: "mm", key: "mm", T: SP.mm, no: "ESPECIAL", foot: "VOCE JULGA", st: "MM", name: "Modo Madame", kick: "Especial · modo de teste", sub: "O trono está vago. Sente-se.", txt: "Você é a jurada: monta o elenco, escolhe as provas e decide quem fica. Não mexe nos saves nem no Hall da Fama.", btn: "👑 Entrar no Modo Madame", act: () => mmHome() },
-      { k: "eu", key: "eu" + castOf(8)[2].uid, T: { ...SP.eu, lay: "close" }, cast: castOf(8).slice(2, 5), hero: 0, sil: "#3a0a5a", no: "ESPECIAL", foot: "FEITA POR VOCE", st: "EU", seal: "A|ESTRELA", name: "Crie sua queen", kick: `Vai ao ar como Temporada ${nn}`, sub: "Do cílio ao salto, a capa é sua.", txt: "Monte rosto, peruca, roupa e atributos. O resto do elenco e o tema são sorteados.", btn: "✨ Criar minha queen", fresh: 1, act: () => ((VT.theme = null), pick(), cust(1)) },
+      { k: "eu", key: "eu" + castOf(8)[2].uid, T: { ...SP.eu, lay: "close" }, cast: castOf(8).slice(2, 5), hero: 0, sil: "#3a0a5a", no: "ESPECIAL", foot: "FEITA POR VOCE", st: "EU", seal: "A|ESTRELA", name: "Crie sua queen", kick: "Especial", sub: "Do cílio ao salto, a capa é sua.", txt: "Monte rosto, peruca, roupa e atributos. O resto do elenco e o tema são sorteados.", btn: "✨ Criar minha queen", fresh: 1, act: () => ((VT.theme = null), pick(), cust(1)) },
     ];
   }
   function shelves() {
     const H = hofl(),
-      sv = [1, 2, 3].map((n) => [n, load(n)]).filter((x) => x[1]),
-      nn = nextN();
+      sv = [1, 2, 3].map((n) => [n, load(n)]).filter((x) => x[1]);
     return [
       { k: "keep", n: "Continuar", L: keepShelf(sv) },
-      { k: "new", n: "Novas temporadas", L: newShelf(nn) },
+      { k: "new", n: "Novas temporadas", L: newShelf() },
       { k: "rep", n: "Reprises", L: repShelf(H, sv.map(([, d]) => d.S && d.S.sn)) },
-      { k: "sp", n: "Especiais", L: spShelf(H, nn) },
+      { k: "sp", n: "Especiais", L: spShelf(H) },
     ].filter((s) => s.L.length);
   }
   function clone(c) {
@@ -1086,7 +1077,7 @@
       VT.tune = performance.now();
     }
     const o = A.querySelector(".vt-osd");
-    o.textContent = it.k == "ed" ? "CANAL " + vol(it.i) : it.k == "rnd" ? "CANAL ??" : it.k == "save" ? "REC" : "VÍDEO " + (VT.sh + 1);
+    o.textContent = it.k == "ed" || it.k == "rnd" ? "CANAL ??" : it.k == "save" ? "REC" : "PLAY";
     o.classList.remove("go");
     void o.offsetWidth;
     o.classList.add("go");
@@ -1118,7 +1109,7 @@
       it.faces ? `<div class=vt-faces role=img aria-label="elenco">${it.faces.slice(0, 10).map((q) => `<span class="${it.me === q ? "me" : ""}" title="${esc(q.n)}">${av({ ...q, id: 999 }, 40)}</span>`).join("")}</div>` : ""
     }<div class=vt-act>${it.btn ? `<button type=button class="btn big" ${it.act || it.to ? "" : "disabled"} onclick="VT.go()">${it.btn}</button>` : ""}${
       it.del ? `<button type=button class="btn sm ghost vt-del" onclick="VT.del(${it.del})">🗑️ Apagar fita</button>` : ""
-    }</div>${one ? `<p class=vt-warn>As 3 fitas estão ocupadas. Começar outra temporada grava por cima da fita 1${saveOk(one) ? ` (${esc(one.Q[one.S.me].n)})` : ""}.</p>` : ""}`;
+    }</div>${one ? `<p class=vt-warn>As 3 fitas estão ocupadas. Começar outra temporada grava por cima da fita ${saveOk(one) ? `de ${esc(one.Q[one.S.me].n)}` : "danificada"}.</p>` : ""}`;
     const T = it.k == "new" ? { ...it.T, r: ["#ffffff", "#e8dcc4"], o: "#14031f", x: "#7a6a50" } : it.T,
       low = innerHeight < 660;
     el.querySelector(".vt-name").appendChild(clone(logo(T, innerWidth <= 1180 ? 106 : 128, low ? 34 : T.ln.length > 2 ? 58 : 46)));

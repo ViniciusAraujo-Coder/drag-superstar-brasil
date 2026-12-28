@@ -25,7 +25,7 @@ function lab24Tags(x) {
     v = (x.o && x.o.v) || "",
     T = [];
   if (/^(cena7|terror7|filme23|comercial7)$/.test(k)) T.push("atuacao");
-  if (/^(roast7|veneno7)$/.test(k) || (k == "comedia7" && v != "imita")) T.push("comedia");
+  if (/^(roast7|veneno7|fantoche33)$/.test(k) || (k == "comedia7" && v != "imita")) T.push("comedia");
   if (/^(impro|stand|talk)$/.test(k)) T.push("impro");
   if (/^(costura7|look)$/.test(k)) T.push("costura");
   if (/^(make7|make|transf7|marca7)$/.test(k)) T.push("make");
@@ -73,7 +73,7 @@ function lab24Temp(it) {
   if (!Array.isArray(Q) || Q.length < 6) reset([]);
   const me = LAB24.me != null && Q[LAB24.me] ? LAB24.me : 0;
   ASM = LAB24.as ? 1 : 0;
-  S = { me, qs: Q.map((q) => q.id), ep: 0, rel: {}, en: 80, mo: 70, fame: {}, hist: {}, pts: {}, stars: {}, log: [], prep: 0, glam: 0, ap: 4, ally: {}, mw: -1, elo: [], fn: 0, spec: 0, ret: 0, rom: {}, dif: typeof DIF != "undefined" ? DIF : 0, as: ASM, rt: 0, sn: 0, sab: {}, guard: 0, dr: null, hd: null, fmt: "solo", tm: null, un: [], pactT: 0, pp: null, pact: null, opact: null, eep: {}, win: null, slot: LAB24SLOT, pa: [], pr: [], lab: 1 };
+  S = { me, qs: Q.map((q) => q.id), ep: 0, rel: {}, en: 80, mo: 70, fame: {}, hist: {}, pts: {}, stars: {}, log: [], prep: LAB24.ens ? 30 : 0, glam: 0, ap: 4, ally: {}, mw: -1, elo: [], fn: 0, spec: 0, ret: 0, rom: {}, dif: typeof DIF != "undefined" ? DIF : 0, as: ASM, rt: 0, sn: 0, sab: {}, guard: 0, dr: null, hd: null, fmt: "solo", tm: null, un: [], pactT: 0, pp: null, pact: null, opact: null, eep: {}, win: null, slot: LAB24SLOT, pa: [], pr: [], lab: 1 };
   S.epi = Array(8).fill(it.epi || 0);
   Q.forEach((q) => {
     S.fame[q.id] = 50;
@@ -114,7 +114,8 @@ function lab24Lista() {
         : L0.filter(([x]) => tg(x).includes(LAB24.c)).map(card).join("") || `<p class=lab24-0>Nenhuma prova deste tipo aqui.</p>`;
   A.innerHTML = `<div class=lab24><header><h2>🧪 Galeria de provas</h2><p>Jogue qualquer prova solta, sem temporada. Nada aqui conta para os seus saves.</p></header>
 <nav class=lab24-f>${F0.map(([k, n]) => `<button type=button class="btn small ${LAB24.f == k ? "" : "ghost"}" onclick="lab24F('${k}')">${n}</button>`).join("")}
-<label class=lab24-as><input type=checkbox ${LAB24.as ? "checked" : ""} onchange="LAB24.as=this.checked?1:0"> 🌟 All Stars</label></nav>
+<label class=lab24-as><input type=checkbox ${LAB24.as ? "checked" : ""} onchange="LAB24.as=this.checked?1:0"> 🌟 All Stars</label>
+<label class=lab24-as title="muda a dificuldade das provas principais"><input type=checkbox ${LAB24.ens ? "checked" : ""} onchange="LAB24.ens=this.checked?1:0"> 🎭 Ensaiada</label></nav>
 <div class=lab24-b><nav class=lab24-cats aria-label=categorias>${[["todas", "📚", "Todas"]].concat(LAB24CAT).map(([c, ic, n]) => {
     const q = nC(c);
     return `<button type=button class="${LAB24.c == c ? "on" : ""}"${q ? "" : " disabled"} onclick="lab24C('${c}')"><b>${ic}</b><span>${n}</span><i>${q}</i></button>`;

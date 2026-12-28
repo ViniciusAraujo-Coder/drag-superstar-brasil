@@ -63,14 +63,16 @@ Uma temporada sorteia 7 episódios do banco (`EPOOL` = 7 clássicos + 9 extras e
 
 | Desafio | Pesos da prova (exemplo) | Minijogo principal |
 |---|---|---|
-| Design Challenge "Lixo de Luxo" | Costura 60% · Passarela 25% · Atuação 15% | Ateliê (escolha e costura de materiais) |
-| Show de Imitações | Humor 55% · Atuação 35% · Lip Sync 10% | Piada (escolha + timing) |
-| Musical "Samba-Enredo das Perucas" | Dança 40% · Lip Sync 30% · Atuação 30% | Dança (ritmo) |
-| Acting "Novela das 9" | Atuação 60% · Humor 25% · Lip Sync 15% | Novela (emoções no tempo certo) |
-| Baile "3 Looks" | Passarela 45% · Costura 40% · Atuação 15% | Ateliê |
-| Roast da Werk Room | Humor 70% · Atuação 20% · Lip Sync 10% | Piada |
-| Makeover "Mães, Tias e Vizinhos" | Costura 40% · Passarela 30% · Humor 15% · Atuação 15% | Maquiagem |
+| Design Challenge "Lixo de Luxo" | Costura 70% · Passarela 30% | Ateliê (escolha e costura de materiais) |
+| Show de Imitações | Humor 60% · Atuação 30% · Lip Sync 10% | Painel de famosas |
+| Musical "Samba-Enredo das Perucas" | Dança 45% · Lip Sync 40% · Atuação 15% | Dança (ritmo) |
+| Acting "Novela das 9" | Atuação 60% · Humor 20% · Lip Sync 20% | Novela (emoções no tempo certo) |
+| Baile "3 Looks" | Passarela 45% · Costura 45% · Dança 10% | Ateliê |
+| Roast da Werk Room | Humor 75% · Atuação 15% · Lip Sync 10% | Roast ao Vivo |
+| Makeover "Mães, Tias e Vizinhos" | Costura 45% · Passarela 30% · Humor 25% | Maquiagem |
 | Extras | Girl Group, Reading, Comercial de TV, Filme de Terror, Cozinha da Diva, Lance sua Marca, Show de Talentos, Drag Família, Escola de Samba | variados |
+
+Toda temporada tem moda, comédia, atuação e palco (pesos em `src/systems/equilibrio35.js`). O ensaio da Werk Room muda a dificuldade da prova principal (`preparo35.js`).
 
 Cada episódio também tem **tema de passarela** com pesos próprios (ex. Terror, Camp, Alta-Costura, Preto e Branco).
 

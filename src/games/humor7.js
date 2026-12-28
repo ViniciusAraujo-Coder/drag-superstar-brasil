@@ -13,7 +13,7 @@ const h7Sh = (L) => L.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0])
 const h7Cl = (x, a, b) => Math.max(a, Math.min(b, x));
 const h7Esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const h7St = (k) => (Q[S.me] && Q[S.me].s && Q[S.me].s[k]) || 50;
-const h7Sk = (k) => (h7St(k) - 50) / 50;
+const h7Sk = (k) => Math.max(-1, Math.min(1.1, (h7St(k) - 50) / 50 + (typeof pr35 == "function" ? pr35() : 0))); // 35.0: o ensaio entra aqui
 const h7First = (i) => (Q[i] ? Q[i].n.split(" ")[0] : "ela");
 
 // ---------- peças ----------

@@ -107,7 +107,7 @@ function pzHtml() {
       ins && !S.spec && S.ph == "show"
         ? `<p class=sm>💾 Durante o episódio o jogo não salva. Ele salva sozinho no começo de cada episódio e quando você salva na Werk Room.</p><button class="btn ghost" onclick="optsClose();window.title()">🚪 Voltar ao menu (perde o progresso deste episódio)</button>`
         : ins && !S.spec
-        ? `<button class=btn onclick="save();toast('Temporada salva no slot ${S.slot}.','💾')">💾 Salvar agora</button><button class="btn ghost" onclick="save();optsClose();window.title()">🚪 Salvar e voltar ao menu</button>`
+        ? `<button class=btn onclick="save();toast('Temporada salva.','💾')">💾 Salvar agora</button><button class="btn ghost" onclick="save();optsClose();window.title()">🚪 Salvar e voltar ao menu</button>`
         : INS
           ? `<button class="btn ghost" onclick="optsClose();window.title()">🚪 Voltar ao menu</button>`
           : ""

@@ -159,15 +159,14 @@ ${lock.length ? `<p class=p8-lk>🔒 Falta descobrir: ${lock.map((x) => x[1].toL
       k = arcOf(),
       a = S.arc || {};
     return `<div class=p8-p><section class=p8-c><div class=p8-hd>${av(q, 64)}<div><b>${q.n}</b><small>${q.p}</small><small>${S.pts[S.me]} pontos · ${S.stars[S.me]} ⭐ · ${S.qs.length} na disputa</small></div></div>
-<div class=p8-rs>${ring("⚡", "Energia", S.en, "Energia baixa derruba a prova")}${ring("💗", "Moral", S.mo, "Moral vem das alianças")}${ring("⭐", "Fama", S.fame[S.me], "Fama pesa com os jurados")}</div>
-<p class=p8-tip>Energia baixa derruba a prova, moral vem das alianças e fama pesa com os jurados.</p>
+<p class=p8-tip>⚡ Energia, 💗 Moral e ⭐ Fama ficam na barra de baixo. Energia baixa derruba a prova, moral vem das alianças e fama pesa com os jurados.</p>
 <div class=p8-id>${av({ o: civO(q) }, 56)}<p>Fora do drag: <b>${id.nome}</b>, ${id.ident} (${id.pron}).</p></div></section>
 <section class=p8-c><h4>Habilidades</h4>${sk.map(([s, v]) => `<div class="p8-s${v == mx ? " top" : ""}"><i>${SKI[s] || "✨"}</i><span>${L[s]}</span><u><em style="width:${pct(v)}%"></em></u><b>${v}</b></div>`).join("")}
 <h4>Pronta para este episódio</h4><div class=p8-t>${[`🎭 Ensaio +${S.prep}`, `💄 Glam +${S.glam}`, `🛡️ Look ${S.guard ? "protegido" : "sem proteção"}`, `🎤 Lip sync +${S.lsb || 0}`].map((x) => `<span>${x}</span>`).join("")}</div></section>
 <section class="p8-c wide"><h4>Como a edição mostra você</h4><p class=p8-tip>${k ? `<b>${ARC[k].ic} ${ARC[k].n}.</b> ${ARC[k].d}` : "Ainda em aberto. O tom que você mais repetir no confessionário vira a sua narrativa."}</p><div class=p8-to>${Object.values(TONES)
       .map((o) => `<span class="${k && k == o.arc ? "on" : ""}"><i>${o.ic}</i><b>${o.n}</b><small>${a[o.arc] || 0}×</small></span>`)
       .join("")}</div></section>
-<section class="p8-c wide"><h4>Sua carreira</h4><div class=trk>${h.map((x, n) => (x ? `<span class="pill ${x}">ep ${n + 1}: ${LB[x]}</span>` : "")).join("") || "<span class=p8-tip>Sua história começa no primeiro desfile.</span>"}</div><details><summary>Ranking da temporada</summary>${tbl()}</details></section></div>`;
+<section class="p8-c wide p8-rkl"><h4>Sua carreira</h4><p class=p8-tip>Sua colocação e o resultado de cada episódio, ao lado das outras queens, ficam no 🏆 Ranking.</p><button class="btn sm" onclick="tabO('tra')">🏆 Ver o ranking</button></section></div>`; // 23.x: a tabela repetida saiu daqui
   };
 
   // ---------- 📋 Acordos: um cartão por acordo ----------

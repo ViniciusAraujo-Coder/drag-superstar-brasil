@@ -42,7 +42,7 @@ function syRel(x, y) {
 const SYK = {
   win: ["👑", 2], mywin: ["👑", 3], elim: ["💡", 2], surv: ["💋", 2], ds: ["✨", 3], dx: ["💔", 3], ret: ["🔙", 3],
   exp: ["🚫", 3], des: ["😢", 3], r2f: ["🕊️", 3], f2r: ["💢", 2], riv: ["⚔️", 2], rom: ["💘", 2], ally: ["🤝", 1],
-  fav: ["📣", 2], favlost: ["📉", 2], come: ["🔥", 3], arc: ["📺", 2], rivlip: ["⚔️", 3], crown: ["👑", 3], as: ["💄", 2],
+  fav: ["📣", 2], favlost: ["📉", 2], come: ["🔥", 3], arc: ["📺", 2], rivlip: ["⚔️", 3], crown: ["👑", 3], as: ["💄", 2], leg: ["💄", 2],
 };
 function syText(e) {
   const a = e.a != null ? Q[e.a].n : "",
@@ -52,6 +52,7 @@ function syText(e) {
     case "mywin": return `Sua vitória em ${e.c ? "“" + e.c + "”" : "um desafio"}`;
     case "elim": return `${a} perdeu o lip sync para ${b} e apagou a luz`;
     case "as": return `${b} venceu o Lip Sync pelo Legado e escreveu ${a} no batom`;
+    case "leg": return `${a} venceu ${b} no Lip Sync pelo Legado e ficou com o batom`;
     case "surv": return `${a} venceu o lip sync contra ${b}${e.n > 1 ? ` (${e.n}º lip sync que sobrevive)` : ""}`;
     case "rivlip": return `Lip sync entre rivais: ${a} venceu ${b}`;
     case "ds": return `BRILHO DUPLO: ${a} e ${b} foram salvas juntas pela Madame`;
@@ -557,6 +558,14 @@ function syAfterElim(w, l, t, ls) {
     return syDxScene(a, b);
   }
   if (t == "as") {
+    // 23.x: guarda também quem venceu o Lip Sync pelo Legado e contra quem (antes só o nome no batom ficava)
+    const o = (ls || []).find((i) => i !== w);
+    if (o != null && Q[o]) {
+      syChr("leg", { a: w, b: o });
+      const lg = (S.lgw = S.lgw || {});
+      lg[w] = (lg[w] || 0) + 1;
+      (S.lgh = S.lgh || []).push([w, o, S.ep]);
+    }
     syChr("as", { a: l, b: w });
     return;
   }
@@ -1396,60 +1405,7 @@ lipGame = function (opp, title, hdr, n, cb) {
 // =====================================================================
 // 🎵 TRILHAS: uma música para cada momento, com transição suave
 // =====================================================================
-Object.assign(TR2, {
-  werk2: { b: 104, prog: [[57, 60, 64, 67], [62, 65, 69, 72], [55, 59, 62, 65], [60, 64, 67, 71]], sty: "funk", n: "Camarim em Chamas" },
-  samba: { b: 102, prog: [[60, 64, 67], [57, 60, 64], [62, 65, 69], [55, 59, 62]], sty: "samba", n: "Batuque de Lantejoula" },
-  prep: { b: 116, prog: [[64, 67, 71], [60, 64, 67], [62, 65, 69], [59, 62, 67]], sty: "pop", n: "Contagem Regressiva" },
-  game: { b: 132, prog: [[60, 64, 67], [65, 69, 72], [62, 65, 69], [67, 71, 74]], sty: "chip", n: "Arcade de Strass" },
-  game2: { b: 124, prog: [[57, 60, 64], [53, 57, 60], [55, 59, 62], [52, 56, 59]], sty: "chip", n: "Pixel Purpurina" },
-  runway: { b: 124, prog: [[62, 65, 69], [58, 62, 65], [60, 64, 67], [57, 60, 64]], sty: "house", n: "Passarela Elétrica" },
-  cine: { b: 80, prog: [[57, 60, 64], [53, 57, 60], [50, 53, 57], [52, 56, 59]], sty: "cine", n: "Suspense" },
-  dsave: { b: 120, prog: [[60, 64, 67, 72], [65, 69, 72, 76], [57, 60, 64, 69], [67, 71, 74, 79]], sty: "disco", n: "Brilho Duplo" },
-  dx: { b: 60, prog: [[57, 60, 64], [53, 57, 60], [52, 55, 59], [52, 56, 59]], sty: "ballad", n: "Apagão" },
-  unt: { b: 88, prog: [[62, 65, 69, 72], [67, 71, 74, 77], [60, 64, 67, 71], [57, 60, 64, 67]], sty: "lounge", n: "Bastidores" },
-  finale: { b: 72, prog: [[60, 64, 67, 71], [57, 60, 64, 67], [53, 57, 60, 64], [55, 59, 62, 67]], sty: "ballad", n: "Grande Final" },
-  l5: { b: 118, prog: [[62, 65, 69], [57, 60, 64], [60, 64, 67], [55, 59, 62]], sty: "samba", n: "Avenida de Strass" },
-  l6: { b: 126, prog: [[64, 67, 71], [62, 65, 69], [60, 64, 67], [59, 62, 66]], sty: "house", n: "Peruca ao Vento" },
-  l7: { b: 100, prog: [[57, 60, 64], [55, 58, 62], [53, 57, 60], [52, 56, 59]], sty: "funk", n: "Batom de Fogo" },
-});
-{
-  const ms9 = mStep;
-  mStep = function (s, t) {
-    const T3 = MU.trk;
-    if (!T3 || !["samba", "chip", "cine"].includes(T3.sty)) return ms9(s, t);
-    const q = s % 16,
-      bar = Math.floor(s / 16) % 4,
-      ch = T3.prog[bar],
-      r = ch[0],
-      ph = Math.floor(s / 64) % 2,
-      six = 60 / T3.b / 4;
-    if (T3.sty == "samba") {
-      if (q == 0 || q == 8) vKick(t, 0.3);
-      if (q == 4 || q == 12) vKick(t, 0.75); // surdo de primeira
-      vNoise(t, 0.018, 6000, q % 4 == 0 ? 0.07 : 0.035); // ganzá
-      if ([0, 3, 6, 10, 12].includes(q)) vOsc(t, 2350, 0.03, "square", 0.025, 5000); // tamborim
-      if (q == 2 || q == 10) vOsc(t, mf2(r + 19), 0.09, "triangle", 0.05);
-      if (q == 6 || q == 14) vOsc(t, mf2(r + 24), 0.09, "triangle", 0.04); // agogô
-      if (q % 4 == 0) vOsc(t, mf2(r - 24 + (q == 8 ? 7 : 0)), six * 3, "triangle", 0.18, 600);
-      if ([0, 6, 8, 14].includes(q)) ch.forEach((n) => vOsc(t, mf2(n), six * 1.2, "triangle", 0.028, 2200)); // cavaquinho
-      if (ph && [0, 3, 6, 10].includes(q)) vOsc(t, mf2(ch[(s >> 1) % ch.length] + 12), six * 1.6, "square", 0.03, 3000);
-    } else if (T3.sty == "chip") {
-      if (q % 4 == 0) vKick(t, 0.5);
-      if (q == 4 || q == 12) vNoise(t, 0.06, 3000, 0.12);
-      if (q % 2 == 1) vNoise(t, 0.02, 9000, 0.04);
-      vOsc(t, mf2(ch[q % ch.length] + 12 + (ph ? 12 : 0)), six * 0.9, "square", 0.032, 4000);
-      if (q % 8 == 0) vOsc(t, mf2(r - 12), six * 7, "triangle", 0.12, 900);
-    } else {
-      if (q == 0) {
-        vOsc(t, mf2(r - 24), six * 16, "sawtooth", 0.06, 300);
-        ch.forEach((n) => vOsc(t, mf2(n), six * 16, "sine", 0.03));
-      }
-      if (q % 4 == 0) vKick(t, 0.22 + (bar == 3 ? 0.2 : 0));
-      if (q % 2 == 0) vOsc(t, mf2(r + 12 + (q % 8 == 0 ? 0 : 7)), six * 0.6, "triangle", 0.022, 2000);
-      if (bar == 3 && q >= 12) vNoise(t, 0.04, 4000, 0.03 + (q - 12) * 0.02);
-    }
-  };
-}
+// as faixas em si ficam em trilha31.js; aqui, só qual toca em cada momento
 Object.assign(MUSK, { mini: "prep", unt: "unt", ftalk: "finale", recap: "cine", dsave: "dsave", dxout: "dx", game: "game" });
 {
   const au9 = auScene;

@@ -70,6 +70,8 @@
 .vt-act .btn { margin: 0; }
 .vt-act .btn.big { flex: 1 1 100%; padding: 16px 18px; font-size: 13px; }
 .vt-act .btn.sm { font: 20px/1 VT323, monospace; padding: 9px 14px; }
+/* fita gravada: "Apagar" fica ao lado de "Continuar", sempre à vista */
+.vt-act:has(.vt-del) .btn.big { flex: 1 1 190px; }
 .vt-act .btn.sure { background: #c01030; }
 .vt-info .vt-warn { margin-top: 12px; padding: 8px 12px; border-left: 4px solid #ffd24a; background: #000a; font-size: 19px; line-height: 1.15; color: #ffe9a8; }
 
@@ -108,6 +110,11 @@
   .vt-main { grid-template-columns: minmax(0, 1fr) 330px; }
   .vt-sc { padding-left: 18px; padding-right: 18px; }
 }
+@media (max-height: 760px) {
+  .vt h1.vt-name { margin: 6px 0 8px; }
+  .vt-name canvas { zoom: 2.4; }
+  .vt-faces, .vt-act { margin-top: 10px; }
+}
 @media (max-height: 660px) {
   .vt-logo canvas { height: 63px; }
   .vt-sc { padding-top: 10px; padding-bottom: 8px; }
@@ -115,6 +122,7 @@
   .vt-faces { margin-top: 8px; }
   .vt-act { margin-top: 10px; }
   .vt-act .btn.big { padding: 12px; }
+  .vt-name canvas { zoom: 2; }
 }
 @media (prefers-reduced-motion: reduce) {
   .vt-row, .vt-it, .vt-bx { transition: none; }

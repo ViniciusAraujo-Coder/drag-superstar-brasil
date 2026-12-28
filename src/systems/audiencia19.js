@@ -343,7 +343,7 @@ function a19Dem() {
       if (arc) st.push(`Terminar “${arc}”`);
       if (g.crowns) st.push("Defender a coroa diante das novas");
       if (!st.length) st.push("Mostrar o que o público viu nela");
-      return { k: g.k, n: q.n, q, dem, mot, tipo: ["Redenção", "Eliminação controversa", "História inacabada"].includes(mot) ? "redenção" : "popularidade", pop: Math.round(pop), tv: Math.round(tv), pos, crowns: g.crowns, orig: orig ? snLbl(orig) : "", posTx: typeof posShort == "function" ? posShort(g.last) : "", mom, st, hist, tem };
+      return { k: g.k, n: q.n, q, dem, mot, tipo: ["Redenção", "Eliminação controversa", "História inacabada"].includes(mot) ? "redenção" : "popularidade", pop: Math.round(pop), tv: Math.round(tv), pos, crowns: g.crowns, orig: orig ? snLbl(orig) : "", posTx: typeof posShort == "function" ? posShort(g.last) : "", mom, st, hist, tem, inj, riv, arc, tal: Math.round(tal), parte, vezes }; // 23.x: parte/riv/inj/arc também saem, para a escolha do All Stars explicar o pedido
     })
     .sort((a, b) => b.dem - a.dem);
 }
@@ -513,7 +513,7 @@ function a19AS() {
   allst = window.allst = function () {
     const r = as0.apply(this, arguments);
     try {
-      if (!F19.dom) return r;
+      if (!F19.dom || A.querySelector(".as39")) return r; // 23.x: o pedido do público agora está em cada cartão e na ordem "Mais pedidas"
       const D = a19Dem().slice(0, 6),
         b = A.querySelector(".asbar");
       if (D.length && b)

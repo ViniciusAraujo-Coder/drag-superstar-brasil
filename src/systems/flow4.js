@@ -143,6 +143,8 @@ function snN(x) {
   if (!x) return 1;
   if (x.sl != null) return x.sl;
   if (x.inc) return null; // 15.0: ficou sem final, não tem número
+  // fita guardada (save lido do disco): sem lançamento não há número; o sn é só um contador interno
+  if (x !== S && x.qs && !x.mm) return null;
   if (x === S ? S.pid != null : x.prod != null) return null; // gravada, esperando ir ao ar
   if (x === S && S) {
     // save antigo sem sl: procura a própria temporada no Hall da Fama

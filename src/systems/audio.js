@@ -7,21 +7,35 @@ mCtx = function () {
   if (!MU.ctx) {
     const C2 = window.AudioContext || window.webkitAudioContext;
     if (!C2) return null;
+    // 23.x: o volume do jogador fica DEPOIS do compressor. Antes ficava antes, e o compressor
+    // (que tem ganho automático de compensação) devolvia boa parte do som que o controle tirava.
     const c = (MU.ctx = new C2()),
-      comp = c.createDynamicsCompressor();
-    comp.threshold.value = -14;
-    comp.knee.value = 10;
-    comp.ratio.value = 4;
-    comp.attack.value = 0.004;
-    comp.release.value = 0.2;
+      comp = () => {
+        const k = c.createDynamicsCompressor();
+        k.threshold.value = -14;
+        k.knee.value = 10;
+        k.ratio.value = 4;
+        k.attack.value = 0.004;
+        k.release.value = 0.2;
+        return k;
+      };
     AU.master = c.createGain();
-    AU.master.connect(comp);
-    comp.connect(c.destination);
+    AU.master.connect(c.destination);
+    // música: entrada (AU.mus, usada para as transições) -> compressor -> volume da música -> mestre
     AU.mus = c.createGain();
-    AU.mus.connect(AU.master);
+    AU.musV = c.createGain();
+    const cm = comp();
+    AU.mus.connect(cm);
+    cm.connect(AU.musV);
+    AU.musV.connect(AU.master);
+    // efeitos: entrada -> compressor -> volume dos efeitos -> mestre
     AU.sfx = c.createGain();
-    AU.sfx.connect(AU.master);
-    // eco curto (sala de teatro) só para os efeitos
+    AU.sfxV = c.createGain();
+    const cs = comp();
+    AU.sfx.connect(cs);
+    cs.connect(AU.sfxV);
+    AU.sfxV.connect(AU.master);
+    // eco curto (sala de teatro) só para os efeitos: volta antes do compressor, então obedece ao volume
     try {
       const dl = c.createDelay(0.5),
         fb = c.createGain(),
@@ -37,7 +51,7 @@ mCtx = function () {
       lp.connect(fb);
       fb.connect(dl);
       lp.connect(wet);
-      wet.connect(AU.master);
+      wet.connect(cs);
     } catch (e) {}
     MU.out = AU.mus;
     const nb = c.createBuffer(1, c.sampleRate * 0.5, c.sampleRate),
@@ -49,13 +63,19 @@ mCtx = function () {
   if (MU.ctx.state == "suspended") MU.ctx.resume();
   return MU.ctx;
 };
+// o ouvido percebe volume de forma curva: com o controle linear, 50% ainda soava quase cheio.
+// Por isso o valor do controle vai ao quadrado (50% -> 1/4 da potência) e 0% é silêncio de verdade.
+const auCurva = (v) => Math.max(0, Math.min(1, +v || 0)) ** 2;
 function auVol() {
   if (!AU.mus || !MU.ctx) return;
-  const t = MU.ctx.currentTime;
+  const t = MU.ctx.currentTime,
+    pz = G.paused ? 0.35 : 1;
   AU.master.gain.setTargetAtTime(MUTE ? 0 : 1, t, 0.03);
-  AU.mus.gain.setTargetAtTime(0.55 * CFG.mus * (G.paused ? 0.35 : 1), t, 0.08);
-  AU.sfx.gain.setTargetAtTime(CFG.sfx, t, 0.02);
-  if (MU.audio) MU.audio.volume = Math.max(0, Math.min(1, 0.85 * CFG.mus * (G.paused ? 0.35 : 1)));
+  AU.mus.gain.setTargetAtTime(1, t, 0.08);
+  AU.musV.gain.setTargetAtTime(0.8 * auCurva(CFG.mus) * pz, t, 0.05);
+  AU.sfxV.gain.setTargetAtTime(1.25 * auCurva(CFG.sfx), t, 0.02);
+  // faixa do próprio jogador (lip sync): fica fora do mixer, então segue a mesma curva e o mudo
+  if (MU.audio) MU.audio.volume = MUTE ? 0 : Math.min(1, 1.36 * auCurva(CFG.mus) * pz);
 }
 // os bipes antigos também passam pelo barramento de efeitos
 tone = function (f, d, t = 0, ty = "square", v = 0.06) {
@@ -218,91 +238,7 @@ function sfx(k) {
   } catch (e) {}
 }
 
-// ---------- trilhas novas e estilos "tenso" e "balada" ----------
-Object.assign(TR2, {
-  werk: {
-    b: 100,
-    prog: [
-      [62, 65, 69, 72],
-      [60, 64, 67, 71],
-      [58, 62, 65, 69],
-      [57, 61, 64, 67],
-    ],
-    sty: "lounge",
-    n: "Werk Room",
-  },
-  tense: {
-    b: 86,
-    prog: [
-      [57, 60, 64],
-      [57, 60, 64],
-      [53, 57, 60],
-      [52, 56, 59],
-    ],
-    sty: "tense",
-    n: "Veredito",
-  },
-  ballad: {
-    b: 70,
-    prog: [
-      [57, 60, 64, 67],
-      [53, 57, 60, 64],
-      [48, 52, 55, 59],
-      [55, 59, 62, 65],
-    ],
-    sty: "ballad",
-    n: "Lantejoula",
-  },
-  conf: {
-    b: 92,
-    prog: [
-      [60, 63, 67, 70],
-      [58, 62, 65, 68],
-      [56, 60, 63, 67],
-      [55, 59, 62, 65],
-    ],
-    sty: "ballad",
-    n: "Confessionário",
-  },
-  anthem: {
-    b: 122,
-    prog: [
-      [60, 64, 67],
-      [55, 59, 62],
-      [57, 60, 64],
-      [53, 57, 60],
-    ],
-    sty: "disco",
-    n: "Coroação",
-  },
-});
-{
-  const ms0 = mStep;
-  mStep = function (s, t) {
-    const T3 = MU.trk;
-    if (!T3 || (T3.sty != "tense" && T3.sty != "ballad")) return ms0(s, t);
-    const q = s % 16,
-      bar = Math.floor(s / 16) % 4,
-      ch = T3.prog[bar],
-      r = ch[0],
-      six = 60 / T3.b / 4;
-    if (T3.sty == "tense") {
-      if (q == 0) vKick(t, 0.55);
-      if (q == 8) vKick(t, 0.3);
-      if (q % 2 == 0) vOsc(t, mf2(r - 24), six * 1.4, "sawtooth", 0.11, 320);
-      if (q == 0) ch.forEach((n) => vOsc(t, mf2(n), six * 15, "triangle", 0.028, 1300));
-      if (q == 12 && bar % 2) vOsc(t, mf2(ch[2] + 24), six * 5, "sine", 0.04);
-      if (q % 4 == 2) vNoise(t, 0.02, 9000, 0.025);
-    } else {
-      if (q == 0) {
-        ch.forEach((n) => vOsc(t, mf2(n), six * 16, "sine", 0.04));
-        vOsc(t, mf2(r - 24), six * 14, "triangle", 0.13, 500);
-      }
-      if (q % 4 == 0) vOsc(t, mf2(ch[(q / 4) % ch.length] + 12), six * 5, "triangle", 0.045, 2400);
-      if (q == 14 && bar == 3) vOsc(t, mf2(ch[1] + 24), six * 6, "sine", 0.025);
-    }
-  };
-}
+// as músicas (TR2) e a banda que as toca (mStep) ficam em trilha31.js
 
 // ---------- diretor de trilha: cada cena tem sua música ----------
 const MUSK = {

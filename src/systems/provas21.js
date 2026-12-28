@@ -11,7 +11,7 @@
 // pv21Ver() mostra no console a temporada atual com as famílias.
 // =====================================================================
 const PV21 = { K: "dsb_prov21", MAXF: 2, ult: null };
-const pv21Fam = (i) => (EPOOL[i] ? (typeof mg4Fam == "function" ? mg4Fam(xkOf(EPOOL[i])[0]) : xkOf(EPOOL[i])[0]) : "?");
+const pv21Fam = (i) => (typeof eq35Cat == "function" && eq35Cat(i)) || (EPOOL[i] ? (typeof mg4Fam == "function" ? mg4Fam(xkOf(EPOOL[i])[0]) : xkOf(EPOOL[i])[0]) : "?");
 function pv21Hist() {
   try {
     const h = JSON.parse(localStorage.getItem(PV21.K) || "[]");
@@ -50,10 +50,10 @@ function pv21Custo(L, rec) {
     if (e.run) runs[e.run] = (runs[e.run] || 0) + 1;
     c += (rec[e.t] || 0) * 6;
   });
-  for (const k in f) if (f[k] > PV21.MAXF) c += (f[k] - PV21.MAXF) * 60;
+  if (typeof EQ35 == "undefined") for (const k in f) if (f[k] > PV21.MAXF) c += (f[k] - PV21.MAXF) * 60;
   for (const k in x) if (x[k] > 1) c += (x[k] - 1) * 70; // 16.1: o mesmo jogo duas vezes só se não houver saída
   for (const k in runs) if (runs[k] > 1) c += (runs[k] - 1) * 40;
-  c -= Object.keys(f).length * 5; // mais famílias diferentes, melhor
+  if (typeof EQ35 == "undefined") c -= Object.keys(f).length * 5; // mais famílias diferentes, melhor
   return c;
 }
 // reordena para não ter família repetida em episódios seguidos (a primeira prova fica onde está)

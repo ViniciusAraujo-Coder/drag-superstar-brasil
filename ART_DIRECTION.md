@@ -19,7 +19,7 @@ Os três pilares do jogo — **GLAMOUR + COMPETIÇÃO + PERSONALIDADE** — vira
 | Personalidade | Cada queen tem silhueta própria (peruca, figurino, cor de pele, acessório) | Elenco no palco, retratos do painel de jurados |
 
 ### O universo é original
-O formato lembra os reality shows de competição drag, mas **nenhuma marca, bordão, nome de quadro ou pessoa real do programa de TV aparece no jogo**. Use sempre o vocabulário do universo:
+O formato lembra os reality shows de competição drag, mas **nenhuma marca, bordão, nome de quadro ou pessoa real do programa de TV aparece no jogo**. Use sempre o vocabulário do universo: Exceção pedida pelo autor em dez/2026: o Show de Imitações homenageia, em caricatura, personagens e artistas da TV e da internet brasileiras.
 
 | Momento | Nome no universo do jogo |
 |---|---|
@@ -176,6 +176,7 @@ Nunca desenhar o perfil como o círculo da frente cortado.
 | Componente | Classe | Quando usar |
 |---|---|---|
 | Painel com moldura dourada | `.pan`, `#panel`, `.pz-card` | qualquer bloco de conteúdo |
+| Quadro de estúdio | `reality33.css` | painéis, cartões e fichas: luz em degraus no fundo, cetim no cabeçalho, friso e tachas douradas; nunca roxo liso |
 | Botão principal | `.btn` (rosa) | uma ação principal por tela |
 | Botão secundário | `.btn.ghost` (violeta) | ações alternativas |
 | Botão de destaque | `.btn.big` (ouro pulsante) | só no título e em decisões grandes |
@@ -224,7 +225,7 @@ Nunca desenhar o perfil como o círculo da frente cortado.
 ---
 
 ## 8. Áudio (resumo; o detalhe está no GDD)
-Tudo é sintetizado pela Web Audio API: chiptune com baixo de *house* e ecos de teatro. Nenhuma música comercial ou do programa de TV. O jogador pode importar faixas próprias para os lip syncs (ficam só no navegador dele).
+Tudo é sintetizado pela Web Audio API: disco, house, funk, samba, bossa e lounge, com melodia própria em cada cena; som de videogame (chiptune) só nos minigames. Nenhuma música comercial ou do programa de TV. O jogador pode importar faixas próprias para os lip syncs (ficam só no navegador dele).
 
 ---
 

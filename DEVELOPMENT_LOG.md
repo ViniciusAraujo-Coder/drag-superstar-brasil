@@ -4,6 +4,176 @@ Formato: o mais recente primeiro. Cada versão diz **o que mudou, por quê e com
 
 ---
 
+## Em andamento (depois da 23.0.0) · All Stars: Lip Sync pelo Legado, Camarim e Bastidores
+
+- **Depois do Lip Sync pelo Legado ninguém "perde".** As duas são do Top 2. O veredito agora mostra as duas iluminadas ("Quem venceu o Lip Sync pelo Legado?"): a vencedora ganha o batom e escolhe quem sai, a outra aparece como "Top 2 da semana". O "Apaga a luz" ficou só para as duas que estavam em risco (`shAsLegado` e o ramo `as` de `d5ElimShots`, em recap5.js). Na cena do palco a outra recebe aplausos em vez de ser marcada como derrotada (scenes.js, gamefx.js). A apresentação do lip sync fala em "duas vencedoras, um batom" (palco17.js).
+- **Fica salvo quem venceu o batom.** A crônica ganhou "X venceu Y no Lip Sync pelo Legado e ficou com o batom"; contadores `S.lgw` e `S.lgh` (story.js).
+- **Os Bastidores não tratam mais a Top 2 como quem dublou pela vida.** Há falas próprias para quem tem o batom, para a Top 2 e para quem esteve em risco, e as falas de par e de desabafo têm versões de All Stars (lounge16.js).
+- **Conversa do Camarim Vermelho ("implorar") no formato dos Bastidores.** Retrato grande, etiqueta do papel (💄 tem o batom / 😰 em risco), a fala em destaque e opções em duas colunas com a explicação embaixo. A resposta aparece no mesmo quadro com "Seguir ▸". Enquanto você conversa, as outras queens não falam por cima. A frase "já tem nenhuma vitória" foi corrigida (camarim20.js, camarim20.css).
+
+## Em andamento (depois da 23.0.0) · All Stars: por que o público pede cada queen
+
+**O problema:** as sugestões do All Stars davam uma frase genérica ("Uma das favoritas do público") e não diziam por que a audiência queria a queen de volta.
+
+**O que mudou:**
+- `a19Dem` (`audiencia19.js`) também devolve o que já calculava: `parte` (peso de cada motivo), `riv`, `inj`, `arc`, `tal` e `vezes`;
+- `as39Razoes` (`season.js`) transforma os motivos de maior peso em frases com os dados do jogo:
+  - 💗 popularidade (nota e posição no Hall);
+  - ⚖️ saída polêmica (e como ela saiu, quando foi gravado);
+  - 🔁 merecia mais (melhor colocação e vitórias);
+  - 📺 momento marcante (da memória da franquia);
+  - ⚔️ rivalidade;
+  - 📖 história inacabada;
+  - 👑 campeã querida;
+  - 🎤 talento;
+  - e, em tom apagado, ⏳ "já voltou antes" quando ela já foi ao All Stars, que explica um pedido menor;
+- as sugestões viraram 6 cartões maiores, com a posição na lista, o melhor resultado, o medidor "Pedido do público" (baixo, médio, alto ou altíssimo), até 3 razões e os botões Escolher e História;
+- a janela de história mostra o medidor e até 5 razões.
+
+**Verificado no Chrome:** sugestões e janela com as razões; escolher, completar o elenco e começar o All Stars funcionam, sem erros. `npm run check` e `sim 3 0 x as nocine` ok.
+
+## Em andamento (depois da 23.0.0) · Ranking legível e menos informação repetida
+
+**Ranking na barra de baixo (antes "🧭 Trajetórias", agora "🏆 Ranking"):**
+- linhas mais altas: colocação em destaque (1º dourado), rosto 40 px, nome maior e os pontos no fim;
+- o resultado de cada episódio escrito (VIT, ALTA, OK, BAIXA, RISCO, FORA) em vez de quadradinhos com símbolos;
+- quem saiu também ganha colocação (pela ordem de saída);
+- legenda com as mesmas etiquetas;
+- o cartão ao lado não repete a linha de resultados, que já está na tabela;
+- textos que apontavam para "Trajetórias" ou "Desempenho" como lugar do ranking (guia e tutorial) foram atualizados.
+
+**Informação repetida que saiu:**
+- Desempenho: a tabela "Ranking da temporada" e a lista "Sua carreira" deram lugar a um botão "🏆 Ver o ranking". Os anéis de Energia, Moral e Fama, que já ficam sempre na barra de baixo, também saíram (a frase que explica cada um ficou);
+- escolha do All Stars: o botão "Histórico completo" saiu da janela de história (ela já mostra tudo), e a campeã embaixo do título de cada temporada também (já está na aba e na faixa do cartão).
+
+**Verificado:** `npm run check`, `sim 4 0 x x nocine` (stuck 0, sem erros), invariante, flowtest crown completo. No Chrome: ranking com queens na disputa e eliminadas, Desempenho e a janela de história do All Stars, sem erros.
+
+## Em andamento (depois da 23.0.0) · Escolha do All Stars organizada por temporada
+
+**O problema:** a tela de escolha do All Stars separava só em Campeãs / Finalistas / Outras, com cartões altos e muita informação repetida. A faixa "O público pede" ficava separada dos cartões.
+
+**O que mudou (`src/systems/season.js`, `allst`):**
+- filtros em três linhas: **Temporada** (Todas, T1, T2, AS1…), **Perfil** (campeãs, finalistas, já foram ao All Stars, saíram cedo) e **Ordem** (por temporada, mais pedidas, coroas, vitórias);
+- "Por temporada" mostra uma seção por temporada com a campeã no título. Sem filtro, cada queen aparece só na temporada em que estreou; com uma temporada escolhida, aparece todo o elenco dela por colocação;
+- cartão compacto e horizontal:
+  - trajetória numa linha (T1 👑 · T2 8º · AS1 6º, com a temporada do filtro destacada);
+  - provas vencidas pelo nome, quando foram gravadas (`re38.wt`); senão, o número;
+  - motivo de voltar, a partir do pedido do público (`a19Dem.mot`);
+  - nota de pedido 🔥;
+  - 📜 para o histórico;
+- a faixa "O público pede" saiu (`audiencia19.js` não a insere mais nesta tela), porque o pedido agora está em cada cartão e na ordem "Mais pedidas";
+- marcar e desmarcar não joga a lista de volta para o topo; clicar no rosto na barra do elenco tira a queen.
+
+**Refeito a pedido ("quero algo intuitivo, com sugestão, histórias fáceis de ver, temporadas novas no topo"):**
+- "✨ O público quer ver de volta" no topo: as 5 mais pedidas, com o motivo e um botão +. "Completar o elenco com as sugestões" preenche até 10;
+- temporadas da mais nova para a mais antiga, nas abas e nas seções. Sem filtro, cada queen aparece na temporada mais recente dela;
+- cartão: faixa com o melhor resultado, retrato, nome, três números (vitórias, tops, bottoms = vezes no lip sync de eliminação; "–" quando a temporada não guardou a trajetória) e dois botões: "+ Escolher" e "📖 História";
+- a história abre numa janela por cima da tela:
+  - motivo de voltar;
+  - relações com outras queens;
+  - cada temporada (mais nova primeiro) com colocação, números, provas vencidas, quem a mandou para casa, prêmios e a trilha episódio a episódio;
+  - botão para escolher ou tirar do elenco;
+  - fecha com Esc, com o ✕ ou clicando fora;
+- "limpar" na barra do elenco; com 10 escolhidas, os outros botões mostram "Elenco cheio".
+
+**Verificado no Chrome:** 17 queens em 3 temporadas; filtros T2 (10 queens) e Saíram cedo funcionam; sugestões completam 10; 5 seleções sem perder a rolagem; Histórico abre; Começar leva ao elenco e a temporada começa como All Stars com 10 queens. Sem erros.
+
+## Em andamento (depois da 23.0.0) · Controle de volume que abaixa de verdade
+
+**O problema:** abaixar "Volume da música" ou "Volume dos efeitos" quase não mudava o som.
+
+**Por quê:** o controle ficava antes do compressor. O compressor do navegador tem ganho automático de compensação: com menos sinal entrando, ele comprimia menos e devolvia boa parte do volume. Além disso o controle era linear, e 50% ainda soava quase cheio.
+
+**O que mudou (`src/systems/audio.js`):**
+- música e efeitos têm cada um seu compressor, e o volume do jogador (`AU.musV`, `AU.sfxV`) vem depois dele;
+- o valor do controle vai ao quadrado (50% → 1/4 da potência); 0% é silêncio;
+- o eco dos efeitos também passa pelo volume dos efeitos;
+- a faixa própria do jogador (lip sync) segue a mesma curva e agora respeita o botão de mudo;
+- `AU.mus` continua sendo a entrada usada na transição suave entre músicas.
+
+**Verificado no Chrome (nível medido na saída):** música 100% 0,094 · 50% 0,032 · 20% 0,006 · 0% 0; efeitos 100% 0,034 · 50% 0,008 · 20% 0,001 · 0% 0. Sem erros. `npm run check` ok.
+
+## Em andamento (depois da 23.0.0) · A volta das veteranas no All Stars
+
+**Entrada do All Stars com retrospectiva, confessionário e reencontros** (`reencontro38.js`). Antes, a entrada de uma veterana era igual à de uma estreante: chegada, closes e uma frase sobre o talento dela. Agora cada veterana tem:
+- **Retrospectiva**, no lugar dos closes: "◀◀ ALL STARS · O RETORNO", retrato em moldura dourada (com coroa, se venceu), até 3 cartões e uma narração. Os cartões mostram a temporada de origem (colocação e provas vencidas), a coroa ou a final de outra temporada, um momento marcante e uma história com alguém do elenco. Tudo vem do Hall da Fama, da crônica e da memória da franquia. O que não está registrado não aparece.
+- **Confessionário** sobre o passado e sobre o motivo da volta. O passado depende do perfil (campeã, vice, finalista, expulsa, saída polêmica, veterana de All Stars, saiu cedo, meio da tabela) e é escrito para cada um dos 8 temperamentos. O motivo varia entre legado, nada a provar, coroa, redenção, evolução, diversão, "dessa vez diferente" e acerto de contas com uma rival que já está na sala. O mesmo motivo aparece no máximo duas vezes por abertura.
+- **Reencontros**: quando há história entre duas queens, quem já estava vai até a recém-chegada e as duas trocam falas na Werk Room (no máximo 2 por abertura). A história pode ser: uma mandou a outra para casa, final juntas (com ou sem coroa), rivais, aliadas, romance ou mesma temporada. Fora isso, até 3 reações no confessionário, com o retrato de quem chegou no canto. Sem história entre as duas, a reação comenta o que a recém-chegada representa (campeã, finalista, saiu cedo, veterana, expulsa). A jogadora, que entra por último, é abordada por quem tem história com ela.
+- A partir de agora cada temporada guarda, por queen, as provas vencidas pelo nome, o episódio de saída e quem a mandou para casa. O Histórico do All Stars mostra isso ("🏆 Venceu “…”", "💡 Saiu no lip sync contra…"). Temporadas antigas mostram colocação e número de vitórias.
+- As falas usadas ficam guardadas por queen (`dsb_re38`): a mesma veterana não repete a frase na próxima volta.
+- "Próxima" agora para em cada parte da entrada: chegada → retrospectiva → fala → próxima queen.
+- Temporadas regulares e All Stars com elenco sem histórico continuam com a abertura de antes.
+- **Verificado:** check, simulação clássica e All Stars sem erro (stuck 0), invariante, franquia e camarim. Testes de fluxo crown e elim no Chrome. No simulador: duas temporadas, um All Stars e um segundo All Stars com campeã, bicampeã, vice, finalista, expulsa que depois venceu um All Stars, saída polêmica, saiu cedo e meio da tabela; laços conferidos contra o Hall. No Chrome: a abertura inteira, sozinha e pela "Próxima", até a Werk Room, com a escolha da jogadora. Duração: cerca de 140 s de cena no ritmo normal, contra cerca de 60 s na abertura comum.
+
+---
+
+## Em andamento (depois da 23.0.0) · Ensaiar importa, Roast, Cozinha e temporada equilibrada
+
+**Dificuldade e ensaio** (`preparo35.js`). As provas estavam fáceis e o ensaio só somava pontos escondidos na nota.
+- O preparo (`S.prep`, 0 a 30) entra em `skf` e `h7Sk`: em toda prova principal, a queen crua tem mira menor e menos tempo. Temporada difícil, pouca energia e episódios finais também apertam. Os dois primeiros episódios do modo guiado perdoam mais.
+- "Deu branco": sem ensaio, a fala some e é preciso repetir uma sequência de setas. O anel também treme.
+- Canto: obstáculos na pauta (microfonia, pigarro…) para quem tem pouca voz ou pouco ensaio. Sempre sobra uma linha livre e nunca caem em cima dos pontinhos do ad-lib.
+- Publi: marca menor, mão mais instável, 6,5 s por resposta e respostas erradas plausíveis. Imitações: 8 s e as três opções têm graça.
+- O preparo aparece no cartão de início. Na Galeria de provas, "Ensaiada" compara os dois casos.
+
+**Roast ao Vivo e Cozinha da Diva** (`humor35.js`) saíram da Sala de Roteiro. Roast: ficha que some, piada verdadeira, anel, desvio de sapatos, termômetro e gancho. Cozinha: esteira, tempero de memória, panelas, piada da jurada e torre.
+
+**Imitações:** 26 figuras (eram 16) e 7 perguntas (eram 5). **Fantoches:** bonecos de feltro e lã no lugar da foto recortada.
+
+**Equilíbrio** (`equilibrio35.js`). Peso médio por temporada, em 300 sorteios, antes → depois: atuação 2,24 → 1,45; humor 1,34 → 1,50; costura 1,12 → 1,11; passarela 0,96 → 1,10; dança 0,76 → 1,04; lip sync 0,57 → 0,81. Toda temporada tem moda, comédia, atuação e palco.
+- Verificado: check, 6 temporadas simuladas sem erro, invariante, provas novas jogadas no Chrome até o fim e com a jogadora parada, 80 planos sem minis repetidos. A Grande Final tem um número de dança, então a dança pode aparecer duas vezes contando a final. O robô de QA não rodou (falta `puppeteer-core`).
+
+---
+
+## Trilha sonora refeita (depois da 23.0.0)
+
+- A pedido (trilha tenebrosa, chata e que não combinava), as 24 faixas foram refeitas em `src/systems/trilha31.js`. Antes eram 4 acordes em laço, sem melodia. Agora cada uma tem parte A e B, melodia escrita, baixo, bateria com viradas e um arranjo que muda a cada 4 compassos.
+- Estilos: disco no menu e na coroação, funk e samba na Werk Room, lounge no Confessionário, bossa nos Bastidores, house na passarela, suspense com estalo de dedos no veredito e balada em tom maior na eliminação.
+- Continua tudo sintetizado, sem arquivos e sem direitos autorais. Cenas com conversa tocam mais baixo que os lip syncs. As faixas antigas saíram de `audio.js` e `story.js`.
+- Verificado: em todas as faixas, nenhuma nota longa ou de tempo forte da melodia fica um semitom acima de uma nota do acorde; volume e picos medidos no Chrome, sem distorção; troca e parada de música no jogo; check, simulação e invariante. O gosto musical ainda depende de ouvir.
+
+**Número das fitas.** Número só na fita que já foi ao ar. Saíram o "fita 1, 2, 3" (era o espaço do save), o "VOL 01 a 12" dos temas e o "Vai ao ar como Temporada N".
+- Corrigido: a gravação em andamento mostrava o contador interno (`S.sn`) como se fosse o número oficial. Agora aparece "Temporada inédita" e REC na lombada (`snN`, em `flow4.js`).
+
+**Eliminação com silêncio** (`recap5.js`). O suspense tocava por cima do blecaute. Agora a música para quando a última luz apaga, só o coração bate, e a balada entra depois do nome de quem sai. Vale também para Brilho Duplo, Apagão Duplo e Legado.
+
+**Promo e entrada** (`src/systems/chegada32.js`). Terceira versão: as anteriores foram recusadas (duplas: "tirou a personalidade"; cenário solto e emojis: "muita informação, não segue a norma pixel").
+- **Promo = a roupa.** Duplas e trios desfilam o figurino do tema, só com o nome embaixo.
+- **Entrada = confessionário.** Cada queen chega, metade ganha closes (salto, mão, olhar; três formatos) e todas falam no que são boas. São 48 frases, pela melhor habilidade e pelo temperamento (`CH33`).
+- 17 cenários de confessionário pelo estilo dela (`CF33`), desenhados em 1:1 e ampliados por número inteiro: um tamanho de pixel por plano, nada voando.
+- A jogadora entra por último e responde a uma colega: abraçar, posar ou provocar.
+- Duração dos planos: entrada de 81 para 63 s (12 planos); a promo segue com 6 planos, 13,4 s.
+
+**Nomes.** 60 nomes e 60 sobrenomes novos, com cara de drag, e 22 trocadilhos raros (8%). As 10 queens originais também trocaram de nome. Saves antigos mantêm os nomes gravados.
+
+**Votos** (`src/systems/votos33.js`). Voto virou cena: confessionário, placa com o nome e apuração.
+- "Quem deve apagar a luz?": uma vez por temporada clássica (episódio 4 ou 5). Não elimina; muda amizade e fama.
+- Queridinha do elenco: todas votam antes da final e o resultado decide a Miss Simpatia.
+- Jurados levantam placas: 1 a 1 e a terceira por último. A regra "As eliminadas decidem" usa a mesma cena.
+
+**Show de Imitações** (`src/games/imita34.js`). Só maxi challenge. A versão em cenas soltas foi recusada pelo autor: o formato é o do painel, com a apresentadora perguntando.
+- 16 figuras brasileiras (`IM34`), escolhidas num carrossel; a jogadora fica na mesma até o fim e as 4 vizinhas usam outras.
+- 6 rodadas: 3 perguntas (achar a resposta dela e soltar o fim da piada no tempo), o trejeito da figura (7 jogos: `seq`, `alt`, `mira`, `furta`, `bip`, `segura`, `corta`), cortar as vizinhas e o bordão. O risômetro da Tina acompanha.
+- Só bordões e trejeitos conhecidos. É exceção pedida à regra de universo original e só vale para esta prova.
+
+**Mini challenge é mini.** Saíram dos minis (temporada e galeria): imitações, roast, cenas, comercial, terror, ateliê completo, make de conceito, números completos, improviso a dois, cena e choro de novela, stand-up e piada pronta (`SO_MAXI` em `imita34.js`). O Teatro de Fantoches virou mini e o episódio dele saiu do sorteio.
+
+**Provas com cara própria** (`src/games/palco33.js`). Abriam a mesma Sala de Roteiro.
+- A Biblioteca virou mini challenge. O episódio "Veneno na Língua" saiu do sorteio. As leituras têm uma linha e a colega bem lida pega fogo e vira carvão.
+- Comercial de TV: Publi ao Vivo. Segurar o produto no quadro enquanto responde ao chat, e a luz cai.
+- Lance sua Marca: montar a embalagem escolhendo pelo desenho e revelar a vitrine.
+- Teatro de Fantoches (mini): Achar a frase que é da colega e mexer a boca no tempo.
+- Roast, Cozinha da Diva e Filme de Terror continuam na Sala de Roteiro.
+
+**Provas e quadros** (`assets/css/reality33.css`).
+- Durante a prova, a barra de energia/moral/fama sai e o palco cresce. Um aviso de tecla por vez.
+- Quadros com luz de refletor em degraus, cetim no cabeçalho, friso e tachas douradas. Nenhuma informação a mais.
+- Ateliê: a frase da etapa ficava embaixo da boneca; ganhou linha própria. Letras de 10 a 15 px do cinema, da novela e do improviso subiram para 16 a 20.
+
+**Verificado:** check, simulação clássica e All Stars e invariante sem erros; as provas novas e as 16 figuras do Show de Imitações jogadas até o fim no Chrome; as 47 entradas do laboratório abertas e fotografadas, sem erro; painéis, cartões, votos, 17 confessionários e as 3 respostas da entrada. Falta teste com jogadora para dificuldade e graça dos textos.
+
+**Apagar fita.** O botão ficava escondido em telas baixas; agora fica ao lado de "Continuar". Conferido de 1100×640 a 1920×950.
+
 ## 23.0.0 · Uma tutora só, tudo animado e menos travadas (2026-12-24)
 
 **Tutorial.** Três sistemas explicavam a mesma coisa (cartões antigos, passo a passo e a Tina). Agora vale uma regra: uma voz (a Tina), uma explicação por momento e um lugar para rever.
