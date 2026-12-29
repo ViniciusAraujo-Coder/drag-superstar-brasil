@@ -1,0 +1,11 @@
+/* 46 · a apuração do voto do público */
+#game .d46-vt{display:grid;gap:8px;margin:10px 0 4px}
+#game .d46-b{display:grid;grid-template-columns:44px 140px 1fr 48px;align-items:center;gap:10px;opacity:0;animation:d46in .4s ease forwards;animation-delay:calc(var(--k)*.5s)}
+#game .d46-b b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#game .d46-b span{height:14px;border-radius:7px;background:rgba(255,255,255,.12);overflow:hidden}
+#game .d46-b i{display:block;height:100%;width:0;border-radius:7px;background:#8a86b5;animation:d46bar 1.2s ease forwards;animation-delay:calc(var(--k)*.5s + .3s)}
+#game .d46-b.sv i{background:var(--c,#ff4fa8);box-shadow:0 0 10px var(--c,#ff4fa8)}
+#game .d46-b em{font-style:normal;font-weight:bold;text-align:right}
+#game .d46-b.sv em{color:var(--c,#ff4fa8)}
+@keyframes d46in{to{opacity:1}}
+@keyframes d46bar{to{width:var(--p)}}

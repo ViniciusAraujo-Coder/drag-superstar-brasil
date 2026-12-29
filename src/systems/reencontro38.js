@@ -801,28 +801,5 @@ function re38Abre() {
   cinePlay(shots, "Abertura do All Stars");
 }
 
-// ---------- 9. o histórico da queen mostra as provas vencidas e quem a mandou para casa ----------
-{
-  const qh0 = qHistV;
-  qHistV = function (k, back) {
-    const r = qh0.apply(this, arguments);
-    try {
-      const g = hofQ()[k];
-      if (!g) return r;
-      const cs = [...A.querySelectorAll(".hst")],
-        es = g.e.slice().reverse();
-      es.forEach((x, n) => {
-        const d = x.re38,
-          c = cs[n];
-        if (!d || !c) return;
-        const out = (d.ev || []).find((e) => (e.k == "elim" || e.k == "as") && e.eu == "a" && e.o && !e.cut),
-          bits = [];
-        if ((d.wt || []).length) bits.push("🏆 Venceu " + d.wt.map((t) => "“" + h38Esc(t) + "”").join(", "));
-        if (out) bits.push((out.k == "as" ? "💄 Saiu pelo batom de " : "💡 Saiu no lip sync contra ") + h38Esc(out.o.n));
-        if (bits.length) c.insertAdjacentHTML("beforeend", `<p class=sm style="margin-top:6px">${bits.join(" · ")}</p>`);
-      });
-    } catch (e) {}
-    return r;
-  };
-}
+// (9. o histórico da queen com provas vencidas e quem a mandou para casa passou para hall43.js, que usa o layout atual da trajetória)
 const h38Esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);

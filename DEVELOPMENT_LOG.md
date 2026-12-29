@@ -4,6 +4,87 @@ Formato: o mais recente primeiro. Cada versão diz **o que mudou, por quê e com
 
 ---
 
+## Em andamento (depois da 23.0.0) · Dinâmicas especiais, Edição Diamante exclusiva, conteúdo novo e limpeza
+
+- **dinamica46.js**: as regras especiais da temporada viram história, guardada em `S.t18.d46`.
+  - Revelação: o voto do público ganha cena própria (as três piores, depois a apuração com porcentagens e quem foi dublar no lugar).
+  - Desenvolvimento: as queens comentam a regra na Werk Room a cada episódio (público, madrinha, trono, casas, júri, moeda, relicário, infiltrada, corte).
+  - Consequências: a salva pelo público ganha fama. Quem foi dublar no lugar guarda mágoa (com você vira memória m45; entre elas, afinidade). Ser escolhida como protegida da madrinha vira gratidão.
+  - Untucked e confessionário têm assunto sobre o que a regra fez naquela noite, e o resumo de fim de temporada conta tudo.
+- **diamante47.js + diamante47.css**: a Edição Diamante com identidade própria.
+  - Visual de cristal e prisma, branco e iridescente, no lugar do ouro do tema Realeza.
+  - Entradas que citam os títulos de cada campeã e confessionários de legado.
+  - Grande final com a "Cerimônia dos Diamantes": homenagem às finalistas e as campeãs eliminadas dizendo quem merece. O título final é "A Campeã das Campeãs".
+- **conteudo48.js**:
+  - Os temas de passarela das provas novas ganham as peças desenhadas depois (perucas, estampas, acessórios) e 8 nomes de look cada; os temas antigos ganham 3 nomes cada.
+  - 6 cores novas de peruca e 4 de batom. Cores novas de sombra ficaram de fora: o desenho usa uma paleta "viva" (VEC) de 12 cores copiada em 5 arquivos.
+  - Duas produções novas no Estúdio: "O Castelo da Madrugada" (drama gótico, cenário do castelo que existia e não era usado) e "Hotel Paetê" (comédia).
+- **Memória e menus**:
+  - A sabotagem só vira memória quando ela viu (sinal direto da fala).
+  - Quem guardou mágoa usa o batom contra você ou uma aliada sua e diz por quê ("Isso é pelo ep. N").
+  - Tirar uma aliada sem ser traição fica registrado como "aliada", com o contexto.
+  - No menu da Werk Room, as ações bloqueadas vão para um grupo recolhido "🔒 Ainda bloqueadas".
+- **Limpeza**: saíram o painel da antiga aba ♟️ Jogo (`esPainel`) e o trecho do reencontro38 que mirava o layout antigo da trajetória.
+
+## Em andamento (depois da 23.0.0) · Hall comparativo, dublagens mais justas, contexto da eliminação e memória
+
+- **hall43.js**: o "voltar" da trajetória devolve o Hall da Fama no mesmo ponto (rolagem e fitas abertas). A trajetória ganhou os fatos de cada temporada (provas, dublagens, rivais, alianças, quem saiu pelas mãos dela) e um **⚖️ Comparar campeãs** (até 3 lado a lado, com barras, coroas para o melhor número e um gráfico de evolução).
+- **lip44.js**: uma conta só para toda dublagem (core `dols` e a final em season.js). A música tem perfil e dificuldade, e entram também experiência, ensaio com retorno decrescente, energia, confiança, torcida e um fator do momento. Ensaiar 3× soma de 10 a 14 pontos, não garante vitória. O Diário registra a música e as notas.
+- **Contexto da eliminação** (estrategia42 + camarim20 + legado39): o jogo distingue traição (havia outra opção), escolha entre duas amigas, laço desgastado, desempenho, necessidade estratégica e pressão de aliança. A reação é proporcional, e na pressão a culpa vai também para quem pediu.
+- **memoria45.js**: uma memória por queen (S.pol.m45) com o fato, a intensidade e o estado. Fontes: pedido ignorado ou atendido, pacto cumprido, quebrado ou recusado, promessa, amiga eliminada, lado no barraco, aliança rompida, shade e sabotagem. Na troca de episódio, pela personalidade e pela amizade, ela fica ressentida, finge, entende, guarda para depois (pesa no batom dela contra você) ou espalha (as amigas esfriam). Dá para pedir desculpas, explicar ou bancar a decisão, na Werk Room (👥) e no Untucked (o assunto aparece primeiro). A opinião sobre o batom agora é coerente com o que ela pediu.
+- **Menus**: a aba ♟️ Jogo saiu (o estilo de jogo aparece em 👥 Amizades). As perguntas de estratégia viraram um só assunto, "♟️ Falar do jogo", que muda por formato. No All Stars: estilo, voto no batom e as outras. Nas temporadas clássicas: a mais fraca, a maior ameaça, contra quem dublar e quem devia estar no bottom. A resposta depende da confiança (quem está magoada desconversa, quem é manipuladora pode mentir). Ordem dos assuntos: memória → hoje → jogo.
+
+## Em andamento (depois da 23.0.0) · All Stars: perguntar o jogo, aba ♟️ Jogo, noite com conversa e lip sync equilibrado
+
+- **Perguntar como ela joga** em mais lugares: Werk Room (aba 🤝 Estratégia: "Como você decide o batom?" e, com amizade 450+, "Como as outras jogam?", gastando uma ação) e Untucked (os mesmos assuntos, mais "O que você achou da escolha do batom?", gastando um momento 🥂). Quem não é sua amiga pode **blefar** (oportunistas e calculistas mais), e a fofoca sobre outra queen erra 1 vez em 4. O que foi dito fica como "o que ela disse" (`J.dis`) até ser confirmado. Usar nos Bastidores um argumento de estilo falso pesa contra você e revela o estilo verdadeiro.
+- **Aba ♟️ Jogo** (só no All Stars) no lugar do bloco que estava em cima do Desempenho: você (fama e palavra), quem já mostrou como joga (cartões por estilo, com as últimas escolhas e mudanças), quem ainda é mistério (o que parece ou o que disseram), últimas escolhas do batom e legenda dos 7 estilos.
+- **Fim da noite com conversa**: a sala "Depois do batom" (lgNoite) só mostrava as reações, com o controle desligado. Agora tem "🥂 Ficar e conversar", que abre o Untucked de verdade (andar, momentos, assuntos), ou "Ir dormir". Os botões ficam lado a lado e o painel mostra até 3 reações, para não cortar.
+- **Lip Sync pelo Legado equilibrado**: só a sua nota no minijogo entrava (+0,9 por ponto acima de 55, em cada quesito) e a adversária dublava no automático: nota 65 dava ~90% de vitória e 75 dava 100%. Agora ela tem a performance dela (perto de 67, +2 por vitória até +6, ±18 de sorte da noite) e conta a diferença (`S.lpPerf = 55 + (sua − dela) × 0,8`, a sua nota real volta depois). Com habilidades iguais: 55 → 28-40%, 65 → 54-64%, 75 → 76-86%, 85 → ~95%. O Diário mostra o placar ("você 72 × 80 Fulana"). Só no All Stars; a final e as temporadas clássicas não mudaram.
+
+## Em andamento (depois da 23.0.0) · Estratégia do batom no All Stars (estrategia42)
+
+Não basta ser a melhor queen: também é preciso saber jogar.
+
+- **Estilo de jogo por queen** (`S.pol.jog`), sorteado por temporada a partir da personalidade: ⚖️ Justa, 🗡️ Assassina, 🛡️ Leal, 🔭 Visionária, 🔥 Vingativa, 🎲 Oportunista, ♟️ Calculista. O estilo muda com o que acontece: perder a amiga pelo batom pode virar Vingativa; a leal traída vira Oportunista; na reta final (5 ou menos), justas e leais podem virar Assassinas ou Calculistas.
+- **7 motivos no batom**, lidos dos fatos e pesados pelo estilo: a mais forte (cvThreat), a pior da semana (nota da noite), proteger aliada/amiga, ameaça futura (habilidades + tendência, quem ainda não domina), rival/traidora, trair um laço que deixou de ser útil, conveniência (mesma especialidade, braço direito de inimiga, saída sem revolta, disputa no placar). Somam-se o que ela ouviu nos Bastidores (cvWhy: promessas, mentiras, pedidos, memória do legado39) e um "humor da noite" (35%: um motivo fala mais alto). `cvDecide` foi substituído por essa conta.
+- **Motivo e polêmica (0-4) em cada escolha**, com consequências: justa (+palavra, +simpatia), mais forte (+fama, as favoritas miram nela), protege (panelinha: mira nas duas), traição (−palavra, as outras alianças dela esfriam ou acabam), conveniência, rival. Polêmica ≥2: revolta das amigas de quem saiu e pacto de vingança (aliança com alvo, que o cvWhy já cobra).
+- **Onde aparece**: a vencedora justifica a escolha em "Depois do batom" e outra queen questiona; a noite (lgNoite) mostra as consequências; a Werk Room discute a última escolha; Bastidores ganham a cena "a vencedora pensa alto" (revela o estilo); painel Desempenho ganha "O jogo do elenco" (estilo conhecido ou "?", histórico de escolhas, mudanças, a sua fama e palavra).
+- **Você**: na tela do batom, "Como o elenco vai ler a sua escolha" (motivo, polêmica, quem vai sentir) e a sua fama de estilo; em risco nos Bastidores, "Perguntar como ela vai decidir" (revela o estilo) e, com o estilo conhecido, um argumento na língua dela (funciona ou queima conforme os fatos); o confessionário do batom vira "Sobre a minha jogada" com falas por motivo.
+- Testes: `tools/sim.cjs` (AS) agora conta motivos, estilos, polêmica e laços. 16 temporadas: pior 38, futura 21, forte 24, protege 12, conv 6, rival 5, camarim 4 (traições aparecem quando há laço com quem está em risco). `test-camarim` ganhou 6b (estilos) e 8b (motivo/polêmica/justificativa); as checagens de pedido e aliança passaram a medir o peso da decisão (sem piso de 0%); e a falha intermitente antiga (1 em ~40) era uma desistência aleatória na virada de episódio: desligada nesse trecho do teste.
+
+## Em andamento (depois da 23.0.0) · Confessionário orgânico, enredos da temporada e habilidades em ordem fixa
+
+- **Habilidades em ordem fixa.** A ficha da queen, o painel Desempenho, o quadro do tutorial e a ficha antiga listavam da maior para a menor. Por isso as queens pareciam iguais: a nota mais alta estava sempre em primeiro. A causa de fundo era o gerador gravar `q.s` já ordenado. Agora a ordem é sempre a de `L`: Humor, Costura, Dança, Atuação, Passarela, Lip Sync. As duas melhores continuam douradas e a pior vermelha.
+- **Confessionário com mais assuntos (`confessa41.js`, todas as temporadas).** Os assuntos são puxados do que aconteceu na semana: o capítulo do seu enredo, os elogios ou a crítica dos jurados (pelo resultado real), a dublagem, a melhor amiga, a favorita da temporada, a sua fase (vencedora, sobrevivente do bottom, ainda sem brilhar) e, uma vez por temporada, "de onde eu vim" (usa a biografia: cidade, história, medo, sonho). São até 6 por episódio, sem repetir queen nem tema.
+- **Dois tons novos:** 🧠 Estratégica (+fama, a citada se sente usada) e 🎯 Sincera (+moral e +fama, sem ofender), com as narrativas Estrategista e A Autêntica (narrative.js). Cada assunto mostra só os tons que fazem sentido.
+- **Falas com fatos e sem repetição.** As falas usam {prova}, {ep}, {cid}, {med}, {son}, o número de vitórias e de bottoms. Uma fala não se repete na mesma temporada (`S.cfU`).
+- **A produção puxa mais.** Depois da fala, uma pergunta de acompanhamento ("Você confia nela?", "Do que você tem medo aqui dentro?", "A avaliação foi justa?"…) com 3 respostas. É opcional. A resposta vira uma segunda fala, muda fama, moral ou amizade (a citada assiste quando o episódio vai ao ar) e alimenta rivalidade ou amizade.
+- **Enredos (`S.enr`).** Histórias com capítulos que nascem do jogo e têm efeito real:
+  - 🔥 A volta por cima: começa no bottom; vencer depois é a redenção (+8 fama, +10 moral);
+  - 👑 Favorita sob pressão: começa com 2 vitórias; tropeçar custa moral, e a terceira vitória vira coroa anunciada;
+  - 🌱 A azarã: sem top até o episódio 3; o primeiro top vira a virada;
+  - ⚔️ Rivalidade: a rival declarada ou quem você alfinetou; vira pessoal num lip sync juntas ou numa segunda alfinetada; termina quando ela sai (+5 fama) ou numa trégua, se você falar dela com humildade, emoção ou sinceridade;
+  - 🤝 Amizade: termina na despedida, se ela sair, ou em "juntas na final".
+
+  O enredo aparece no confessionário (assunto e falas do capítulo), no alto da tela de assuntos quando muda, no "Anteriormente" (crônica), nas falas da Werk Room (a rival e a amiga falam dele) e no painel Desempenho, que mostra o capítulo e o que pode acontecer no próximo.
+- **Verificação.** Um roteiro passou por todos os assuntos, tons e perguntas em 6 episódios (clássica e All Stars): 197 falas, nenhum erro e nenhum marcador sem trocar. Simulações (clássica, All Stars, Diamante, com cenas), invariante, franquia, Camarim e flowtest elim/crown passam.
+
+## Em andamento (depois da 23.0.0) · Edição Diamante: a temporada só de campeãs
+
+- **O que é.** A versão do jogo para uma temporada "só de vencedoras", com nome próprio: **Edição Diamante**. É um All Stars com as mesmas regras (Lip Sync pelo Legado, batom, Bastidores, memória das relações), mas o elenco é só de queens que já foram coroadas. Tudo fica em `diamante40.js` e `diamante40.css`, sem sistema ou mapa duplicado.
+- **Seleção.** A tela do All Stars ganhou um seletor "⭐ All Stars / 💎 Edição Diamante". No Diamante só aparecem as campeãs do Hall da Fama; sugestões, abas e filtros continuam funcionando sobre essa lista. São precisas pelo menos 4 campeãs (`DIA_MIN`). O elenco não é completado com queens sorteadas (`reset` corta o resto), então a temporada pode ter de 4 a 10 queens.
+- **Elenco pequeno.** O começo da temporada sorteava duas duplas de aliadas e duas de rivais e supunha pelo menos 8 queens além de você. Com 6 ou menos, o jogo quebrava. Agora cada dupla só é criada se houver queens para ela (core.js, `start`).
+- **Identidade visual (`body.dia`).**
+  - Paleta de preto azulado, prata, ouro e cristal.
+  - A luz dos painéis, o cetim dos cabeçalhos e a fita de quatro cores (variáveis de reality33.css) trocam de cor, então a interface inteira muda sem reescrever cada painel.
+  - Cartões da temporada com moldura de prata e cortina de ouro; barra de baixo em azul-noite; cristais que piscam por cima do cenário, sem pegar cliques.
+  - O letreiro do topo é prateado (`CX.LT.dia`).
+  - A abertura usa o tema 1 com nome, lema e letreiro próprios ("EDIÇÃO DIAMANTE · Só campeãs. Só uma coroa."): vestidos de gala e cartas douradas.
+- **Galeria das Coroas.** A tela do elenco mostra quantas campeãs e quantas coroas estão na mesma sala. O botão "Novo elenco" some, porque sortearia queens que nunca venceram.
+- **Joias de campeã.** Durante a edição, cada queen usa tiara, brincos candelabro e colar dourado quando não tem os dela. O Hall da Fama guarda o look original.
+- **Arquivo.** Cada queen leva `q.dia=1`, então as entradas do Hall saem marcadas mesmo quando só entram no Hall no lançamento (producao19.js). O rótulo vira "All Stars N · Diamante" (flow4.js, `snLbl`).
+- **Teste.** `DIA=n node tools/sim.cjs 3 0 x as nocine` simula temporadas Diamante com n campeãs. Com 4, 5, 6, 7 e 8: stuck 0, sem erros.
+
 ## Em andamento (depois da 23.0.0) · Perfis de queen e elenco equilibrado
 
 - **Antes:** toda queen sorteada tinha o mesmo molde: 2 habilidades fortes, 3 médias (35–62) e 1 fraca, com soma quase sempre perto de 334. Mudava só *onde* ficavam os números altos, e em cerca de 3 de cada 10 elencos só 0 ou 1 queen era forte em passarela.

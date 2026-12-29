@@ -1202,11 +1202,15 @@ function cvOut(w, x) {
       });
     p.pm.filter((m) => m.st == "aberta" && (m.k == "salvar" || m.k == "alvo") && m.ep === S.ep).forEach((m) => (m.st = "sem efeito"));
     // aliada no batom = traição
+    // o contexto (estrategia42: esCtxF) diz se foi traição de verdade ou uma escolha sem saída
+    const cx = typeof esCtxF == "function" ? esCtxF(w, x) : { k: "traicao", f: 1, t: "traição no batom" };
     const al = cvAl(w, x);
     if (al) {
-      cvAlEnd(al, w, "traição no batom");
-      cvMem("traicao", w, x);
-      cvTrD(w, -10);
+      cvAlEnd(al, w, cx.t || "traição no batom");
+      // traição só quando foi traição; nos outros casos a saída da aliada fica registrada com o contexto
+      if (cx.k == "traicao" || cx.k == "estrategica") cvMem("traicao", w, x, { cx: cx.k });
+      else cvMem("aliada", w, x, { cx: cx.k });
+      cvTrD(w, -Math.round(10 * cx.f));
     }
     // a esperança que você deu vira mentira descoberta
     p.li.filter((l) => l.k == "esperanca" && l.de === w && l.a === x && !l.desc).forEach((l) => ((l.desc = 1), cvMem("mentira", w, x)));
@@ -1215,10 +1219,11 @@ function cvOut(w, x) {
     const ai = S.qs.filter((i) => cvAI(i) && i !== w && i !== x);
     const fr = ai.filter((f) => cvAff(f, x) > 35).sort((a, b) => cvAff(b, x) - cvAff(a, x))[0];
     if (fr != null) {
-      cvAffD(fr, w, -30);
-      add(fr, w === S.me ? `Você tirou a ${cvN(x)}, ${nm1(S.me)}. Anotado.` : `${cvN(w)}, você tirou a minha amiga. Anotado.`);
+      cvAffD(fr, w, -Math.round(30 * cx.f));
+      const W2 = w === S.me ? nm1(S.me) : cvN(w);
+      add(fr, cx.f < 0.6 ? cvP([`Eu sei que você não tinha muita escolha, ${W2}. Mas a ${cvN(x)} era minha amiga.`, `Não vou dizer que foi errado. Vou dizer que doeu.`]) : w === S.me ? `Você tirou a ${cvN(x)}, ${nm1(S.me)}. Anotado.` : `${cvN(w)}, você tirou a minha amiga. Anotado.`);
       const g = ai.filter((i) => i !== fr && cvAff(i, w) < 0 && cvAff(i, fr) > -20)[0];
-      if (g != null && Math.random() < 0.55) {
+      if (g != null && cx.f >= 0.75 && Math.random() < 0.55) {
         cvAlNew([fr, g], "tirar " + W(w), w);
         cvMem("vinganca", fr, w);
       }

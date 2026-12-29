@@ -154,7 +154,7 @@ ${lock.length ? `<p class=p8-lk>🔒 Falta descobrir: ${lock.map((x) => x[1].toL
     const q = Q[S.me],
       id = idOf(S.me),
       h = S.hist[S.me],
-      sk = Object.entries(q.s),
+      sk = Object.keys(L).map((k) => [k, q.s[k]]), // ordem fixa: fica fácil comparar queens
       mx = Math.max(...sk.map((x) => x[1])),
       k = arcOf(),
       a = S.arc || {};

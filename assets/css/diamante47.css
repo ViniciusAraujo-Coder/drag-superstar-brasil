@@ -1,0 +1,110 @@
+/* ================= DIAMANTE 47 · identidade própria da Edição Diamante: cristal e prisma =================
+   Carregado depois de diamante40.css e com a mesma chave (body.dia). O ouro do tema Realeza sai:
+   a edição vira branca, perolada e iridescente, como luz passando por um cristal.
+   Paleta: pérola #f4f6ff · gelo #dfe8ff · lilás #c9b8ff · ciano #9fe8ff · rosa #ffb8e6 · tinta #141629 */
+body.dia {
+  --dia-prisma: linear-gradient(115deg, #ffffff 0%, #ffd6f2 18%, #d8c8ff 36%, #b8f0ff 54%, #e8fff4 70%, #fff3cc 86%, #ffffff 100%);
+  --dia-vidro: linear-gradient(160deg, #2a2f55ee, #171a33f2 60%, #1d2142f2);
+  --dia-borda: linear-gradient(90deg, #ffb8e6, #c9b8ff, #9fe8ff, #e8fff4, #ffb8e6);
+  --dia-ouro: var(--dia-prisma);
+  --dia-prata: linear-gradient(180deg, #ffffff 0%, #e9eeff 50%, #c6cfee 100%);
+  --pk: #c9b8ff;
+  --gd: #ffffff;
+  background:
+    conic-gradient(from 200deg at 50% -20%, #0000 0 8%, #ffffff10 10%, #0000 12% 20%, #b8f0ff12 22%, #0000 25% 34%, #ffd6f212 36%, #0000 39%),
+    radial-gradient(ellipse at 50% -10%, #5b5f99 0%, #2a2d55 40%, #12142a 100%) fixed;
+}
+/* luz do prisma: feixes coloridos que atravessam a tela devagar */
+body.dia::after {
+  background:
+    linear-gradient(115deg, #0000 30%, #ffd6f20d 40%, #c9b8ff0f 46%, #9fe8ff0f 52%, #0000 62%),
+    radial-gradient(ellipse 60% 35% at 50% 0%, #ffffff1c, #0000 70%),
+    radial-gradient(ellipse at center, #0000 64%, #c9b8ff18 88%, #ffffff22 100%);
+  background-size: 200% 100%, auto, auto;
+  animation: dia47-feixe 14s ease-in-out infinite alternate;
+}
+@keyframes dia47-feixe {
+  from { background-position: 0% 0, 0 0, 0 0; }
+  to { background-position: 100% 0, 0 0, 0 0; }
+}
+body.dia::before {
+  background:
+    radial-gradient(2px 2px at 20px 30px, #fff 98%, #0000),
+    radial-gradient(1px 1px at 70px 90px, #b8f0ff 98%, #0000),
+    radial-gradient(2px 2px at 130px 50px, #ffd6f2 98%, #0000),
+    radial-gradient(1px 1px at 160px 110px, #d8c8ff 98%, #0000);
+  background-size: 180px 130px;
+}
+/* títulos e botões: cristal iridescente com texto em tinta escura */
+body.dia h2 {
+  background: var(--dia-prisma);
+  background-size: 200% 100%;
+  color: #141629;
+  text-shadow: 1px 1px 0 #fff9;
+  box-shadow: 4px 4px 0 #000, inset 0 -4px 0 #6a5fa855, inset 0 3px 0 #fff, 0 0 26px #c9b8ff55;
+  animation: dia47-brilho 6s linear infinite;
+}
+@keyframes dia47-brilho {
+  to { background-position: 200% 0; }
+}
+body.dia .btn {
+  background: var(--dia-prisma);
+  background-size: 220% 100%;
+  color: #141629;
+  box-shadow: 0 4px 0 #000, inset 0 -4px 0 #6a5fa855, inset 0 3px 0 #fff;
+}
+body.dia .btn:hover:not([disabled]) { background-position: 60% 0; filter: brightness(1.05); }
+body.dia .btn.ghost { background: var(--dia-prata); color: #1c2040; }
+body.dia .sub { color: #e4e0ff; }
+body.dia .dhd { color: #ffffff; text-shadow: 0 0 8px #c9b8ff; }
+
+/* faixas da interface: fita prismática e cetim perolado */
+body.dia {
+  --luz33: radial-gradient(ellipse 72% 78% at 50% 0, #4a4f86 0 30%, #3a3e70 0 52%, #2c305a 0 74%, #222647 0 92%, #181b36 0);
+  --cetim33: repeating-linear-gradient(90deg, #b8aef0 0 10px, #e8e2ff 0 18px, #ffffff 0 24px, #d8f6ff 0 32px, #a99fe6 0 40px);
+  --fita: var(--dia-borda);
+  --tacha33: linear-gradient(#ffffff 0 2px, #e2dcff 0 5px, #8f86cc 0);
+}
+body.dia #bar { background: var(--fita) 0 0 / 100% 4px no-repeat, linear-gradient(#2e3260, #171a33); }
+body.dia .tc-in small { color: #ffffff; }
+body.dia #game #panel .rdet, body.dia #game #panel .p8-d, body.dia #panel .pb > .pan, body.dia #panel .pb .dgrid > div, body.dia #panel .feed, body.dia .p8-ac, body.dia .p8-fc, body.dia .tl-card, body.dia .p8-st {
+  background: linear-gradient(90deg, #ffb8e655, #c9b8ff55, #9fe8ff55) 12px 10px / calc(100% - 24px) 2px no-repeat, var(--dia-vidro) !important;
+}
+body.dia :is(.t18-c, .p17-c) { box-shadow: inset 0 0 0 4px #141629, inset 0 0 0 6px #e8e2ff, inset 0 0 0 8px #141629, 0 0 30px #c9b8ff44; }
+body.dia :is(.t18-c, .p17-c) header {
+  background: linear-gradient(#0000 calc(100% - 5px), #ffffff 0 calc(100% - 2px), #8f86cc 0), var(--cetim33);
+  color: #141629;
+}
+body.dia :is(.t18-c, .p17-c) header small { color: #3a3570; }
+body.dia #bar .btab { background: linear-gradient(#3a3e70, #232650) !important; }
+body.dia #bar .btab:hover { background: linear-gradient(#545a99, #333766) !important; }
+/* cristais facetados por cima do cenário (losangos pequenos, sem pegar cliques) */
+body.dia #game::after {
+  background:
+    conic-gradient(from 45deg at 40px 60px, #fff0 0 25%, #ffffff55 0 26%, #fff0 0) 0 0 / 360px 240px,
+    radial-gradient(1.5px 1.5px at 40px 60px, #fff 98%, #0000),
+    radial-gradient(1px 1px at 190px 30px, #b8f0ff 98%, #0000),
+    radial-gradient(1.5px 1.5px at 300px 140px, #ffd6f2 98%, #0000),
+    radial-gradient(1px 1px at 120px 200px, #d8c8ff 98%, #0000);
+  background-size: 360px 240px;
+}
+
+/* seleção e galeria em cristal */
+body.dia .dia40-sw button.on { background: var(--dia-prisma); color: #141629; box-shadow: 0 0 0 2px #fff inset, 3px 3px 0 #000, 0 0 22px #c9b8ff88; }
+.as39.dia40 .as39-tab.on { background: var(--dia-prisma); color: #141629; }
+.as39.dia40 .as39-s > h3 { color: #ffffff; text-shadow: 0 0 8px #c9b8ff; }
+.as39.dia40 .as39-sg { background: var(--dia-vidro); box-shadow: 0 0 0 2px #e8e2ff inset, 4px 4px 0 #000, 0 0 18px #c9b8ff33; }
+.dia40-gal { background: linear-gradient(135deg, #2e3260, #171a33 55%, #2e3260); box-shadow: 0 0 0 2px #fff inset, 0 0 0 5px #000 inset, 0 0 0 7px #c9b8ff inset, 4px 4px 0 #000, 0 0 34px #c9b8ff44; color: #f4f6ff; }
+.dia40-gal b { background: var(--dia-prisma); -webkit-background-clip: text; background-clip: text; }
+
+/* a coroação: Coroa de Cristal */
+.dia47-cr { margin: 6px auto; font: 10px/1.8 "Press Start 2P", monospace; letter-spacing: 1px; background: var(--dia-prisma); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(1px 1px 0 #000); }
+body.dia47-fim .cf span { background: var(--dia-prisma) !important; border-radius: 1px; }
+/* os botões dourados do pixel11 (cartas, painel, mg4) também viram cristal na edição */
+body.dia #game .btn:not(.ghost):not(:disabled):not(.cx-bk):not(.vt-b), body.dia #game .mg4i-go, body.dia #panel .btn:not(.ghost):not(:disabled) {
+  color: #141629 !important;
+  background: var(--dia-prisma) !important;
+  background-size: 220% 100% !important;
+  box-shadow: inset 0 0 0 4px var(--ink, #141629), inset 4px 8px 0 0 #ffffffcc, inset -4px -10px 0 0 #8f86cc !important;
+}
+body.dia #game .btn:not(.ghost):not(:disabled):hover, body.dia #panel .btn:not(.ghost):not(:disabled):hover { background-position: 70% 0 !important; }

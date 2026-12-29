@@ -1,0 +1,181 @@
+/* ================= DIAMANTE 40 · identidade visual da Edição Diamante =================
+   Ligada por body.dia (diamante40.js): na seleção em modo Diamante e durante a temporada.
+   Paleta: preto azulado, prata, ouro e cristal. Os brilhos ficam por cima de tudo, sem pegar cliques. */
+body.dia {
+  --pk: #c9a43c;
+  --pu: #8fa6cc;
+  --gd: #ffe08a;
+  --cd: #141a2c;
+  --dia-ouro: linear-gradient(180deg, #fff3c4 0%, #ffd66b 35%, #c8922a 70%, #fff0b0 100%);
+  --dia-prata: linear-gradient(180deg, #ffffff 0%, #cfd8e8 40%, #8d9bb5 75%, #e9eef8 100%);
+  background: radial-gradient(ellipse at 50% -10%, #2b3557 0%, #10142a 45%, #05060d 100%) fixed;
+}
+/* céu de cristais: pontos brancos, azul-gelo e ouro que piscam devagar */
+body.dia::before {
+  background:
+    radial-gradient(2px 2px at 20px 30px, #fff 98%, #0000),
+    radial-gradient(1px 1px at 70px 90px, #bfe8ff 98%, #0000),
+    radial-gradient(2px 2px at 130px 50px, #ffe08a 98%, #0000),
+    radial-gradient(1px 1px at 160px 110px, #fff 98%, #0000);
+  background-size: 180px 130px;
+  opacity: 0.5;
+  animation: dia40-cintila 5s ease-in-out infinite alternate;
+}
+@keyframes dia40-cintila {
+  from { opacity: 0.25; }
+  to { opacity: 0.6; }
+}
+/* por cima do cenário: brilho de holofote no alto e moldura dourada bem suave nas bordas */
+body.dia::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 40;
+  background:
+    radial-gradient(ellipse 60% 35% at 50% 0%, #fff6d018, #0000 70%),
+    radial-gradient(ellipse at center, #0000 62%, #c9a43c1c 88%, #c9a43c33 100%);
+}
+/* títulos e botões em metal */
+body.dia h2 {
+  background: var(--dia-ouro);
+  color: #241a05;
+  text-shadow: 1px 1px 0 #fff8;
+  box-shadow: 4px 4px 0 #000, inset 0 -4px 0 #7a5a1255, inset 0 3px 0 #fff9, 0 0 22px #ffd66b44;
+}
+body.dia .btn {
+  background: var(--dia-ouro);
+  color: #241a05;
+  text-shadow: none;
+  box-shadow: 0 4px 0 #000, inset 0 -4px 0 #7a5a1266, inset 0 3px 0 #fffa;
+}
+body.dia .btn.ghost {
+  background: var(--dia-prata);
+  color: #1a2133;
+}
+body.dia .btn:hover:not([disabled]) { filter: brightness(1.08); }
+body.dia .btn[disabled] { filter: grayscale(0.7) brightness(0.7); }
+body.dia .sub { color: #e6dcc0; }
+body.dia .dhd { color: #ffe08a; }
+
+/* ---------- seleção ---------- */
+.dia40-sw {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 6px 0 10px;
+}
+.dia40-sw button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-width: 230px;
+  padding: 8px 14px;
+  font: inherit;
+  color: #e9dcff;
+  background: linear-gradient(#3a0f63, #22073a);
+  border: 3px solid #000;
+  box-shadow: 0 0 0 2px #7b4cc2 inset, 3px 3px 0 #000;
+  cursor: pointer;
+}
+.dia40-sw b { font: 10px/1.5 "Press Start 2P", monospace; font-weight: normal; }
+.dia40-sw small { font-size: 16px; opacity: 0.85; }
+.dia40-sw button.on { background: linear-gradient(#ffe27a, #e8a923); color: #2a0845; box-shadow: 0 0 0 2px #fff6 inset, 3px 3px 0 #000, 0 0 18px #ffd24a66; }
+body.dia .dia40-sw button { background: linear-gradient(#232a44, #12162a); color: #dfe6f5; box-shadow: 0 0 0 2px #6d7fa6 inset, 3px 3px 0 #000; }
+body.dia .dia40-sw button.on { background: var(--dia-prata); color: #141a2c; box-shadow: 0 0 0 2px #fff inset, 3px 3px 0 #000, 0 0 22px #bfe8ff77; }
+.dia40-av { display: block; margin-top: 6px; color: #ffd0d8; }
+
+/* a tela do All Stars no modo Diamante: abas, filtros e cartões em prata e ouro */
+.as39.dia40 .as39-tab { background: linear-gradient(#232a44, #12162a); color: #dfe6f5; }
+.as39.dia40 .as39-tab.on { background: var(--dia-ouro); color: #241a05; }
+.as39.dia40 .as39-s > h3 { color: #ffe08a; }
+.as39.dia40 .as39-sg { background: linear-gradient(135deg, #222a46, #0f1324 60%); box-shadow: 0 0 0 2px #ffe08a inset, 4px 4px 0 #000; }
+.as39.dia40 .as39-si { background: #0b0e1cd0; --fx: #cfd8e8; }
+.as39.dia40 .as39-si.on { background: #2a3352e0; }
+.as39.dia40 .asbar { background: linear-gradient(#1b2138, #0d1022); box-shadow: 0 0 0 2px #cfd8e8 inset, 3px 3px 0 #000; }
+
+/* ---------- tela do elenco: Galeria das Coroas ---------- */
+.dia40-gal {
+  position: relative;
+  max-width: 760px;
+  margin: 6px auto 14px;
+  padding: 14px 18px 12px;
+  text-align: center;
+  color: #f4ecd2;
+  background: linear-gradient(135deg, #1c2440, #0b0e1c 55%, #1c2440);
+  border: 3px solid #000;
+  box-shadow: 0 0 0 2px #ffe08a inset, 0 0 0 5px #000 inset, 0 0 0 7px #8d9bb5 inset, 4px 4px 0 #000, 0 0 30px #ffd66b33;
+  overflow: hidden;
+}
+.dia40-gal::before {
+  content: "";
+  position: absolute;
+  inset: -40% -10%;
+  background: linear-gradient(110deg, #0000 40%, #ffffff22 50%, #0000 60%);
+  animation: dia40-reflexo 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes dia40-reflexo {
+  0% { transform: translateX(-60%); }
+  60%, 100% { transform: translateX(60%); }
+}
+.dia40-k { display: block; font: 9px/1.6 "Press Start 2P", monospace; letter-spacing: 3px; color: #cfd8e8; }
+.dia40-gal b {
+  display: block;
+  margin: 4px 0;
+  font: 18px/1.4 "Press Start 2P", monospace;
+  font-weight: normal;
+  background: var(--dia-ouro);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(2px 2px 0 #000);
+}
+.dia40-gal p { margin: 2px 0 0; font-size: 20px; }
+
+/* ---------- durante a temporada: as peças compartilhadas da interface (reality33.css) ----------
+   Em vez de reescrever cada painel, a edição troca as variáveis de cor: a luz do estúdio vira azul-noite
+   com reflexo prateado, o cetim dos cabeçalhos vira ouro, e a fita de quatro cores vira prata, ouro e cristal. */
+body.dia {
+  --luz33: radial-gradient(ellipse 72% 78% at 50% 0, #2c3858 0 30%, #232d4a 0 52%, #1a223b 0 74%, #131a2e 0 92%, #0d1222 0);
+  --cetim33: repeating-linear-gradient(90deg, #7a5a12 0 10px, #a67c1c 0 18px, #d6a93a 0 24px, #a67c1c 0 32px, #5e430c 0 40px);
+  --fita: linear-gradient(90deg, #e9eef8 0 25%, #ffd66b 0 50%, #bfe8ff 0 75%, #c9a43c 0);
+  --tacha33: linear-gradient(#ffffff 0 2px, #cfd8e8 0 5px, #6d7fa6 0);
+}
+body.dia #bar { background: var(--fita) 0 0 / 100% 4px no-repeat, linear-gradient(#232b46, #0d1122); box-shadow: inset 0 3px 0 #0000, 0 -4px 0 #0005; }
+body.dia .tc-in::before, body.dia .tc-in::after { background: var(--fita); }
+body.dia .tc-in small { color: #ffe08a; }
+body.dia #game .t18-o .btn { background: linear-gradient(#3b4a72 0 3px, #253152 0 72%, #1a2340 0); }
+body.dia #game .t18-o .btn.on, body.dia #game .t18-o .btn:hover { background: linear-gradient(#cfd8e8 0 3px, #3b4a72 0 72%, #2c3858 0); }
+body.dia .t18-t li, body.dia .t18-fim li { background: linear-gradient(#3b4a72 0 3px, #232d4a 0 70%, #1a223b 0); }
+body.dia :is(.h7-c, .at-c, .rt-op) { background: linear-gradient(#5a6c96 0 3px, #2c3858 0 70%, #1f2842 0); }
+body.dia #game #panel .rdet, body.dia #game #panel .p8-d, body.dia #panel .pb > .pan, body.dia #panel .pb .dgrid > div, body.dia #panel .feed, body.dia .p8-ac, body.dia .p8-fc, body.dia .tl-card, body.dia .p8-st {
+  background: linear-gradient(#ffe08a55 0 2px, #0000 0) 12px 10px / calc(100% - 24px) 100% no-repeat, linear-gradient(#34415f 0 12%, #2a3552 0 38%, #212a44 0 78%, #1a2138 0) !important;
+}
+/* o cenário ganha cristais que piscam por cima (sem pegar cliques) */
+body.dia #game::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 14;
+  background:
+    radial-gradient(1.5px 1.5px at 40px 60px, #fff 98%, #0000),
+    radial-gradient(1px 1px at 190px 30px, #bfe8ff 98%, #0000),
+    radial-gradient(1.5px 1.5px at 300px 140px, #ffe08a 98%, #0000),
+    radial-gradient(1px 1px at 120px 200px, #fff 98%, #0000);
+  background-size: 360px 240px;
+  animation: dia40-cintila 3.5s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+/* cartões da temporada (regra, voto, poder): moldura de prata e cortina de ouro no alto */
+body.dia :is(.t18-c, .p17-c) { box-shadow: inset 0 0 0 4px #0b0e1c, inset 0 0 0 6px #cfd8e8, inset 0 0 0 8px #0b0e1c; }
+body.dia :is(.t18-c, .p17-c) header {
+  background: linear-gradient(#0000 calc(100% - 5px), #ffe08a 0 calc(100% - 2px), #7a5a12 0),
+    repeating-linear-gradient(90deg, #0004 0 10px, #0002 0 18px, #0000 0 24px, #0002 0 32px, #0005 0 40px), var(--cetim33);
+}
+/* barra de baixo: abas em azul-noite com friso prateado */
+body.dia #bar .btab { background: linear-gradient(#34415f, #1f2842) !important; }
+body.dia #bar .btab:hover { background: linear-gradient(#4a5a80, #2c3858) !important; }

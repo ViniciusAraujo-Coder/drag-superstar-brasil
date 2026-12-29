@@ -8,12 +8,16 @@ const ARC = {
   que: { ic: "😇", n: "Queridinha do Público", d: "+5 no lip sync e +3 de fama sempre que um episódio vai ao ar." },
   com: { ic: "😂", n: "Palhaça Oficial", d: "+10 na prova quando o desafio pede humor." },
   emo: { ic: "😭", n: "Coração Aberto", d: "+6 de moral e +5 de energia por episódio, e +4 no lip sync." },
+  est: { ic: "🧠", n: "Estrategista", d: "+4 na prova e +2 de fama sempre que um episódio vai ao ar: a edição adora quem joga." },
+  sin: { ic: "🎯", n: "A Autêntica", d: "+4 no lip sync, e quem você cita no confessionário passa a te respeitar mais." },
 };
 const TONES = {
   hum: { ic: "😇", n: "Humilde", h: "+moral · a citada gosta", arc: "que" },
   sha: { ic: "💅", n: "Shade", h: "++fama · a citada se irrita", arc: "vil" },
   pia: { ic: "😂", n: "Piada", h: "fama se a piada pegar (Humor)", arc: "com" },
   emo: { ic: "😭", n: "Emoção", h: "++moral · o público se comove", arc: "emo" },
+  est: { ic: "🧠", n: "Estratégica", h: "+fama · a citada se sente usada", arc: "est" },
+  sin: { ic: "🎯", n: "Sincera", h: "+moral +fama · sem ofender", arc: "sin" },
 };
 const CFL = {
   hum: {
@@ -64,6 +68,30 @@ const CFL = {
       "Eu queria dizer pra {n}: você não tá sozinha. Nunca esteve.",
     ],
   },
+};
+CFL.est = {
+  eu: [
+    "Eu {p}, e isso faz parte do plano. Ninguém aqui sabe qual é o meu próximo passo.",
+    "Cada semana eu observo quem está forte e quem está cansada. Essa semana eu {p}. Anotado.",
+    "Eu {p}. Agora eu sei exatamente em quem ficar de olho.",
+  ],
+  o: [
+    "A {n} é uma peça importante no tabuleiro. Por enquanto, ela fica do meu lado.",
+    "Eu gosto da {n}. E gosto mais ainda de saber o que ela vai fazer antes dela.",
+    "A {n} acha que a gente é aliada. A gente é. Até a semana certa.",
+  ],
+};
+CFL.sin = {
+  eu: [
+    "Eu {p} e vou ser honesta: dava para ter feito melhor.",
+    "Sem pose: essa semana eu {p} e foi exatamente o que eu mereci.",
+    "Eu {p}. Não vou fingir que foi fácil, nem que foi perfeito.",
+  ],
+  o: [
+    "A {n} é talentosa e às vezes é difícil de conviver. As duas coisas são verdade.",
+    "Eu não sou amiga da {n}, mas reconheço: ela trabalhou mais do que eu essa semana.",
+    "A {n} me irrita e me inspira. Pronto, falei.",
+  ],
 };
 const CFP = {
   WIN: "venci o desafio",
@@ -178,6 +206,7 @@ function confTone(tn) {
       fx.push([`${Q[x].n.split(" ")[0]} vai assistir (${d >= 0 ? "+" : ""}${d} amizade)`, d >= 0 ? "up" : "dn"]);
     };
   S.arc = S.arc || { vil: 0, que: 0, com: 0, emo: 0 };
+  ["est", "sin"].forEach((k) => (S.arc[k] = S.arc[k] || 0));
   let line = P((s.bk && typeof CF17 != "undefined" && CF17[s.bk][tn]) || CFL[tn][x == null ? "eu" : "o"])
     .replace(/{n}/g, nm)
     .replace(/{p}/g, CFP[myp] || "sobrevivi");
@@ -201,6 +230,15 @@ function confTone(tn) {
       line += " …(silêncio constrangedor da equipe)";
       fx.push(["a piada não pegou", "dn"]);
     }
+  } else if (tn == "est") {
+    fame(3);
+    moral(1);
+    air(-15);
+    fx.push(["a produção adorou a jogada", "up"]);
+  } else if (tn == "sin") {
+    moral(3);
+    fame(2);
+    air(10);
   } else {
     moral(6);
     fame(["LOW", "BOTTOM"].includes(myp) || s.k == "g" ? 4 : 1);
@@ -429,6 +467,7 @@ SCENES.conf = function () {
     let b = 0;
     if (!S.spec && S.qs.includes(S.me)) {
       if (k == "vil") b += 6;
+      if (k == "est") b += 4;
       if (k == "com" && (w.hum || 0) >= 0.4) b += 10;
     }
     S.arcB = b;
@@ -443,7 +482,7 @@ SCENES.conf = function () {
   const d0 = dols;
   dols = function (mv) {
     const k = arcOf(),
-      add = (k == "que" ? 5 : k == "emo" ? 4 : 0) + (typeof chOn == "function" && chOn("salto") ? 5 : 0);
+      add = (k == "que" ? 5 : k == "emo" || k == "sin" ? 4 : 0) + (typeof chOn == "function" && chOn("salto") ? 5 : 0);
     S.lsb = (S.lsb || 0) + add;
     try {
       return d0(mv);
@@ -477,7 +516,7 @@ function confAir(air) {
     seen = [];
   air.forEach((a) => {
     if (!S.qs.includes(a.x) || Math.random() > 0.8) return;
-    S.rel[a.x] = cl(S.rel[a.x] + a.d);
+    S.rel[a.x] = cl(S.rel[a.x] + a.d + (k == "sin" && a.d > 0 ? 10 : 0)); // A Autêntica: quem ela cita respeita mais
     seen.push(a.x);
     lg(
       a.x,
@@ -487,6 +526,7 @@ function confAir(air) {
     );
   });
   if (k == "que") S.fame[S.me] = Math.min(100, S.fame[S.me] + 3);
+  if (k == "est") S.fame[S.me] = Math.min(100, S.fame[S.me] + 2);
   if (k == "emo") {
     S.mo = Math.min(100, S.mo + 6);
     S.en = Math.min(100, S.en + 5);

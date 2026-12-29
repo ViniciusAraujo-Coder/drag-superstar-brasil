@@ -260,7 +260,7 @@ snArruma();
 const snLbl = (x) => {
   const n = snN(x);
   if (n == null && x && x.inc) return (x.as ? "All Stars · " : "") + "Fita sem final";
-  return n == null ? (typeof f19Rot == "function" ? f19Rot(x || S) : "Temporada inédita") :((x || S) && (x || S).as ? "All Stars " : "Temporada ") + n;
+  return n == null ? (typeof f19Rot == "function" ? f19Rot(x || S) : "Temporada inédita") :((x || S) && (x || S).as ? "All Stars " : "Temporada ") + n + ((x || S) && (x || S).dia ? " · Diamante" : "");
 };
 const snTag = (x) => {
   const n = snN(x);

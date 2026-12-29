@@ -631,13 +631,14 @@ function t15OvFim(el, cb) {
 const T15SK = { hum: ["😂", "piadas, roast e imitações"], cos: ["🧵", "costura e ateliê"], dan: ["💃", "dança e coreografia"], atu: ["🎭", "novela e terror"], pas: ["👠", "foto, pose e desfile"], lip: ["🎤", "a dublagem que salva"] };
 function t15Quadro(cb) {
   const q = Q[S.me],
-    sk = Object.entries(q.s).sort((a, b) => b[1] - a[1]),
+    rk = Object.keys(q.s).sort((a, b) => q.s[b] - q.s[a]),
+    sk = Object.keys(L).map((k) => [k, q.s[k]]), // ordem fixa; as duas melhores e a pior continuam destacadas
     EPS = [["⚡", "Mini", "prova rápida: vale vantagem"], ["🎬", "Prova principal", "a que mais pesa na nota"], ["👗", "Look", "vista o tema da semana"], ["👠", "Passarela", "desfile e pose no ✖"], ["⚖️", "Jurados", "a melhor ganha, as piores tremem"], ["💋", "Lip sync", "as duas piores dublam: uma sai"]],
     NT = [["🎬", "O que você faz na prova", 100], ["✨", "Seu talento naquele tipo de prova", 62], ["👗", "Look no tema e passarela", 50], ["💄", "Preparo: ensaio e glam", 34], ["⚡", "Energia e moral", 24]],
     PG = [
       () => `<h3>Uma semana de competição</h3><ol class=t15q-ep>${EPS.map((x, i) => `<li style="--d:${i * 0.12}s"><b aria-hidden=true>${x[0]}</b><strong>${x[1]}</strong><small>${x[2]}</small></li>`).join("")}</ol><p>A cada semana, uma queen sai. Quem chegar ao fim leva a coroa. 👑</p>`,
       () => `<h3>De onde vem a sua nota</h3><div class=t15q-nt>${NT.map((x, i) => `<div><span><b aria-hidden=true>${x[0]}</b> ${x[1]}</span><i><u style="--w:${x[2]}%;--d:${i * 0.15}s"></u></i></div>`).join("")}</div><p>Jogar bem sempre conta mais do que o talento de fábrica.</p>`,
-      () => `<h3>Os talentos de ${g9Esc(t15Nm())}</h3><div class=t15q-sk>${sk.map(([k, v], i) => `<div class="${i < 2 ? "hi" : i == 5 ? "lo" : ""}"><b aria-hidden=true>${T15SK[k][0]}</b><span>${L[k]}<small>${T15SK[k][1]}</small></span><i><u style="--w:${v}%;--d:${i * 0.1}s"></u></i><em>${v}</em></div>`).join("")}</div><p>${L[sk[0][0]]} é o seu forte. Em ${L[sk[5][0]]}, capriche no ensaio. Está sempre em 📊 Desempenho.</p>`,
+      () => `<h3>Os talentos de ${g9Esc(t15Nm())}</h3><div class=t15q-sk>${sk.map(([k, v]) => `<div class="${rk.indexOf(k) < 2 ? "hi" : rk.indexOf(k) == 5 ? "lo" : ""}"><b aria-hidden=true>${T15SK[k][0]}</b><span>${L[k]}<small>${T15SK[k][1]}</small></span><i><u style="--w:${v}%;--d:${i * 0.1}s"></u></i><em>${v}</em></div>`).join("")}</div><p>${L[sk[0][0]]} é o seu forte. Em ${L[sk[5][0]]}, capriche no ensaio. Está sempre em 📊 Desempenho.</p>`,
     ],
     el = t15Ov("t15q", ""),
     s = { p: 0 };

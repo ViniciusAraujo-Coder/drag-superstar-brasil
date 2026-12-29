@@ -44,9 +44,13 @@ for (let s = 0; s < N; s++) {
     {const c0=crown;crown=function(w,l){__L.finals.push({n:S.qs.length,qs:S.qs.slice(),w,l,ep:S.ep,top4:S.top4,smk:!!S.smk,as:!!S.as});return c0.apply(this,arguments)}}
     {const j0=judge;judge=function(){if(!ce().f){const vis=S.qs.filter(i=>S.hist[i]&&S.hist[i][S.ep]!=null);if(vis.length)__L.checks.push('spoiler no painel ep'+S.ep)}return j0.apply(this,arguments)}}
   `);
+  // HOF=arquivo.json: o Hall da Fama e as produções passam de uma temporada para a outra (e ficam no arquivo)
+  if (process.env.HOF) { try { const d = JSON.parse(require("fs").readFileSync(process.env.HOF, "utf8")); run(`localStorage.setItem('dsb_hof',${JSON.stringify(d.hof || "[]")});localStorage.setItem('dsb_prod',${JSON.stringify(d.prod || "")});localStorage.setItem('dsb_sn',${JSON.stringify(d.sn || "0")})`); } catch (e) {} }
   if (AS) { call("ASM=1"); }
-  call("reset([])");
-  call(`start(Math.floor(Math.random()*10))`);
+  // DIA=n: Edição Diamante com n campeãs (só no All Stars)
+  if (AS && process.env.DIA) call(`DIAM=1;reset(gen(${+process.env.DIA}))`);
+  else call("reset([])");
+  call(`start(Math.floor(Math.random()*Q.length))`);
   // 13.0: RG=regra força a regra da temporada; ESP=1 põe um episódio especial em cada semana
   if (process.env.RG) call(`(S.t18.rg="${process.env.RG}",S.t18.de=0,t18Arma())`);
   if (process.env.ESP) call(`(()=>{const k=Object.keys(T18E).filter(k=>T18E[k].f.includes(S.as?"a":"c"));S.t18.esp={};k.forEach((x,n)=>S.t18.esp[n%6+1]=S.t18.esp[n%6+1]||x)})()`);
@@ -98,6 +102,9 @@ for (let s = 0; s < N; s++) {
   flush(120000);
   const L = E.run("__L"), S = E.run("S");
   stats.seasons++;
+  if (process.env.HOF) { const d = E.run("(()=>{try{const M=f19M();M.p.filter(p=>p.st=='gravada').forEach(p=>f19Lanca(p.id))}catch(e){}return {hof:localStorage.getItem('dsb_hof'),prod:localStorage.getItem('dsb_prod'),sn:localStorage.getItem('dsb_sn')}})()"); require("fs").writeFileSync(process.env.HOF, JSON.stringify(d)); }
+  { const d = E.run("S&&S.t18&&S.t18.d46?S.t18.d46.map(e=>e.k+(e.b!=null?'+troca':'')):[]") || []; const dd = (stats.dinamica = stats.dinamica || {}); d.forEach((k) => (dd[k] = (dd[k] || 0) + 1)); }
+  if (AS) { const lg = E.run("typeof ES42_LOG!='undefined'?ES42_LOG.splice(0):[]") || []; const es = (stats.estrategia = stats.estrategia || { motivo: {}, estilo: {}, polemica: [0, 0, 0, 0, 0] }); lg.forEach((e) => { es.motivo[e.m] = (es.motivo[e.m] || 0) + 1; es.estilo[e.d + ">" + e.m] = (es.estilo[e.d + ">" + e.m] || 0) + 1; es.polemica[e.c]++; es.alianca = es.alianca || [0, 0, 0]; es.alianca[e.al || 0]++; if (e.al) { es.laco = es.laco || {}; const k = (e.al == 2 ? "tirou a aliada:" : "salvou a aliada:") + e.d + ">" + e.m; es.laco[k] = (es.laco[k] || 0) + 1; } }); }
   E.errors.forEach(([k, m]) => { const key = (m || "").split("|")[0].slice(0, 140); stats.errors[key] = (stats.errors[key] || 0) + 1; });
   // ---- checagens ----
   if (process.env.OUT) require("fs").appendFileSync(process.env.OUT, JSON.stringify({ s, G: E.run("__G"), elims: L.elims, finals: L.finals, epi: S && S.epi, cs: S && S.cs, plan: S && S.gPlan, top4: S && S.top4, win: S && S.win, qs: S && S.qs, hist: S && S.hist, as: S && S.as }) + "\n");

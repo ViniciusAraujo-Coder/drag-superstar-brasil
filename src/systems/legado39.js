@@ -156,7 +156,7 @@ function lgDepois(w, x, pre) {
   pre.amigasX.filter(cvIn).forEach((f) => {
     cvMem("luto", f, x, { por: w, ali: cvAl(f, x) ? 1 : 0 });
     solo[f] = { ep: S.ep, x, por: w };
-    if (f !== S.me) cvAffD(f, w, -10);
+    if (f !== S.me) cvAffD(f, w, -Math.round(10 * (typeof esCtxF == "function" ? esCtxF(w, x).f : 1)));
     diz(f, cvP([`Sem a ${X} eu jogo sozinha. E sozinha eu não devo nada a ninguém.`, `${W}, você tirou mais do que uma queen hoje.`]));
   });
   const lu = pre.amigasX.filter(cvIn);
@@ -466,7 +466,7 @@ if (typeof CF17 != "undefined")
     try {
       const p = S && S.as && S.pol;
       const ok = p && p.done === cvKey() && p.rx && p.rx.ep === S.ep && !S.spec && S.qs.includes(S.me) && !ce().f;
-      if (ok && S.cfe === S.ep) return lgNoite();
+      if (ok && S.cfe === S.ep && !p.rx.conv) return lgNoite();
       // antes do confessionário: o painel antigo de repercussão não entra por cima dele (vai para a noite, depois)
       if (ok) p.rx.vis = 1;
     } catch (e) {
@@ -474,6 +474,14 @@ if (typeof CF17 != "undefined")
     }
     return ut0.apply(this, arguments);
   };
+}
+// "Ficar e conversar": a sala vira o Untucked de verdade (lounge16: andar, momentos 🥂, assuntos)
+function lgConversa() {
+  try {
+    ++CVX.tok;
+    S.pol.rx.conv = 1;
+  } catch (e) {}
+  untuck();
 }
 function lgNoite() {
   const p = S.pol,
@@ -502,8 +510,8 @@ function lgNoite() {
   const nx = S.qs.length <= 3 || S.ep + 1 >= 7,
     fim = () => {
       A.innerHTML = `<div class="u16-d so fim lg-noite"><div class=u16-f><span class=u16-tag>🌙 DEPOIS DO BATOM · EPISÓDIO ${S.ep + 1}</span>${
-        rx.L.length ? `<ul class=lg-rx>${rx.L.slice(0, 4).map(([i, t]) => `<li>${av(Q[i], 30)}<span><b>${cvN(i)}:</b> “${t}”</span></li>`).join("")}</ul>` : ""
-      }${(rx.cq || []).length ? `<ul class=u16-l>${rx.cq.slice(0, 3).map((t) => `<li>${t}</li>`).join("")}</ul>` : `<p class=u16-n>A sala fica em silêncio. Amanhã, todas lembram desta noite.</p>`}<p class=u16-n>${nx ? "Amanhã é a Grande Final." : `Restam ${S.qs.length} queens. Amanhã tem prova nova, e ninguém esquece o que aconteceu aqui.`}</p><div class="u16-o um"><button type=button class=btn onclick="nxt()">${nx ? "👑 Ir para a Grande Final" : "Próximo episódio"} ▸</button></div></div></div>`;
+        rx.L.length ? `<ul class=lg-rx>${rx.L.slice(0, 3).map(([i, t]) => `<li>${av(Q[i], 30)}<span><b>${cvN(i)}:</b> “${t}”</span></li>`).join("")}</ul>` : ""
+      }${(rx.cq || []).length ? `<ul class=u16-l>${rx.cq.slice(0, 3).map((t) => `<li>${t}</li>`).join("")}</ul>` : `<p class=u16-n>A sala fica em silêncio. Amanhã, todas lembram desta noite.</p>`}<p class=u16-n>${nx ? "Amanhã é a Grande Final." : `Restam ${S.qs.length} queens. Amanhã tem prova nova, e ninguém esquece o que aconteceu aqui.`}</p><div class="u16-o"><button type=button class="btn sm" onclick="lgConversa()"><b>🥂 Ficar e conversar</b><small>andar pela sala e falar com elas sobre a noite</small></button><button type=button class="btn sm" onclick="nxt()"><b>${nx ? "👑 Ir para a Grande Final" : "Ir dormir"} ▸</b><small>${nx ? "" : "próximo episódio"}</small></button></div></div></div>`;
     };
   if (typeof a16Fim == "function") a16Fim(fim);
   else fim();
