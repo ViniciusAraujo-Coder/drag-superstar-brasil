@@ -196,3 +196,36 @@ try {
 } catch (e) {
   console.error("[c48] produções", e);
 }
+
+// ---------- 5 · os seis penteados novos (49.0, desenhados no cabelo28) ----------
+// HAIR49 (pecas27) = Coroa de tranças · +1 Pompadour · +2 Sereia · +3 Locs · +4 Coração · +5 Leque
+try {
+  if (typeof HAIR49 == "number") {
+    const W = (k) => HAIR49 + k;
+    // altos: chapéu esconderia o penteado
+    if (typeof WD_TALL != "undefined") [W(0), W(1), W(4), W(5)].forEach((v) => WD_TALL.includes(v) || WD_TALL.push(v));
+    // nos temas da passarela
+    const T = { Realeza: [W(0)], "Noite de Gala": [W(0)], "Anos 2000": [W(1)], "Brega Chique": [W(1), W(4)], "Praia e Glamour": [W(2)], Fantasia: [W(2), W(5)], Tropical: [W(3)], Carnaval: [W(3), W(5)], Camp: [W(4)], "Alta-Costura": [W(5)], "Fantasia Futurista": [W(5)], Divas: [W(0)], Realness: [W(3)] };
+    if (typeof TEMA != "undefined") for (const k in T) if (TEMA[k] && TEMA[k].ws) T[k].forEach((v) => TEMA[k].ws.includes(v) || TEMA[k].ws.push(v));
+    if (typeof WD6 != "undefined") for (const k in T) if (WD6[k]) WD6[k].ws = (WD6[k].ws || []).concat(T[k].filter((v) => !(WD6[k].ws || []).includes(v)));
+    // o retrato antigo (fora de drag, hair27) usa a peruca da 20.3 mais parecida
+    if (typeof hair27 == "function" && typeof HAIR27 == "number") {
+      const h0 = hair27,
+        PAR = [5, 1, 3, 3, 6, 7]; // torre, wolf cut, cachos gigantes, cachos gigantes, chamas, cristais
+      hair27 = window.hair27 = function (ws, c) {
+        return ws >= HAIR49 ? h0.call(this, HAIR27 + PAR[(ws - HAIR49) % PAR.length], c) : h0.apply(this, arguments);
+      };
+    }
+    // elenco novo: cerca de 1 em 6 queens estreia um dos penteados novos
+    if (typeof nov27 == "function") {
+      const n0 = nov27;
+      nov27 = window.nov27 = function (o) {
+        const r = n0.apply(this, arguments);
+        if (o && Math.random() < 0.16) o.ws = HAIR49 + Math.floor(Math.random() * 6);
+        return r;
+      };
+    }
+  }
+} catch (e) {
+  console.error("[c48] penteados", e);
+}

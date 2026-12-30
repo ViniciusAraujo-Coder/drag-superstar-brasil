@@ -650,7 +650,7 @@ function peruca28(o, view) {
         (S ? [[13, 7.4, 1.9, 0], [17.4, 5, 2.2, 1], [22, 7, 1.9, 2], [24.4, 13, 2, 0], [22.6, 21, 1.8, 1], [24.4, 30, 1.7, 2]] : [[7.4, 8.6, 2.2, 0], [12, 5.2, 1.9, 1], [20.4, 5, 2, 2], [24.6, 8.8, 2.3, 0], [5.4, 17, 1.8, 2], [26.8, 18, 1.9, 1], [5, 27, 1.7, 0], [27, 28, 1.7, 2]]).forEach(([x, y, r, i]) => flor(l, x, y, r, ["#ff5fa8", "#ffffff", "#ffb347"][i]));
       }
       break;
-    default: // Rabos gigantes: dois rabos altos e lisos até o joelho, com laços
+    case 27: // Rabos gigantes: dois rabos altos e lisos até o joelho, com laços
       orelha = 1;
       pinM((m) => {
         const x = S ? 22 : 16 + 8.6 * m;
@@ -662,6 +662,127 @@ function peruca28(o, view) {
         const x = S ? 22 : 16 + 8.6 * m;
         laco28(F, B ? 1 : 6, x, 6.6, 0.62, EC);
       });
+      break;
+    // ---- 49.0: seis penteados novos ----
+    case 28: { // Coroa de tranças: tudo preso e uma trança grossa contornando a cabeça como uma tiara
+      preso(S ? 19 : 16, 6);
+      orelha = 1;
+      const tr = (l, path, r) => {
+        const c = curva28(path, 1);
+        let ac = 9,
+          j = 0;
+        for (let i = 1; i < c.length; i++) {
+          ac += Math.hypot(c[i][0] - c[i - 1][0], c[i][1] - c[i - 1][1]);
+          if (ac < r * 0.8) continue;
+          ac = 0;
+          j++;
+          const [x, y] = c[i],
+            d = Math.hypot(x - c[i - 1][0], y - c[i - 1][1]) || 1,
+            tx = (x - c[i - 1][0]) / d,
+            ty = (y - c[i - 1][1]) / d,
+            nx = -ty,
+            ny = tx;
+          // gomos redondos, um de cada lado do eixo, desencontrados: lido de longe como trança
+          const m = j % 2 ? 1 : -1;
+          bola(l, x + nx * r * 0.42 * m, y + ny * r * 0.42 * m, r * 0.95, r * 0.8, { fio: 0, luz: m < 0 ? 1 : 0 });
+        }
+      };
+      if (S) tr(6, [[11.4, 11], [13, 6.4], [18, 3.6], [23.4, 5.4], [26, 10.4], [25, 15]], 2.7);
+      else if (B) tr(1, [[6.6, 15], [8, 8.4], [16, 4.6], [24, 8.4], [25.4, 15]], 2.8), tr(1, [[8, 17], [16, 18.6], [24, 17]], 2.4);
+      else tr(6, [[7, 14.4], [7.6, 8.8], [11.6, 4.8], [16, 3.8], [20.4, 4.8], [24.4, 8.8], [25, 14.4]], 2.7);
+      if (!B) joia(6, S ? 18 : 16, S ? 3.4 : 3.6, 1.1, EC);
+      break;
+    }
+    case 29: // Pompadour: lados presos e um rolo altíssimo sobre a testa
+      orelha = 1;
+      if (T) bola(1, 16, 13, 9.4, 8.6, { chapa: 1, so: (u, v) => v < 16 });
+      if (S) {
+        fita(6, [[21.6, 18], [23.6, 12.4], [21.4, 7.4], [16, 5]], [2.4, 5, 5.4, 4], { luz: 0.4 });
+        bola(6, 13.6, 4.4, 5.6, 3.8, { luz: 1 });
+        fita(6, [[9.4, 6.2], [11, 1.8], [16.6, 1.2], [19.6, 4.4]], [2.6, 4, 3.8, 2], { luz: 0.5 });
+      } else if (B) {
+        cupula(9, 1);
+        for (const k of [-0.8, 0.8, -0.3, 0.3]) fita(1, [[16 + k * 6, 12], [16 + k * 8.4, 17], [16 + k * 6, 21]], [5, 4.6, 1.2], { luz: k < 0 ? 0.3 : 0 });
+      } else {
+        dois(6, [[8, 16.4], [8, 11.6], [11.4, 7.8], [15, 6.6]], [1.6, 3.6, 4.4, 3], { luz: 0.45 });
+        bola(6, 16, 3.6, 8.2, 3.6, { luz: 1 });
+        fita(6, [[8.6, 5.4], [10.6, 1.2], [16, 0.4], [21.6, 1.2], [23.6, 5.2]], [2.6, 4.2, 4.6, 4.2, 2.4], { luz: 0.55 });
+        fita(6, [[10.4, 4.6], [16, 2.8], [21, 4.8]], [1.4, 2, 1.2], { chapa: 4 });
+      }
+      break;
+    case 30: // Sereia: ondas até os joelhos, pérolas no alto e uma estrela-do-mar
+      fundo(10.6, 50);
+      queda("onda", { w: 12.4, y: 53, y0: 12, g: 1.1 });
+      cupula(10.2);
+      frente(franja("centro"));
+      ombro(36, 5.4, 1);
+      {
+        const l = B ? 1 : 6,
+          PE = ["#8a8fb0", "#c4c8e0", "#e8ecff", "#ffffff", "#ffffff", "#ffffff"];
+        (S ? [[13, 7.6], [18, 5.4], [23, 7.4], [25, 12.6]] : [[8, 9.4], [12, 6.2], [16, 5.4], [20, 6.2], [24, 9.4]]).forEach(([x, y]) => joia(l, x, y, 0.9, PE));
+        if (T) for (const y of [22, 27, 32]) joia(6, 6 + (y % 2), y, 0.8, PE), joia(6, 26 - (y % 2), y + 1.5, 0.8, PE);
+        if (!B) {
+          const x = S ? 22 : 23,
+            y = 6;
+          for (let a = 0; a < 5; a++) {
+            const t = -Math.PI / 2 + (a * 2 * Math.PI) / 5;
+            fita(l, [[x, y], [x + Math.cos(t) * 2.4, y + Math.sin(t) * 2.4]], [1.4, 0.6], { pal: EC, fio: 0, luz: 0.4 });
+          }
+          joia(l, x, y, 0.9, EC);
+        }
+      }
+      break;
+    case 31: { // Locs: mechas finas e firmes até a cintura, com anéis dourados
+      fundo(9.6, 40);
+      cupula(9.6);
+      const lc = (l, x0, x1, y1, k) => {
+        fita(l, [[x0, 10], [x0 + (x1 - x0) * 0.5 + Math.sin(k) * 0.6, (10 + y1) / 2], [x1, y1]], [2.2, 2.3, 1.6], { luz: k % 2 ? 0.35 : 0, fio: 0 });
+        if (k % 3 == 0) aro(l, x0 + (x1 - x0) * 0.4, 10 + (y1 - 10) * 0.45, 1.3, OURO28);
+      };
+      if (S) for (let k = 0; k < 6; k++) lc(1, 19 + k * 1.4, 21 + k * 1.6, 38 - k * 1.5, k);
+      else if (B) for (let k = 0; k < 9; k++) lc(1, 8.4 + k * 1.9, 7 + k * 2.25, 40 - Math.abs(k - 4) * 0.8, k);
+      else for (let k = 0; k < 4; k++) lc(1, 8.4 - k * 0.1, 6.4 - k * 0.9, 38 - k * 2, k), lc(1, 23.6 + k * 0.1, 25.6 + k * 0.9, 38 - k * 2, k + 1);
+      if (T) {
+        dois(6, [[16.2, 5.4], [11.6, 6.4], [8.4, 10.6], [7.4, 18]], [2.4, 2.6, 2.4, 1.6], { luz: 0.4, fio: 0 });
+        dois(6, [[14, 6], [10.6, 8.4], [8.8, 14], [8.4, 26]], [2.2, 2.4, 2.2, 1.6], { luz: 0.2, fio: 0 });
+      }
+      if (S) fita(6, [[12.4, 9], [16.4, 5.6], [21, 7], [22.4, 12]], [2.4, 3.4, 3.4, 2.4], { luz: 0.4 });
+      break;
+    }
+    case 32: { // Coração: penteado preso em forma de coração no alto da cabeça
+      const c = S ? 19 : 16,
+        l = B ? 1 : 6,
+        q = S ? 0.55 : 1;
+      preso(c, 7);
+      orelha = 1;
+      poli(l, [[c - 8.4 * q, 3.6], [c + 8.4 * q, 3.6], [c, 11.4]], { chapa: 2 });
+      bola(l, c - 4.3 * q, 3.2, 4.6 * q, 3.4, { luz: 1 });
+      bola(l, c + 4.3 * q, 3.2, 4.6 * q, 3.4, { luz: S ? 1 : 0 });
+      if (!S) fita(l, [[c, 0.4], [c, 2.6]], [1.2, 0.5], { chapa: 1 }); // a fenda entre os dois lados
+      fita(l, [[c - 6 * q, 2], [c - 4.2 * q, 0.8], [c - 2.4 * q, 2]], [0.8, 1.2, 0.7], { chapa: 5 });
+      if (T) joia(6, c, 6.8, 1.1, EC), dois(6, [[8, 12.6], [6.6, 17], [7.4, 22]], [1.6, 2, 0.8]);
+      break;
+    }
+    case 33: { // Leque: mechas armadas em arco atrás da cabeça, pontas na cor da sombra
+      fundo(9.6, 22);
+      const cx = S ? 20 : 16,
+        N = S ? 6 : 9;
+      for (let k = 0; k < N; k++) {
+        const t = S ? (-0.55 + k * 0.17) * Math.PI : Math.PI * (1.04 + (k / (N - 1)) * 0.92),
+          rx = S ? 11 : 15,
+          x = cx + Math.cos(t) * rx,
+          y = 12 + Math.sin(t) * 11;
+        fita(1, [[cx + Math.cos(t) * 3, 12 + Math.sin(t) * 3], [cx + Math.cos(t) * rx * 0.55, 12 + Math.sin(t) * 11 * 0.55], [x, y]], [2.6, 4.4, 4.2], k % 3 == 1 ? { luz: 0.35, pal: P2 } : { luz: k % 2 ? 0.35 : 0 });
+      }
+      cupula(9.4);
+      frente(franja("lado"));
+      break;
+    }
+    default: // índice desconhecido (save de uma versão futura): peruca longa
+      fundo(10, 47);
+      queda("liso", { w: 11, y: 49 });
+      cupula(9.8);
+      frente(franja("centro"));
   }
   return { F, orelha };
 }

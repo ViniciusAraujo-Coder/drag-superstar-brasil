@@ -5,12 +5,15 @@
 const HAIR27 = OP.ws[1].length,
   FT27 = OP.ft[1].length;
 OP.ws[1].push("Blowout anos 80", "Wolf cut", "Bob geométrico", "Cachos gigantes", "Bicolor", "Torre escultural", "Chamas", "Cristais", "Jardim", "Rabos gigantes");
+// 49.0: mais seis, desenhados no cabelo28 (frente, perfil e costas). HAIR49 marca o primeiro deles.
+const HAIR49 = OP.ws[1].length;
+OP.ws[1].push("Coroa de tranças", "Pompadour", "Sereia", "Locs", "Coração", "Leque");
 OP.ft[1].push("Corset burlesco", "Escultura avant-garde", "Punk de tachas", "Cyber neon", "Gótico de renda", "Franjas de cabaré");
 
 // 21.0: o elenco é penteado em conjunto. Perucas sem repetir (enquanto houver opção), metade das queens
 // ou menos com algo na cabeça, sem acessório repetido e no máximo um chapéu no elenco inteiro.
 const LEVE28 = [2, 3, 4, 5, 6, 10, 16, 1, 9, 8, 17, 19, 15, 18],
-  PRESO28 = [4, 5, 6, 13, 14, 17, 23, 24, 25, 27]; // penteado alto: chapéu esconderia o cabelo
+  PRESO28 = [4, 5, 6, 13, 14, 17, 23, 24, 25, 27, 28, 29, 32]; // penteado alto: chapéu esconderia o cabelo
 (function () {
   // elenco novo e elenco inicial: cerca de 1 em 4 usa peça nova, de preferência a da própria assinatura
   const gen0 = gen;

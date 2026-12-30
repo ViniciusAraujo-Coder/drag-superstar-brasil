@@ -1,0 +1,48 @@
+/* 49.0 · minijogos inéditos (inedito49.js): Brechó de Luxo e Roller Disco */
+
+/* ---------- Brechó de Luxo ---------- */
+.h7.br49 .br49-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 19px; }
+.h7.br49 .br49-top b { color: #ffd24a; }
+.h7.br49 .br49-bud { white-space: nowrap; }
+.h7.br49 .br49-got { display: flex; gap: 6px; margin: 6px 0; flex-wrap: wrap; }
+.h7.br49 .br49-got i { font-style: normal; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 8px; background: #12031c; border: 2px dashed #ffffff33; font-size: 20px; opacity: 0.6; }
+.h7.br49 .br49-got i.y { border: 2px solid #3ddc97; background: #3ddc9722; opacity: 1; }
+.h7.br49 .br49-got i.n { border: 2px solid #ff9f43; background: #ff9f4322; opacity: 1; }
+.h7.br49 .br49-d { font-size: 18px !important; opacity: 0.75; margin: 2px 0; }
+.h7.br49 .br49-lote { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; background: #ffffff0d; border-radius: 12px; padding: 8px 12px; border: 2px solid transparent; }
+.h7.br49 .br49-lote.alvo { border-color: #ffd24a88; box-shadow: 0 0 12px #ffd24a33; }
+.h7.br49 .br49-lote h3 { margin: 0; font-size: 22px; }
+.h7.br49 .br49-lote small { opacity: 0.7; font-size: 16px; }
+.h7.br49 .br49-lote em { color: #ffd24a; font-style: normal; }
+.h7.br49 .br49-ic { font-size: 38px; }
+.h7.br49 .br49-pr { text-align: center; min-width: 96px; }
+.h7.br49 .br49-pr small { display: block; opacity: 0.6; font-size: 15px; }
+.h7.br49 .br49-v { display: block; font-size: 30px; color: #ffd24a; }
+.h7.br49 .br49-ld { font-size: 16px; opacity: 0.85; }
+.h7.br49 .br49-ld.eu { color: #3ddc97; opacity: 1; }
+.h7.br49 .br49-mt { position: relative; height: 22px; margin: 8px 0 6px; background: #12031c; border-radius: 6px; overflow: hidden; }
+.h7.br49 .br49-mt i { position: absolute; inset: 0 auto 0 0; background: linear-gradient(90deg, #3ddc97, #ffd24a 60%, #ff5a6b); opacity: 0.55; }
+.h7.br49 .br49-cnt { position: relative; display: block; text-align: center; font-size: 16px; line-height: 22px; }
+.h7.br49 .br49-bt { display: flex; gap: 10px; justify-content: center; }
+.h7.br49 .br49-bt small { opacity: 0.6; margin-left: 4px; }
+.h7.br49 .br49-bt button:disabled { opacity: 0.4; }
+
+/* ---------- Roller Disco ---------- */
+.h7.rl49 .rl49-d { font-size: 18px !important; opacity: 0.75; }
+.h7.rl49 .rl49-top { display: flex; justify-content: space-between; font-size: 19px; }
+.h7.rl49 .rl49-top span:first-child { color: #9bf0ff; }
+.h7.rl49 .rl49-cb { color: #ffd24a; }
+.h7.rl49 .rl49-lane { position: relative; height: 44px; margin: 8px 0; background: #12031c; border-radius: 10px; overflow: hidden; }
+.h7.rl49 .rl49-ln { position: absolute; left: 10%; top: 0; bottom: 0; width: 4px; margin-left: -2px; background: #ffd24a; box-shadow: 0 0 10px #ffd24a; }
+.h7.rl49 .rl49-m { position: absolute; top: 50%; transform: translate(-50%, -50%); font-style: normal; font-size: 22px; color: #ff9bf0; text-shadow: 0 0 6px #ff2bd6; }
+.h7.rl49 .rl49-m.gi { color: #ffd24a; text-shadow: 0 0 8px #ffb400; font-size: 26px; }
+.h7.rl49 .rl49-m.ok { color: #3ddc97; text-shadow: none; }
+.h7.rl49 .rl49-m.mei { color: #ff9f43; text-shadow: none; }
+.h7.rl49 .rl49-m.err { color: #ff5a6b; opacity: 0.5; text-shadow: none; }
+.h7.rl49 .rl49-bal { position: relative; height: 26px; background: linear-gradient(90deg, #ff5a6b55, #12031c 25%, #12031c 75%, #ff5a6b55); border-radius: 8px; }
+.h7.rl49 .rl49-z { position: absolute; top: 0; bottom: 0; background: #3ddc9733; border-left: 2px solid #3ddc97; border-right: 2px solid #3ddc97; }
+.h7.rl49 .rl49-n { position: absolute; top: -3px; bottom: -3px; width: 6px; margin-left: -3px; background: #ffffff; border-radius: 3px; box-shadow: 0 0 8px #ffffff; }
+.h7.rl49 .rl49-n.fora { background: #ff9f43; box-shadow: 0 0 8px #ff9f43; }
+.h7.rl49 .rl49-n.cai { background: #ff5a6b; animation: rl49p 0.2s infinite alternate; }
+@keyframes rl49p { to { opacity: 0.3; } }
+.h7.rl49 .rl49-bal span { position: absolute; inset: 0; display: grid; place-items: center; font-size: 14px; opacity: 0.45; pointer-events: none; }

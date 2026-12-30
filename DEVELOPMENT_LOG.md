@@ -4,6 +4,18 @@ Formato: o mais recente primeiro. Cada versão diz **o que mudou, por quê e com
 
 ---
 
+## Em andamento (depois da 23.0.0) · Penteados novos e minijogos inéditos
+
+- **Seis penteados novos** desenhados no `cabelo28.js` (frente, lado e costas, no sprite e no retrato): Coroa de tranças, Pompadour, Sereia, Locs, Coração e Leque.
+  - `pecas27.js` registra os nomes (`HAIR49`) e marca quais são presos; `conteudo48.js` (seção 5) põe os longos na lista de cabelos altos, inclui os penteados nos temas e dá um equivalente aos retratos sem drag (`hair27`).
+  - Queens novas ganham um dos seis em 16% das vezes.
+- **inedito49.js + inedito49.css**: dois minijogos inéditos, como mini challenges.
+  - 🛍️ **Brechó de Luxo** (leilão): o cliente pede um estilo, você tem um orçamento em paetês e disputa sete lotes com duas colegas. E dá lance, P deixa passar; o martelo conta "dou-lhe uma, dou-lhe duas, vendido!". A nota soma as três peças do estilo e os paetês que sobraram; peça fora do estilo pesa contra. Costura melhora a estimativa de até onde as rivais vão.
+  - 🛼 **Roller Disco** (equilíbrio + ritmo): ← → mantêm o corpo no centro enquanto a pista empurra; E no tempo das marcas do DJ. Passo fora de equilíbrio vale metade, ★ é giro e recentra, cair custa caro. Dança deixa a pista mais estável.
+  - Registrados em GAMES, MG4S (cartão), MG4MI e SYCAT (rodízio de minis), SYFAM, SKMAP, G9T, GH, TUT25 e no Guia da Tina. Notas do júri em `S.mx7` (coerência/orçamento, timing/equilíbrio).
+  - Viram a mini padrão da "Design Challenge" (Brechó) e do "Girl Group" (Roller). O rodízio da temporada ainda pode trocar.
+- Observado nas simulações e anterior a esta mudança: quando a "Escola de Samba" sai na mesma temporada de uma final clássica, o coreo7 aparece duas vezes (também acontece sem o arquivo novo).
+
 ## Em andamento (depois da 23.0.0) · Dinâmicas especiais, Edição Diamante exclusiva, conteúdo novo e limpeza
 
 - **dinamica46.js**: as regras especiais da temporada viram história, guardada em `S.t18.d46`.
